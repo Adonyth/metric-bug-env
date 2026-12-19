@@ -1,0 +1,7 @@
+id = "vrmse_eps_outside_sqrt"
+target = "vrmse"
+bug_class = "denominator_floor"
+origin = "synthetic"
+source = "Written for this environment; the specified formula is The Well's VRMSE."
+summary = "eps is added to the standard deviation outside the square root, sqrt(mse) / (std + eps), instead of to the variance inside it, sqrt(mse / (var + eps))."
+notes = "Same value when var >> eps; on a zero-variance target the bug gives sqrt(mse)/eps instead of sqrt(mse/eps)."

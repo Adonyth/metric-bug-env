@@ -1,0 +1,91 @@
+{
+  "seed": "running_mean_overwrite",
+  "bug_class": "accumulator_overwrite",
+  "target": "RunningMean",
+  "seeded_bug_killed": true,
+  "mutants_total": 12,
+  "killed": 9,
+  "killed_by_error": 0,
+  "survived": 1,
+  "likely_equivalent": 2,
+  "not_compilable": 0,
+  "mutation_score": 0.9,
+  "survivors": [
+    "constant 0->1"
+  ],
+  "mutants": [
+    {
+      "index": 0,
+      "mutation": "AugAssign->Assign in `self.total += float(np.sum(values))`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 1,
+      "mutation": "AugAssign->Assign in `self.count += values.size`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 2,
+      "mutation": "constant 0.0->1.0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 3,
+      "mutation": "constant 0->1",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 4,
+      "mutation": "drop keyword `dtype=` in `np.asarray(values, dtype=float)`",
+      "result": "likely_equivalent",
+      "note": ""
+    },
+    {
+      "index": 5,
+      "mutation": "drop np.asarray() in `np.asarray(values, dtype=float)`",
+      "result": "likely_equivalent",
+      "note": ""
+    },
+    {
+      "index": 6,
+      "mutation": "Eq->NotEq in `self.count == 0`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 7,
+      "mutation": "Div->Mult in `self.total / self.count`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 8,
+      "mutation": "BinOp->left operand in `self.total / self.count`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 9,
+      "mutation": "BinOp->right operand in `self.total / self.count`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 10,
+      "mutation": "np.sum->np.mean in `np.sum(values)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 11,
+      "mutation": "constant 0->1",
+      "result": "survived",
+      "note": ""
+    }
+  ],
+  "seconds": 2.0
+}

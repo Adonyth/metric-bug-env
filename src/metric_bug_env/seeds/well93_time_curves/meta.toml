@@ -1,0 +1,7 @@
+id = "well93_time_curves"
+target = "fold_validation_batches"
+bug_class = "accumulator_overwrite"
+origin = "real"
+source = "PolymathicAI/the_well PR #93 (fixes issue #78), Trainer.validation_loop in the_well/benchmark/trainer/training.py, merged 2026-10-12"
+summary = "Per-timestep validation curves are merged with `time_logs |= new_time_logs`, which keeps only the last batch's curve, while the scalar losses beside them are averaged."
+notes = "numpy port of the loop body that PR #93 factored into fold_batch_losses; the Trainer and plotting are dropped."

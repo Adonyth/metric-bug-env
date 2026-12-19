@@ -1,0 +1,7 @@
+id = "huber_delta_dropped"
+target = "huber"
+bug_class = "param_dropped"
+origin = "synthetic"
+source = "Written for this environment; same pattern as The Well #92 (a keyword argument accepted by the wrapper is not forwarded to the helper)."
+summary = "huber accepts delta but calls the elementwise helper without it, so the helper's default delta=1.0 is always used."
+notes = ""

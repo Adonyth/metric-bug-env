@@ -1,0 +1,386 @@
+{
+  "seed": "well92_vmse_eps",
+  "bug_class": "param_dropped",
+  "target": "vmse",
+  "seeded_bug_killed": true,
+  "mutants_total": 59,
+  "killed": 33,
+  "killed_by_error": 0,
+  "survived": 14,
+  "likely_equivalent": 12,
+  "not_compilable": 0,
+  "mutation_score": 0.702,
+  "survivors": [
+    "constant 1e-07->2e-07",
+    "constant 1e-07->0",
+    "drop keyword `axis=` in `np.mean((x - y) ** 2, axis=_spatial_axes(n_spatial_dims))`",
+    "BinOp->right operand in `norm + eps`",
+    "Pow->Mult in `(x - y) ** 2`",
+    "Pow->Mult in `np.std(y, axis=axes, ddof=1) ** 2`",
+    "BinOp->left operand in `np.std(y, axis=axes, ddof=1) ** 2`",
+    "drop keyword `axis=` in `np.std(y, axis=axes, ddof=1)`",
+    "drop keyword `ddof=` in `np.std(y, axis=axes, ddof=1)`",
+    "np.std->np.var in `np.std(y, axis=axes, ddof=1)`",
+    "constant 2->3",
+    "constant 1->0",
+    "constant 1->2",
+    "constant 1->0"
+  ],
+  "mutants": [
+    {
+      "index": 0,
+      "mutation": "constant 1e-07->2e-07",
+      "result": "survived",
+      "note": ""
+    },
+    {
+      "index": 1,
+      "mutation": "constant 1e-07->0",
+      "result": "survived",
+      "note": ""
+    },
+    {
+      "index": 2,
+      "mutation": "drop keyword `eps=` in `nmse(x, y, n_spatial_dims, eps=eps, norm_mode='std')`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 3,
+      "mutation": "drop keyword `norm_mode=` in `nmse(x, y, n_spatial_dims, eps=eps, norm_mode='std')`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 4,
+      "mutation": "drop last positional arg in `nmse(x, y, n_spatial_dims, eps=eps, norm_mode='std')`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 5,
+      "mutation": "constant 1e-07->2e-07",
+      "result": "likely_equivalent",
+      "note": ""
+    },
+    {
+      "index": 6,
+      "mutation": "constant 1e-07->0",
+      "result": "likely_equivalent",
+      "note": ""
+    },
+    {
+      "index": 7,
+      "mutation": "string 'norm'->'std'",
+      "result": "likely_equivalent",
+      "note": ""
+    },
+    {
+      "index": 8,
+      "mutation": "Eq->NotEq in `norm_mode == 'norm'`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 9,
+      "mutation": "Div->Mult in `mse(x, y, n_spatial_dims) / (norm + eps)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 10,
+      "mutation": "BinOp->left operand in `mse(x, y, n_spatial_dims) / (norm + eps)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 11,
+      "mutation": "BinOp->right operand in `mse(x, y, n_spatial_dims) / (norm + eps)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 12,
+      "mutation": "constant 1e-07->2e-07",
+      "result": "likely_equivalent",
+      "note": ""
+    },
+    {
+      "index": 13,
+      "mutation": "constant 1e-07->0",
+      "result": "likely_equivalent",
+      "note": ""
+    },
+    {
+      "index": 14,
+      "mutation": "drop keyword `axis=` in `np.mean((x - y) ** 2, axis=_spatial_axes(n_spatial_dims))`",
+      "result": "survived",
+      "note": ""
+    },
+    {
+      "index": 15,
+      "mutation": "np.mean->np.sum in `np.mean((x - y) ** 2, axis=_spatial_axes(n_spatial_dims))`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 16,
+      "mutation": "string 'norm'->'std'",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 17,
+      "mutation": "drop keyword `axis=` in `np.mean(y ** 2, axis=axes)`",
+      "result": "likely_equivalent",
+      "note": ""
+    },
+    {
+      "index": 18,
+      "mutation": "np.mean->np.sum in `np.mean(y ** 2, axis=axes)`",
+      "result": "likely_equivalent",
+      "note": ""
+    },
+    {
+      "index": 19,
+      "mutation": "Eq->NotEq in `norm_mode == 'std'`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 20,
+      "mutation": "drop last positional arg in `mse(x, y, n_spatial_dims)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 21,
+      "mutation": "Add->Sub in `norm + eps`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 22,
+      "mutation": "BinOp->left operand in `norm + eps`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 23,
+      "mutation": "BinOp->right operand in `norm + eps`",
+      "result": "survived",
+      "note": ""
+    },
+    {
+      "index": 24,
+      "mutation": "drop last positional arg in `range(-n_spatial_dims - 1, -1)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 25,
+      "mutation": "Pow->Mult in `(x - y) ** 2`",
+      "result": "survived",
+      "note": ""
+    },
+    {
+      "index": 26,
+      "mutation": "BinOp->left operand in `(x - y) ** 2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 27,
+      "mutation": "BinOp->right operand in `(x - y) ** 2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 28,
+      "mutation": "string 'std'->'norm'",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 29,
+      "mutation": "Pow->Mult in `y ** 2`",
+      "result": "likely_equivalent",
+      "note": ""
+    },
+    {
+      "index": 30,
+      "mutation": "BinOp->left operand in `y ** 2`",
+      "result": "likely_equivalent",
+      "note": ""
+    },
+    {
+      "index": 31,
+      "mutation": "BinOp->right operand in `y ** 2`",
+      "result": "likely_equivalent",
+      "note": ""
+    },
+    {
+      "index": 32,
+      "mutation": "string 'std'->'norm'",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 33,
+      "mutation": "Pow->Mult in `np.std(y, axis=axes, ddof=1) ** 2`",
+      "result": "survived",
+      "note": ""
+    },
+    {
+      "index": 34,
+      "mutation": "BinOp->left operand in `np.std(y, axis=axes, ddof=1) ** 2`",
+      "result": "survived",
+      "note": ""
+    },
+    {
+      "index": 35,
+      "mutation": "BinOp->right operand in `np.std(y, axis=axes, ddof=1) ** 2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 36,
+      "mutation": "Sub->Add in `-n_spatial_dims - 1`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 37,
+      "mutation": "BinOp->left operand in `-n_spatial_dims - 1`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 38,
+      "mutation": "BinOp->right operand in `-n_spatial_dims - 1`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 39,
+      "mutation": "drop unary minus in `-1`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 40,
+      "mutation": "Sub->Add in `x - y`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 41,
+      "mutation": "BinOp->left operand in `x - y`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 42,
+      "mutation": "BinOp->right operand in `x - y`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 43,
+      "mutation": "constant 2->3",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 44,
+      "mutation": "constant 2->0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 45,
+      "mutation": "constant 2->3",
+      "result": "likely_equivalent",
+      "note": ""
+    },
+    {
+      "index": 46,
+      "mutation": "constant 2->0",
+      "result": "likely_equivalent",
+      "note": ""
+    },
+    {
+      "index": 47,
+      "mutation": "drop keyword `axis=` in `np.std(y, axis=axes, ddof=1)`",
+      "result": "survived",
+      "note": ""
+    },
+    {
+      "index": 48,
+      "mutation": "drop keyword `ddof=` in `np.std(y, axis=axes, ddof=1)`",
+      "result": "survived",
+      "note": ""
+    },
+    {
+      "index": 49,
+      "mutation": "np.std->np.var in `np.std(y, axis=axes, ddof=1)`",
+      "result": "survived",
+      "note": ""
+    },
+    {
+      "index": 50,
+      "mutation": "constant 2->3",
+      "result": "survived",
+      "note": ""
+    },
+    {
+      "index": 51,
+      "mutation": "constant 2->0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 52,
+      "mutation": "drop unary minus in `-n_spatial_dims`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 53,
+      "mutation": "constant 1->2",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 54,
+      "mutation": "constant 1->0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 55,
+      "mutation": "constant 1->2",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 56,
+      "mutation": "constant 1->0",
+      "result": "survived",
+      "note": ""
+    },
+    {
+      "index": 57,
+      "mutation": "constant 1->2",
+      "result": "survived",
+      "note": ""
+    },
+    {
+      "index": 58,
+      "mutation": "constant 1->0",
+      "result": "survived",
+      "note": ""
+    }
+  ],
+  "seconds": 8.7
+}

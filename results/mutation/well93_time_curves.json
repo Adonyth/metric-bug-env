@@ -1,0 +1,155 @@
+{
+  "seed": "well93_time_curves",
+  "bug_class": "accumulator_overwrite",
+  "target": "fold_validation_batches",
+  "seeded_bug_killed": true,
+  "mutants_total": 23,
+  "killed": 21,
+  "killed_by_error": 0,
+  "survived": 0,
+  "likely_equivalent": 2,
+  "not_compilable": 0,
+  "mutation_score": 1.0,
+  "survivors": [],
+  "mutants": [
+    {
+      "index": 0,
+      "mutation": "drop keyword `dtype=` in `np.asarray(sub_loss, dtype=float)`",
+      "result": "likely_equivalent",
+      "note": ""
+    },
+    {
+      "index": 1,
+      "mutation": "drop np.asarray() in `np.asarray(sub_loss, dtype=float)`",
+      "result": "likely_equivalent",
+      "note": ""
+    },
+    {
+      "index": 2,
+      "mutation": "drop keyword `axis=` in `np.mean(v, axis=0)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 3,
+      "mutation": "np.mean->np.sum in `np.mean(v, axis=0)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 4,
+      "mutation": "drop last positional arg in `split_up_losses(sub_loss, k, dset_name)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 5,
+      "mutation": "np.mean->np.sum in `np.mean(sub_loss)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 6,
+      "mutation": "Add->Sub in `loss_dict.get(loss_name, 0.0) + loss_value / denom`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 7,
+      "mutation": "BinOp->left operand in `loss_dict.get(loss_name, 0.0) + loss_value / denom`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 8,
+      "mutation": "BinOp->right operand in `loss_dict.get(loss_name, 0.0) + loss_value / denom`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 9,
+      "mutation": "constant 0->1",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 10,
+      "mutation": "Add->Sub in `time_logs.get(log_name, 0.0) + log_value / denom`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 11,
+      "mutation": "BinOp->left operand in `time_logs.get(log_name, 0.0) + log_value / denom`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 12,
+      "mutation": "BinOp->right operand in `time_logs.get(log_name, 0.0) + log_value / denom`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 13,
+      "mutation": "drop last positional arg in `loss_dict.get(loss_name, 0.0)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 14,
+      "mutation": "Div->Mult in `loss_value / denom`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 15,
+      "mutation": "BinOp->left operand in `loss_value / denom`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 16,
+      "mutation": "BinOp->right operand in `loss_value / denom`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 17,
+      "mutation": "drop last positional arg in `time_logs.get(log_name, 0.0)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 18,
+      "mutation": "Div->Mult in `log_value / denom`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 19,
+      "mutation": "BinOp->left operand in `log_value / denom`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 20,
+      "mutation": "BinOp->right operand in `log_value / denom`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 21,
+      "mutation": "constant 0.0->1.0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 22,
+      "mutation": "constant 0.0->1.0",
+      "result": "killed",
+      "note": ""
+    }
+  ],
+  "seconds": 3.4
+}

@@ -1,0 +1,7 @@
+id = "well92_vrmse_eps"
+target = "vrmse"
+bug_class = "param_dropped"
+origin = "real"
+source = "PolymathicAI/the_well PR #92 (fixes issue #75), the_well/benchmark/metrics/spatial.py, merged 2026-07-23"
+summary = "vrmse accepts eps but delegates to nrmse without passing it, so the caller's eps is replaced by the 1e-7 default."
+notes = "numpy port of the torch code; n_spatial_dims replaces WellMetadata. vmse is correct in this seed (see well92_vmse_eps for the other half of the same bug)."

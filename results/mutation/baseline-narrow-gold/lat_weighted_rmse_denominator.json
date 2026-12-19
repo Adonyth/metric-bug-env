@@ -1,0 +1,205 @@
+{
+  "seed": "lat_weighted_rmse_denominator",
+  "bug_class": "weighted_unweighted_mix",
+  "target": "lat_weighted_rmse",
+  "seeded_bug_killed": true,
+  "mutants_total": 30,
+  "killed": 21,
+  "killed_by_error": 0,
+  "survived": 7,
+  "likely_equivalent": 2,
+  "not_compilable": 0,
+  "mutation_score": 0.75,
+  "survivors": [
+    "Sub->Add in `x - y`",
+    "BinOp->left operand in `x - y`",
+    "drop keyword `axis=` in `np.sum(w * sq, axis=(-2, -1))`",
+    "constant 2->3",
+    "constant 2->0",
+    "drop unary minus in `-1`",
+    "constant 2->0"
+  ],
+  "mutants": [
+    {
+      "index": 0,
+      "mutation": "Pow->Mult in `(x - y) ** 2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 1,
+      "mutation": "BinOp->left operand in `(x - y) ** 2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 2,
+      "mutation": "BinOp->right operand in `(x - y) ** 2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 3,
+      "mutation": "np.sum->np.mean in `np.sum(np.broadcast_to(w, sq.shape[-2:]))`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 4,
+      "mutation": "drop np.sqrt() in `np.sqrt(np.sum(w * sq, axis=(-2, -1)) / w_total)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 5,
+      "mutation": "Sub->Add in `x - y`",
+      "result": "survived",
+      "note": ""
+    },
+    {
+      "index": 6,
+      "mutation": "BinOp->left operand in `x - y`",
+      "result": "survived",
+      "note": ""
+    },
+    {
+      "index": 7,
+      "mutation": "BinOp->right operand in `x - y`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 8,
+      "mutation": "constant 2->3",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 9,
+      "mutation": "constant 2->0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 10,
+      "mutation": "drop last positional arg in `np.broadcast_to(w, sq.shape[-2:])`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 11,
+      "mutation": "Div->Mult in `np.sum(w * sq, axis=(-2, -1)) / w_total`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 12,
+      "mutation": "BinOp->left operand in `np.sum(w * sq, axis=(-2, -1)) / w_total`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 13,
+      "mutation": "BinOp->right operand in `np.sum(w * sq, axis=(-2, -1)) / w_total`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 14,
+      "mutation": "drop keyword `axis=` in `np.sum(w * sq, axis=(-2, -1))`",
+      "result": "survived",
+      "note": ""
+    },
+    {
+      "index": 15,
+      "mutation": "np.sum->np.mean in `np.sum(w * sq, axis=(-2, -1))`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 16,
+      "mutation": "drop keyword `dtype=` in `np.asarray(lat_deg, dtype=float)`",
+      "result": "likely_equivalent",
+      "note": ""
+    },
+    {
+      "index": 17,
+      "mutation": "drop np.asarray() in `np.asarray(lat_deg, dtype=float)`",
+      "result": "likely_equivalent",
+      "note": ""
+    },
+    {
+      "index": 18,
+      "mutation": "Mult->Div in `w * sq`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 19,
+      "mutation": "BinOp->left operand in `w * sq`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 20,
+      "mutation": "BinOp->right operand in `w * sq`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 21,
+      "mutation": "drop unary minus in `-2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 22,
+      "mutation": "constant 2->3",
+      "result": "survived",
+      "note": ""
+    },
+    {
+      "index": 23,
+      "mutation": "constant 2->0",
+      "result": "survived",
+      "note": ""
+    },
+    {
+      "index": 24,
+      "mutation": "drop unary minus in `-2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 25,
+      "mutation": "drop unary minus in `-1`",
+      "result": "survived",
+      "note": ""
+    },
+    {
+      "index": 26,
+      "mutation": "constant 2->3",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 27,
+      "mutation": "constant 2->0",
+      "result": "survived",
+      "note": ""
+    },
+    {
+      "index": 28,
+      "mutation": "constant 1->2",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 29,
+      "mutation": "constant 1->0",
+      "result": "killed",
+      "note": ""
+    }
+  ],
+  "seconds": 5.5
+}

@@ -1,0 +1,7 @@
+id = "dataset_mse_unweighted"
+target = "dataset_mse"
+bug_class = "weighted_unweighted_mix"
+origin = "synthetic"
+source = "Written for this environment."
+summary = "The dataset MSE is computed as the unweighted mean of per-batch means, so samples in a short final batch are over-weighted."
+notes = "Silent when every batch has the same size."

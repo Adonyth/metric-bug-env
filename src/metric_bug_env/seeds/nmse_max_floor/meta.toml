@@ -1,0 +1,7 @@
+id = "nmse_max_floor"
+target = "nmse"
+bug_class = "denominator_floor"
+origin = "synthetic"
+source = "Written for this environment; the additive eps convention is the one The Well's NMSE uses."
+summary = "The denominator is floored with max(norm, eps) instead of the specified norm + eps."
+notes = "Indistinguishable when norm >> eps; differs by up to 2x when norm is comparable to eps."

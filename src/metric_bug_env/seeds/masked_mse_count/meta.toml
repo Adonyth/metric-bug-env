@@ -1,0 +1,7 @@
+id = "masked_mse_count"
+target = "masked_mse"
+bug_class = "mask_ignored"
+origin = "synthetic"
+source = "Written for this environment."
+summary = "The mask is applied to the squared error in the numerator but the denominator counts every spatial point instead of the valid ones."
+notes = "Silent when the mask is all True."

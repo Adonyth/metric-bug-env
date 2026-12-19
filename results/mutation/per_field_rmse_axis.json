@@ -1,0 +1,143 @@
+{
+  "seed": "per_field_rmse_axis",
+  "bug_class": "wrong_reduction_axis",
+  "target": "per_field_rmse",
+  "seeded_bug_killed": true,
+  "mutants_total": 21,
+  "killed": 21,
+  "killed_by_error": 0,
+  "survived": 0,
+  "likely_equivalent": 0,
+  "not_compilable": 0,
+  "mutation_score": 1.0,
+  "survivors": [],
+  "mutants": [
+    {
+      "index": 0,
+      "mutation": "drop np.sqrt() in `np.sqrt(np.mean((x - y) ** 2, axis=axes))`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 1,
+      "mutation": "drop last positional arg in `range(-n_spatial_dims - 1, -1)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 2,
+      "mutation": "drop keyword `axis=` in `np.mean((x - y) ** 2, axis=axes)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 3,
+      "mutation": "np.mean->np.sum in `np.mean((x - y) ** 2, axis=axes)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 4,
+      "mutation": "Sub->Add in `-n_spatial_dims - 1`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 5,
+      "mutation": "BinOp->left operand in `-n_spatial_dims - 1`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 6,
+      "mutation": "BinOp->right operand in `-n_spatial_dims - 1`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 7,
+      "mutation": "drop unary minus in `-1`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 8,
+      "mutation": "Pow->Mult in `(x - y) ** 2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 9,
+      "mutation": "BinOp->left operand in `(x - y) ** 2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 10,
+      "mutation": "BinOp->right operand in `(x - y) ** 2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 11,
+      "mutation": "drop unary minus in `-n_spatial_dims`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 12,
+      "mutation": "constant 1->2",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 13,
+      "mutation": "constant 1->0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 14,
+      "mutation": "constant 1->2",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 15,
+      "mutation": "constant 1->0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 16,
+      "mutation": "Sub->Add in `x - y`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 17,
+      "mutation": "BinOp->left operand in `x - y`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 18,
+      "mutation": "BinOp->right operand in `x - y`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 19,
+      "mutation": "constant 2->3",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 20,
+      "mutation": "constant 2->0",
+      "result": "killed",
+      "note": ""
+    }
+  ],
+  "seconds": 3.3
+}

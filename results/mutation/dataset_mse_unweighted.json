@@ -1,0 +1,95 @@
+{
+  "seed": "dataset_mse_unweighted",
+  "bug_class": "weighted_unweighted_mix",
+  "target": "dataset_mse",
+  "seeded_bug_killed": true,
+  "mutants_total": 13,
+  "killed": 10,
+  "killed_by_error": 0,
+  "survived": 0,
+  "likely_equivalent": 3,
+  "not_compilable": 0,
+  "mutation_score": 1.0,
+  "survivors": [],
+  "mutants": [
+    {
+      "index": 0,
+      "mutation": "drop keyword `weights=` in `np.average(batch_means, weights=batch_sizes)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 1,
+      "mutation": "np.mean->np.sum in `np.mean((np.asarray(x) - np.asarray(y)) ** 2)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 2,
+      "mutation": "drop np.asarray() in `np.asarray(x)`",
+      "result": "likely_equivalent",
+      "note": ""
+    },
+    {
+      "index": 3,
+      "mutation": "Pow->Mult in `(np.asarray(x) - np.asarray(y)) ** 2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 4,
+      "mutation": "BinOp->left operand in `(np.asarray(x) - np.asarray(y)) ** 2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 5,
+      "mutation": "BinOp->right operand in `(np.asarray(x) - np.asarray(y)) ** 2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 6,
+      "mutation": "Sub->Add in `np.asarray(x) - np.asarray(y)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 7,
+      "mutation": "BinOp->left operand in `np.asarray(x) - np.asarray(y)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 8,
+      "mutation": "BinOp->right operand in `np.asarray(x) - np.asarray(y)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 9,
+      "mutation": "constant 2->3",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 10,
+      "mutation": "constant 2->0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 11,
+      "mutation": "drop np.asarray() in `np.asarray(x)`",
+      "result": "likely_equivalent",
+      "note": ""
+    },
+    {
+      "index": 12,
+      "mutation": "drop np.asarray() in `np.asarray(y)`",
+      "result": "likely_equivalent",
+      "note": ""
+    }
+  ],
+  "seconds": 2.4
+}

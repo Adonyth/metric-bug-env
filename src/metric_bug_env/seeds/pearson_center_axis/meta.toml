@@ -1,0 +1,7 @@
+id = "pearson_center_axis"
+target = "pearson_r"
+bug_class = "wrong_reduction_axis"
+origin = "synthetic"
+source = "Written for this environment."
+summary = "x and y are centred by their global mean (over batch, spatial and field axes) instead of by the per-field spatial mean."
+notes = "Silent whenever all fields and samples share one mean, e.g. zero-mean noise."

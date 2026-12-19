@@ -1,0 +1,7 @@
+id = "running_mean_overwrite"
+target = "RunningMean"
+bug_class = "accumulator_overwrite"
+origin = "synthetic"
+source = "Written for this environment; same pattern as The Well #93 (a running aggregate is overwritten instead of accumulated)."
+summary = "RunningMean.update assigns the chunk's sum to the running total instead of adding it, while the count is accumulated, so compute() returns last_sum / total_count."
+notes = ""

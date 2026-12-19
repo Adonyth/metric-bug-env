@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+outputs/
+dist/
+build/
+*.egg-info/
+.DS_Store
+
+# raw vf-run output; committed copies are made with scripts/export_run.py
+results/eval/metric-bug-env--*/
+results/eval/*.log

@@ -1,0 +1,7 @@
+id = "mape_additive_floor"
+target = "mape"
+bug_class = "denominator_floor"
+origin = "synthetic"
+source = "Written for this environment; the specified max-floor follows scikit-learn's mean_absolute_percentage_error convention."
+summary = "The denominator uses |y| + eps (additive) where the specification requires max(|y|, eps) (a floor)."
+notes = "Mirror image of nmse_max_floor: here the floor is correct and the additive form is the bug."

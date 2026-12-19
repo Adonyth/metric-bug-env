@@ -1,0 +1,7 @@
+id = "per_field_rmse_axis"
+target = "per_field_rmse"
+bug_class = "wrong_reduction_axis"
+origin = "synthetic"
+source = "Written for this environment."
+summary = "The spatial axes are computed as range(-n, 0) instead of range(-n - 1, -1): the reduction includes the field axis and skips the first spatial axis."
+notes = "With equal spatial and field sizes the output shape is unchanged, so the bug is silent."

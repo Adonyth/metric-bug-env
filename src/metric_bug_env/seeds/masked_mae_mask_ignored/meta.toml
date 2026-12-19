@@ -1,0 +1,7 @@
+id = "masked_mae_mask_ignored"
+target = "masked_mae"
+bug_class = "mask_ignored"
+origin = "synthetic"
+source = "Written for this environment."
+summary = "The mask is never used: invalid points are dropped only if they are NaN (via nanmean), so finite fill values at invalid points (e.g. 0 or -9999 over land) are scored."
+notes = "Silent whenever invalid points are NaN-filled, which is the common test fixture."

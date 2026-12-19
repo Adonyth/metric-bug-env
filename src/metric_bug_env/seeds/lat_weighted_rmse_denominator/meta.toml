@@ -1,0 +1,7 @@
+id = "lat_weighted_rmse_denominator"
+target = "lat_weighted_rmse"
+bug_class = "weighted_unweighted_mix"
+origin = "synthetic"
+source = "Written for this environment; the latitude weighting follows the WeatherBench convention."
+summary = "The numerator is weighted by cos(latitude) but divided by the unweighted point count instead of the sum of weights."
+notes = "Silent only if the weights already average to 1, which raw cos(latitude) weights never do away from the equator."

@@ -1,0 +1,21 @@
+[project]
+name = "metric-bug-env"
+version = "0.1.0"
+description = "verifiers environment: write a pytest test that catches a silent bug in an evaluation metric"
+readme = "README.md"
+authors = [
+    { name = "Adonyth" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "pytest>=8",
+    "verifiers==0.5.1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
