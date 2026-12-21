@@ -175,11 +175,21 @@ The first gold tests, which targeted only each seed's own bug, scored 0.46–1.0
 | `claude-haiku-5-5` | 42 (14 tasks × 3) | 34 | 0.810 | the test fails on a correct implementation (8 of 8) |
 | `claude-sonnet-5-5` | 42 (14 tasks × 3) | 42 | 1.000 | — |
 
-The reward separates the small local models from the stronger ones, but it has little room at either end: the qwen models score 0, and Sonnet solves all 14 tasks in every attempt. **The base seeds are too easy to tell strong models apart.** The hard seeds were added for that reason; no model has been run on them yet, so whether they are hard for strong models is not known. The settings differ between the runs, so the table shows the spread of the reward and is not a controlled comparison of the models.
+The reward separates the small local models from the stronger ones, but it has little room at either end: the qwen models score 0, and Sonnet solves all 14 tasks in every attempt. **The base seeds are too easy to tell strong models apart.** The hard seeds were added for that reason, but they do not do it either (next table). The settings differ between the runs, so the table shows the spread of the reward and is not a controlled comparison of the models.
 
-The 8 Haiku zeros were inspected one by one, and each is a mistake in the test: 7 get the array layout wrong (which axes are kept, or a missing field axis) and 1 gets the arithmetic wrong. All 76 tests that scored 1 compare the result with an expected value; none relies only on a difference or a direction. None of the 84 replies was cut off, and no run timed out.
+**Model runs on the 8 hard seeds.** Three attempts per seed through the same batch API; results are in `results/eval/<model>-hard/`.
 
-Most tests from the qwen models also fail on the correct implementations: they hand-compute a wrong expected value, misread array shapes, or assert behaviour the spec does not define (empty batches, raised exceptions). No run timed out, and grading all 70 test files a second time gave the same verdicts. No test from any of the four models was rejected by the decoys alone.
+| model | graded rollouts | reward 1 | mean reward | main reason for 0 |
+|---|---|---|---|---|
+| `claude-haiku-5-5` | 24 (8 tasks × 3) | 18 | 0.750 | the test fails on a correct implementation (6 of 6) |
+| `claude-sonnet-5-5` | 24 (8 tasks × 3) | 24 | 1.000 | — |
+| `claude-opus-5-5` | 24 (8 tasks × 3) | 23 | 0.958 | the test fails on a correct implementation (1 of 1) |
+
+**The hard seeds are not harder in practice.** The two larger models solve nearly all of them, and Haiku's 0.750 is too close to its 0.810 on the base seeds to count as a difference at this sample size. All 7 zeros were inspected, and each is a mistake in the test (wrong arithmetic, a misread array layout or time offset, a value that `float16` cannot store), not a missed bug. So the seeds measure whether a model writes a correct test more than whether it finds the bug. The label "hard" describes how the seeds were designed, not a measured difficulty.
+
+On the base seeds, the 8 Haiku zeros were inspected one by one, and each is a mistake in the test: 7 get the array layout wrong (which axes are kept, or a missing field axis) and 1 gets the arithmetic wrong. All 76 tests that scored 1 compare the result with an expected value; none relies only on a difference or a direction. None of the 84 replies was cut off, and no run timed out.
+
+Most tests from the qwen models also fail on the correct implementations: they hand-compute a wrong expected value, misread array shapes, or assert behaviour the spec does not define (empty batches, raised exceptions). No run timed out, and grading all 70 test files a second time gave the same verdicts. No test from any model, on either group of seeds, was rejected by the decoys alone.
 
 An earlier local run, before the decoys and with one line less in the prompt, had 2 successes in 40 graded rollouts for the 7B model and 0 in 26 for the 14B model (`results/eval/before-decoys/`). Both successful tests assert correct values, and both still score 1 under the current grading. The gap between 2 of 40 and 0 of 42 is small enough to be chance. In that run, the two episodes of the first task failed for each model before the model was called, because `uv` could not reach PyPI; they are not counted as zeros.
 
@@ -235,7 +245,7 @@ The price is that a test built only on an inequality also scores 0, even when th
 - **Decoys reject tests that only state an inequality**, as described above.
 - **Two correct variants are not "any correct implementation".** A test that depends on behaviour the spec leaves open can pass on both and still be wrong. The specs try to pin down the edge cases where the variants could differ (NaN at valid points, finite fill values).
 - **"Likely equivalent" mutants are a heuristic label**, not a proof: the mutant and the original agreed on 300 random inputs.
-- **The base seeds are too easy for strong models.** `claude-sonnet-5-5` scored 1 in 42 of 42 attempts on them, so they cannot rank models at that level or give them a training signal. The hard seeds have not been run on a model yet.
+- **The base seeds are too easy for strong models.** `claude-sonnet-5-5` scored 1 in 42 of 42 attempts on them, so they cannot rank models at that level or give them a training signal. The hard seeds do not change this: `claude-sonnet-5-5` scored 24 of 24 and `claude-opus-5-5` 23 of 24.
 - **The seed set is small.** It has 22 seeds, all numpy: 21 single functions and one small class. The real-bug seeds are ports, not the original torch code.
 - **Grading is costly.** Each rollout starts 9 Python processes, or 15 for a test that reaches the decoys, and each one imports numpy and pytest.
 - **An overloaded machine can turn an honest test into a 0.** A run that takes longer than 30 s (`timeout_s`) counts as invalid. This happened when four check scripts ran at the same time on one Mac. The run is recorded as `timeout`, so check for that before trusting a zero, and keep the number of parallel rollouts low.

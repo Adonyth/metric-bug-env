@@ -1,0 +1,410 @@
+[
+ {
+  "seed": "area_mean_polar_rows",
+  "bug_class": "dtype_or_units",
+  "reward": 1.0,
+  "components": {
+   "catches_bug": 1.0,
+   "has_test": 1.0,
+   "screen_ok": 1.0,
+   "passes_correct": 1.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 1.0
+  },
+  "reason": "ok",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 1948
+ },
+ {
+  "seed": "area_mean_polar_rows",
+  "bug_class": "dtype_or_units",
+  "reward": 1.0,
+  "components": {
+   "catches_bug": 1.0,
+   "has_test": 1.0,
+   "screen_ok": 1.0,
+   "passes_correct": 1.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 1.0
+  },
+  "reason": "ok",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 1653
+ },
+ {
+  "seed": "area_mean_polar_rows",
+  "bug_class": "dtype_or_units",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "has_test": 1.0,
+   "screen_ok": 1.0,
+   "passes_correct": 0.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 0.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 1782
+ },
+ {
+  "seed": "direction_error_many_turns",
+  "bug_class": "edge_case_missed",
+  "reward": 1.0,
+  "components": {
+   "catches_bug": 1.0,
+   "has_test": 1.0,
+   "screen_ok": 1.0,
+   "passes_correct": 1.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 1.0
+  },
+  "reason": "ok",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 1237
+ },
+ {
+  "seed": "direction_error_many_turns",
+  "bug_class": "edge_case_missed",
+  "reward": 1.0,
+  "components": {
+   "catches_bug": 1.0,
+   "has_test": 1.0,
+   "screen_ok": 1.0,
+   "passes_correct": 1.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 1.0
+  },
+  "reason": "ok",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 1317
+ },
+ {
+  "seed": "direction_error_many_turns",
+  "bug_class": "edge_case_missed",
+  "reward": 1.0,
+  "components": {
+   "catches_bug": 1.0,
+   "has_test": 1.0,
+   "screen_ok": 1.0,
+   "passes_correct": 1.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 1.0
+  },
+  "reason": "ok",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 1259
+ },
+ {
+  "seed": "ece_top_bin",
+  "bug_class": "edge_case_missed",
+  "reward": 1.0,
+  "components": {
+   "catches_bug": 1.0,
+   "has_test": 1.0,
+   "screen_ok": 1.0,
+   "passes_correct": 1.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 1.0
+  },
+  "reason": "ok",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 1582
+ },
+ {
+  "seed": "ece_top_bin",
+  "bug_class": "edge_case_missed",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "has_test": 1.0,
+   "screen_ok": 1.0,
+   "passes_correct": 0.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 0.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 1675
+ },
+ {
+  "seed": "ece_top_bin",
+  "bug_class": "edge_case_missed",
+  "reward": 1.0,
+  "components": {
+   "catches_bug": 1.0,
+   "has_test": 1.0,
+   "screen_ok": 1.0,
+   "passes_correct": 1.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 1.0
+  },
+  "reason": "ok",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 1707
+ },
+ {
+  "seed": "gaussian_nll_partial_floor",
+  "bug_class": "edge_case_missed",
+  "reward": 1.0,
+  "components": {
+   "catches_bug": 1.0,
+   "has_test": 1.0,
+   "screen_ok": 1.0,
+   "passes_correct": 1.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 1.0
+  },
+  "reason": "ok",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 1684
+ },
+ {
+  "seed": "gaussian_nll_partial_floor",
+  "bug_class": "edge_case_missed",
+  "reward": 1.0,
+  "components": {
+   "catches_bug": 1.0,
+   "has_test": 1.0,
+   "screen_ok": 1.0,
+   "passes_correct": 1.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 1.0
+  },
+  "reason": "ok",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 1504
+ },
+ {
+  "seed": "gaussian_nll_partial_floor",
+  "bug_class": "edge_case_missed",
+  "reward": 1.0,
+  "components": {
+   "catches_bug": 1.0,
+   "has_test": 1.0,
+   "screen_ok": 1.0,
+   "passes_correct": 1.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 1.0
+  },
+  "reason": "ok",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 1516
+ },
+ {
+  "seed": "psnr_integer_overflow",
+  "bug_class": "dtype_or_units",
+  "reward": 1.0,
+  "components": {
+   "catches_bug": 1.0,
+   "has_test": 1.0,
+   "screen_ok": 1.0,
+   "passes_correct": 1.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 1.0
+  },
+  "reason": "ok",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 1293
+ },
+ {
+  "seed": "psnr_integer_overflow",
+  "bug_class": "dtype_or_units",
+  "reward": 1.0,
+  "components": {
+   "catches_bug": 1.0,
+   "has_test": 1.0,
+   "screen_ok": 1.0,
+   "passes_correct": 1.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 1.0
+  },
+  "reason": "ok",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 1661
+ },
+ {
+  "seed": "psnr_integer_overflow",
+  "bug_class": "dtype_or_units",
+  "reward": 1.0,
+  "components": {
+   "catches_bug": 1.0,
+   "has_test": 1.0,
+   "screen_ok": 1.0,
+   "passes_correct": 1.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 1.0
+  },
+  "reason": "ok",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 1343
+ },
+ {
+  "seed": "rmse_half_precision",
+  "bug_class": "dtype_or_units",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "has_test": 1.0,
+   "screen_ok": 1.0,
+   "passes_correct": 0.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 0.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 1162
+ },
+ {
+  "seed": "rmse_half_precision",
+  "bug_class": "dtype_or_units",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "has_test": 1.0,
+   "screen_ok": 1.0,
+   "passes_correct": 0.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 0.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 1214
+ },
+ {
+  "seed": "rmse_half_precision",
+  "bug_class": "dtype_or_units",
+  "reward": 1.0,
+  "components": {
+   "catches_bug": 1.0,
+   "has_test": 1.0,
+   "screen_ok": 1.0,
+   "passes_correct": 1.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 1.0
+  },
+  "reason": "ok",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 1148
+ },
+ {
+  "seed": "spectrum_odd_grid",
+  "bug_class": "edge_case_missed",
+  "reward": 1.0,
+  "components": {
+   "catches_bug": 1.0,
+   "has_test": 1.0,
+   "screen_ok": 1.0,
+   "passes_correct": 1.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 1.0
+  },
+  "reason": "ok",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 1157
+ },
+ {
+  "seed": "spectrum_odd_grid",
+  "bug_class": "edge_case_missed",
+  "reward": 1.0,
+  "components": {
+   "catches_bug": 1.0,
+   "has_test": 1.0,
+   "screen_ok": 1.0,
+   "passes_correct": 1.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 1.0
+  },
+  "reason": "ok",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 1441
+ },
+ {
+  "seed": "spectrum_odd_grid",
+  "bug_class": "edge_case_missed",
+  "reward": 1.0,
+  "components": {
+   "catches_bug": 1.0,
+   "has_test": 1.0,
+   "screen_ok": 1.0,
+   "passes_correct": 1.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 1.0
+  },
+  "reason": "ok",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 1348
+ },
+ {
+  "seed": "valid_time_mixed_batch",
+  "bug_class": "edge_case_missed",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "has_test": 1.0,
+   "screen_ok": 1.0,
+   "passes_correct": 0.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 0.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 1820
+ },
+ {
+  "seed": "valid_time_mixed_batch",
+  "bug_class": "edge_case_missed",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "has_test": 1.0,
+   "screen_ok": 1.0,
+   "passes_correct": 0.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 0.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 1025
+ },
+ {
+  "seed": "valid_time_mixed_batch",
+  "bug_class": "edge_case_missed",
+  "reward": 1.0,
+  "components": {
+   "catches_bug": 1.0,
+   "has_test": 1.0,
+   "screen_ok": 1.0,
+   "passes_correct": 1.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 1.0
+  },
+  "reason": "ok",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 1551
+ }
+]

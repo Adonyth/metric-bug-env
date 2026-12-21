@@ -1,0 +1,4 @@
+{
+  "model": "claude-sonnet-5-5",
+  "note": "Hard seeds only, 3 attempts each, 2026-12-21. The replies came from the provider's batch API, with the environment's own messages and at most 4096 output tokens; `scripts/grade_replies.py` graded them."
+}
