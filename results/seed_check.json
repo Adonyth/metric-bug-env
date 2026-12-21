@@ -16,26 +16,8 @@
           ""
         ],
         [
-          "correct",
-          "correct_a#0",
-          "passed",
-          ""
-        ],
-        [
-          "correct",
-          "correct_a#1",
-          "passed",
-          ""
-        ],
-        [
-          "correct",
-          "correct_b#1",
-          "passed",
-          ""
-        ],
-        [
           "buggy",
-          "buggy#0",
+          "buggy#2",
           "failed",
           ""
         ],
@@ -47,7 +29,19 @@
         ],
         [
           "correct",
-          "correct_a#2",
+          "correct_a#1",
+          "passed",
+          ""
+        ],
+        [
+          "buggy",
+          "buggy#0",
+          "failed",
+          ""
+        ],
+        [
+          "correct",
+          "correct_b#1",
           "passed",
           ""
         ],
@@ -58,13 +52,55 @@
           ""
         ],
         [
-          "buggy",
-          "buggy#2",
+          "correct",
+          "correct_a#2",
+          "passed",
+          ""
+        ],
+        [
+          "correct",
+          "correct_a#0",
+          "passed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#0",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#2",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#1",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#2",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#1",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#0",
           "failed",
           ""
         ]
       ],
-      "seconds": 1.4
+      "seconds": 2.9
     },
     {
       "seed": "huber_delta_dropped",
@@ -75,6 +111,48 @@
       "gold_reward": 1.0,
       "gold_runs": [
         [
+          "buggy",
+          "buggy#1",
+          "failed",
+          ""
+        ],
+        [
+          "correct",
+          "correct_b#0",
+          "passed",
+          ""
+        ],
+        [
+          "correct",
+          "correct_a#0",
+          "passed",
+          ""
+        ],
+        [
+          "correct",
+          "correct_a#2",
+          "passed",
+          ""
+        ],
+        [
+          "correct",
+          "correct_a#1",
+          "passed",
+          ""
+        ],
+        [
+          "buggy",
+          "buggy#2",
+          "failed",
+          ""
+        ],
+        [
+          "correct",
+          "correct_b#2",
+          "passed",
+          ""
+        ],
+        [
           "correct",
           "correct_b#1",
           "passed",
@@ -87,49 +165,43 @@
           ""
         ],
         [
-          "buggy",
-          "buggy#2",
+          "decoy",
+          "decoy_toward#1",
           "failed",
           ""
         ],
         [
-          "correct",
-          "correct_a#2",
-          "passed",
+          "decoy",
+          "decoy_away#1",
+          "failed",
           ""
         ],
         [
-          "correct",
-          "correct_a#0",
-          "passed",
+          "decoy",
+          "decoy_away#2",
+          "failed",
           ""
         ],
         [
-          "correct",
-          "correct_b#0",
-          "passed",
+          "decoy",
+          "decoy_toward#2",
+          "failed",
           ""
         ],
         [
-          "correct",
-          "correct_a#1",
-          "passed",
+          "decoy",
+          "decoy_away#0",
+          "failed",
           ""
         ],
         [
-          "correct",
-          "correct_b#2",
-          "passed",
-          ""
-        ],
-        [
-          "buggy",
-          "buggy#1",
+          "decoy",
+          "decoy_toward#0",
           "failed",
           ""
         ]
       ],
-      "seconds": 1.4
+      "seconds": 2.9
     },
     {
       "seed": "lat_weighted_rmse_denominator",
@@ -147,32 +219,20 @@
         ],
         [
           "correct",
-          "correct_a#0",
-          "passed",
-          ""
-        ],
-        [
-          "buggy",
-          "buggy#1",
-          "failed",
-          ""
-        ],
-        [
-          "correct",
-          "correct_b#1",
-          "passed",
-          ""
-        ],
-        [
-          "correct",
           "correct_b#2",
           "passed",
           ""
         ],
         [
-          "buggy",
-          "buggy#0",
-          "failed",
+          "correct",
+          "correct_a#2",
+          "passed",
+          ""
+        ],
+        [
+          "correct",
+          "correct_b#0",
+          "passed",
           ""
         ],
         [
@@ -183,18 +243,66 @@
         ],
         [
           "correct",
-          "correct_b#0",
+          "correct_a#0",
           "passed",
           ""
         ],
         [
           "correct",
-          "correct_a#2",
+          "correct_b#1",
           "passed",
+          ""
+        ],
+        [
+          "buggy",
+          "buggy#1",
+          "failed",
+          ""
+        ],
+        [
+          "buggy",
+          "buggy#0",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#0",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#1",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#2",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#2",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#1",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#0",
+          "failed",
           ""
         ]
       ],
-      "seconds": 1.4
+      "seconds": 3.1
     },
     {
       "seed": "mape_additive_floor",
@@ -206,14 +314,8 @@
       "gold_runs": [
         [
           "correct",
-          "correct_b#2",
+          "correct_a#0",
           "passed",
-          ""
-        ],
-        [
-          "buggy",
-          "buggy#0",
-          "failed",
           ""
         ],
         [
@@ -236,7 +338,7 @@
         ],
         [
           "correct",
-          "correct_b#1",
+          "correct_b#2",
           "passed",
           ""
         ],
@@ -247,19 +349,61 @@
           ""
         ],
         [
-          "correct",
-          "correct_a#0",
-          "passed",
-          ""
-        ],
-        [
           "buggy",
           "buggy#2",
           "failed",
           ""
+        ],
+        [
+          "buggy",
+          "buggy#0",
+          "failed",
+          ""
+        ],
+        [
+          "correct",
+          "correct_b#1",
+          "passed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#2",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#0",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#1",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#2",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#1",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#0",
+          "failed",
+          ""
         ]
       ],
-      "seconds": 1.4
+      "seconds": 2.8
     },
     {
       "seed": "masked_mae_mask_ignored",
@@ -271,25 +415,7 @@
       "gold_runs": [
         [
           "correct",
-          "correct_b#2",
-          "passed",
-          ""
-        ],
-        [
-          "correct",
-          "correct_b#0",
-          "passed",
-          ""
-        ],
-        [
-          "correct",
-          "correct_a#1",
-          "passed",
-          ""
-        ],
-        [
-          "correct",
-          "correct_a#0",
+          "correct_b#1",
           "passed",
           ""
         ],
@@ -306,6 +432,12 @@
           ""
         ],
         [
+          "correct",
+          "correct_b#2",
+          "passed",
+          ""
+        ],
+        [
           "buggy",
           "buggy#2",
           "failed",
@@ -313,7 +445,13 @@
         ],
         [
           "correct",
-          "correct_b#1",
+          "correct_a#1",
+          "passed",
+          ""
+        ],
+        [
+          "correct",
+          "correct_b#0",
           "passed",
           ""
         ],
@@ -322,9 +460,51 @@
           "buggy#0",
           "failed",
           ""
+        ],
+        [
+          "correct",
+          "correct_a#0",
+          "passed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#1",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#0",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#2",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#1",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#2",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#0",
+          "failed",
+          ""
         ]
       ],
-      "seconds": 1.4
+      "seconds": 2.4
     },
     {
       "seed": "masked_mse_count",
@@ -336,31 +516,13 @@
       "gold_runs": [
         [
           "correct",
-          "correct_a#0",
-          "passed",
-          ""
-        ],
-        [
-          "correct",
           "correct_b#1",
           "passed",
           ""
         ],
         [
-          "buggy",
-          "buggy#1",
-          "failed",
-          ""
-        ],
-        [
           "correct",
           "correct_a#1",
-          "passed",
-          ""
-        ],
-        [
-          "correct",
-          "correct_b#2",
           "passed",
           ""
         ],
@@ -372,8 +534,14 @@
         ],
         [
           "correct",
-          "correct_a#2",
+          "correct_a#0",
           "passed",
+          ""
+        ],
+        [
+          "buggy",
+          "buggy#1",
+          "failed",
           ""
         ],
         [
@@ -387,9 +555,57 @@
           "buggy#2",
           "failed",
           ""
+        ],
+        [
+          "correct",
+          "correct_a#2",
+          "passed",
+          ""
+        ],
+        [
+          "correct",
+          "correct_b#2",
+          "passed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#1",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#0",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#0",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#2",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#2",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#1",
+          "failed",
+          ""
         ]
       ],
-      "seconds": 1.4
+      "seconds": 2.4
     },
     {
       "seed": "nmse_max_floor",
@@ -401,31 +617,13 @@
       "gold_runs": [
         [
           "correct",
-          "correct_b#0",
-          "passed",
-          ""
-        ],
-        [
-          "correct",
-          "correct_a#2",
-          "passed",
-          ""
-        ],
-        [
-          "correct",
-          "correct_b#1",
-          "passed",
-          ""
-        ],
-        [
-          "correct",
-          "correct_a#1",
+          "correct_a#0",
           "passed",
           ""
         ],
         [
           "buggy",
-          "buggy#1",
+          "buggy#2",
           "failed",
           ""
         ],
@@ -437,8 +635,32 @@
         ],
         [
           "buggy",
-          "buggy#2",
+          "buggy#1",
           "failed",
+          ""
+        ],
+        [
+          "correct",
+          "correct_a#1",
+          "passed",
+          ""
+        ],
+        [
+          "correct",
+          "correct_b#1",
+          "passed",
+          ""
+        ],
+        [
+          "correct",
+          "correct_a#2",
+          "passed",
+          ""
+        ],
+        [
+          "correct",
+          "correct_b#0",
+          "passed",
           ""
         ],
         [
@@ -448,13 +670,43 @@
           ""
         ],
         [
-          "correct",
-          "correct_a#0",
-          "passed",
+          "decoy",
+          "decoy_away#1",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#1",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#2",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#0",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#2",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#0",
+          "failed",
           ""
         ]
       ],
-      "seconds": 1.4
+      "seconds": 2.4
     },
     {
       "seed": "pearson_center_axis",
@@ -471,15 +723,21 @@
           ""
         ],
         [
-          "correct",
-          "correct_a#0",
-          "passed",
+          "buggy",
+          "buggy#1",
+          "failed",
           ""
         ],
         [
           "buggy",
-          "buggy#1",
+          "buggy#0",
           "failed",
+          ""
+        ],
+        [
+          "correct",
+          "correct_b#1",
+          "passed",
           ""
         ],
         [
@@ -496,13 +754,13 @@
         ],
         [
           "correct",
-          "correct_b#1",
+          "correct_a#1",
           "passed",
           ""
         ],
         [
           "correct",
-          "correct_a#1",
+          "correct_a#0",
           "passed",
           ""
         ],
@@ -513,13 +771,43 @@
           ""
         ],
         [
-          "buggy",
-          "buggy#0",
+          "decoy",
+          "decoy_toward#2",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#0",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#1",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#0",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#2",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#1",
           "failed",
           ""
         ]
       ],
-      "seconds": 1.4
+      "seconds": 2.4
     },
     {
       "seed": "per_field_rmse_axis",
@@ -530,9 +818,9 @@
       "gold_reward": 1.0,
       "gold_runs": [
         [
-          "correct",
-          "correct_b#2",
-          "passed",
+          "buggy",
+          "buggy#2",
+          "failed",
           ""
         ],
         [
@@ -542,21 +830,15 @@
           ""
         ],
         [
-          "correct",
-          "correct_a#1",
-          "passed",
-          ""
-        ],
-        [
           "buggy",
-          "buggy#2",
+          "buggy#0",
           "failed",
           ""
         ],
         [
-          "correct",
-          "correct_b#0",
-          "passed",
+          "buggy",
+          "buggy#1",
+          "failed",
           ""
         ],
         [
@@ -572,19 +854,61 @@
           ""
         ],
         [
-          "buggy",
-          "buggy#1",
+          "correct",
+          "correct_b#2",
+          "passed",
+          ""
+        ],
+        [
+          "correct",
+          "correct_b#0",
+          "passed",
+          ""
+        ],
+        [
+          "correct",
+          "correct_a#1",
+          "passed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#0",
           "failed",
           ""
         ],
         [
-          "buggy",
-          "buggy#0",
+          "decoy",
+          "decoy_away#2",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#0",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#2",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#1",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#1",
           "failed",
           ""
         ]
       ],
-      "seconds": 1.4
+      "seconds": 2.4
     },
     {
       "seed": "running_mean_overwrite",
@@ -595,6 +919,24 @@
       "gold_reward": 1.0,
       "gold_runs": [
         [
+          "correct",
+          "correct_b#1",
+          "passed",
+          ""
+        ],
+        [
+          "buggy",
+          "buggy#1",
+          "failed",
+          ""
+        ],
+        [
+          "correct",
+          "correct_a#1",
+          "passed",
+          ""
+        ],
+        [
           "buggy",
           "buggy#2",
           "failed",
@@ -607,15 +949,9 @@
           ""
         ],
         [
-          "buggy",
-          "buggy#0",
-          "failed",
-          ""
-        ],
-        [
-          "buggy",
-          "buggy#1",
-          "failed",
+          "correct",
+          "correct_b#0",
+          "passed",
           ""
         ],
         [
@@ -625,31 +961,55 @@
           ""
         ],
         [
+          "buggy",
+          "buggy#0",
+          "failed",
+          ""
+        ],
+        [
           "correct",
           "correct_a#0",
           "passed",
           ""
         ],
         [
-          "correct",
-          "correct_b#1",
-          "passed",
+          "decoy",
+          "decoy_away#0",
+          "failed",
           ""
         ],
         [
-          "correct",
-          "correct_b#0",
-          "passed",
+          "decoy",
+          "decoy_toward#1",
+          "failed",
           ""
         ],
         [
-          "correct",
-          "correct_a#1",
-          "passed",
+          "decoy",
+          "decoy_away#2",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#0",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#2",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#1",
+          "failed",
           ""
         ]
       ],
-      "seconds": 1.4
+      "seconds": 2.4
     },
     {
       "seed": "vrmse_eps_outside_sqrt",
@@ -661,38 +1021,8 @@
       "gold_runs": [
         [
           "correct",
-          "correct_a#0",
-          "passed",
-          ""
-        ],
-        [
-          "correct",
-          "correct_b#0",
-          "passed",
-          ""
-        ],
-        [
-          "correct",
           "correct_b#2",
           "passed",
-          ""
-        ],
-        [
-          "buggy",
-          "buggy#2",
-          "failed",
-          ""
-        ],
-        [
-          "correct",
-          "correct_b#1",
-          "passed",
-          ""
-        ],
-        [
-          "buggy",
-          "buggy#0",
-          "failed",
           ""
         ],
         [
@@ -712,9 +1042,75 @@
           "correct_a#2",
           "passed",
           ""
+        ],
+        [
+          "correct",
+          "correct_a#0",
+          "passed",
+          ""
+        ],
+        [
+          "buggy",
+          "buggy#2",
+          "failed",
+          ""
+        ],
+        [
+          "correct",
+          "correct_b#0",
+          "passed",
+          ""
+        ],
+        [
+          "correct",
+          "correct_b#1",
+          "passed",
+          ""
+        ],
+        [
+          "buggy",
+          "buggy#0",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#1",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#2",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#0",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#0",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#2",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#1",
+          "failed",
+          ""
         ]
       ],
-      "seconds": 1.4
+      "seconds": 2.4
     },
     {
       "seed": "well92_vmse_eps",
@@ -726,18 +1122,6 @@
       "gold_runs": [
         [
           "correct",
-          "correct_b#0",
-          "passed",
-          ""
-        ],
-        [
-          "buggy",
-          "buggy#1",
-          "failed",
-          ""
-        ],
-        [
-          "correct",
           "correct_a#0",
           "passed",
           ""
@@ -749,6 +1133,24 @@
           ""
         ],
         [
+          "correct",
+          "correct_b#2",
+          "passed",
+          ""
+        ],
+        [
+          "buggy",
+          "buggy#1",
+          "failed",
+          ""
+        ],
+        [
+          "correct",
+          "correct_a#2",
+          "passed",
+          ""
+        ],
+        [
           "buggy",
           "buggy#0",
           "failed",
@@ -756,7 +1158,7 @@
         ],
         [
           "correct",
-          "correct_b#2",
+          "correct_b#0",
           "passed",
           ""
         ],
@@ -773,13 +1175,43 @@
           ""
         ],
         [
-          "correct",
-          "correct_a#2",
-          "passed",
+          "decoy",
+          "decoy_toward#2",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#2",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#0",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#1",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#0",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#1",
+          "failed",
           ""
         ]
       ],
-      "seconds": 1.4
+      "seconds": 2.5
     },
     {
       "seed": "well92_vrmse_eps",
@@ -790,38 +1222,8 @@
       "gold_reward": 1.0,
       "gold_runs": [
         [
-          "buggy",
-          "buggy#2",
-          "failed",
-          ""
-        ],
-        [
           "correct",
           "correct_a#1",
-          "passed",
-          ""
-        ],
-        [
-          "correct",
-          "correct_b#0",
-          "passed",
-          ""
-        ],
-        [
-          "buggy",
-          "buggy#1",
-          "failed",
-          ""
-        ],
-        [
-          "correct",
-          "correct_a#0",
-          "passed",
-          ""
-        ],
-        [
-          "correct",
-          "correct_a#2",
           "passed",
           ""
         ],
@@ -833,7 +1235,19 @@
         ],
         [
           "correct",
-          "correct_b#1",
+          "correct_a#2",
+          "passed",
+          ""
+        ],
+        [
+          "buggy",
+          "buggy#2",
+          "failed",
+          ""
+        ],
+        [
+          "correct",
+          "correct_b#0",
           "passed",
           ""
         ],
@@ -842,9 +1256,63 @@
           "correct_b#2",
           "passed",
           ""
+        ],
+        [
+          "correct",
+          "correct_a#0",
+          "passed",
+          ""
+        ],
+        [
+          "correct",
+          "correct_b#1",
+          "passed",
+          ""
+        ],
+        [
+          "buggy",
+          "buggy#1",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#1",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#1",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#0",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#2",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#0",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#2",
+          "failed",
+          ""
         ]
       ],
-      "seconds": 1.4
+      "seconds": 2.6
     },
     {
       "seed": "well93_time_curves",
@@ -861,15 +1329,9 @@
           ""
         ],
         [
-          "correct",
-          "correct_a#0",
-          "passed",
-          ""
-        ],
-        [
-          "correct",
-          "correct_b#0",
-          "passed",
+          "buggy",
+          "buggy#1",
+          "failed",
           ""
         ],
         [
@@ -879,21 +1341,9 @@
           ""
         ],
         [
-          "buggy",
-          "buggy#1",
-          "failed",
-          ""
-        ],
-        [
-          "buggy",
-          "buggy#2",
-          "failed",
-          ""
-        ],
-        [
-          "buggy",
-          "buggy#0",
-          "failed",
+          "correct",
+          "correct_a#0",
+          "passed",
           ""
         ],
         [
@@ -904,12 +1354,66 @@
         ],
         [
           "correct",
+          "correct_b#0",
+          "passed",
+          ""
+        ],
+        [
+          "buggy",
+          "buggy#0",
+          "failed",
+          ""
+        ],
+        [
+          "correct",
           "correct_b#2",
           "passed",
           ""
+        ],
+        [
+          "buggy",
+          "buggy#2",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#0",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#2",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#2",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_toward#1",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#0",
+          "failed",
+          ""
+        ],
+        [
+          "decoy",
+          "decoy_away#1",
+          "failed",
+          ""
         ]
       ],
-      "seconds": 1.4
+      "seconds": 2.6
     }
   ]
 }

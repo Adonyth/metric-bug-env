@@ -1,131 +1,131 @@
-20:19:44    INFO [f14c5958] Starting episode env=metric-bug-env idx=0 name=dataset_mse_unweighted id=dataset_mse_unweighted
-20:19:44 WARNING [f14c5958] rollout checkpointing is off: the 'subprocess' runtime takes no memory snapshots; a failed rollout retries from the start
-20:19:44    INFO [5ff29188] Starting episode env=metric-bug-env idx=0 name=dataset_mse_unweighted id=dataset_mse_unweighted
-20:19:44    INFO [4f262ed9] Starting episode env=metric-bug-env idx=0 name=dataset_mse_unweighted id=dataset_mse_unweighted
-20:19:44    INFO Started interception server url=http://127.0.0.1:50881
-20:19:44    INFO Grew interception pool to 1 server(s) multiplex=32
-20:20:12 WARNING [f14c5958/9f140faf agent] Failed rollout in 27.3s turns=0 branches=0 tokens=(input=0 output=0) timing=(boot=2ms setup=27.3s teardown=14ms) - HarnessError: harness setup: RuntimeError: failed to prepare uv script: error: Request failed after 3 retries in 27.0s
-20:20:12 WARNING [f14c5958] Failed episode in 27.4s rollouts=1 failed=1 - HarnessError: harness setup: RuntimeError: failed to prepare uv script: error: Request failed after 3 retries in 27.0s
-20:20:12    INFO [c918ace8] Starting episode env=metric-bug-env idx=1 name=huber_delta_dropped id=huber_delta_dropped
-20:20:34 WARNING [5ff29188/726fa0b8 agent] Failed rollout in 49.8s turns=0 branches=0 tokens=(input=0 output=0) timing=(boot=0ms setup=49.8s teardown=1ms) - HarnessError: harness setup: RuntimeError: failed to prepare uv script: error: Request failed after 3 retries in 22.5s
-20:20:34 WARNING [5ff29188] Failed episode in 49.8s rollouts=1 failed=1 - HarnessError: harness setup: RuntimeError: failed to prepare uv script: error: Request failed after 3 retries in 22.5s
-20:20:34    INFO [11bd74b8] Starting episode env=metric-bug-env idx=1 name=huber_delta_dropped id=huber_delta_dropped
-20:21:39    INFO [c918ace8/345711cd agent] Finished rollout in 1m 27s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=556 output=416) timing=(boot=1ms setup=52.9s agent=32.9s finalize=0ms score=1.4s teardown=1ms)
-20:21:39    INFO [c918ace8] Finished episode in 1m 27s rollouts=1 failed=0
-20:21:39    INFO [e5fbfc77] Starting episode env=metric-bug-env idx=1 name=huber_delta_dropped id=huber_delta_dropped
-20:21:52    INFO [4f262ed9/3964f735 agent] Finished rollout in 2m 7s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=472 output=272) timing=(boot=0ms setup=1m 20s agent=46.1s finalize=0ms score=1.5s teardown=0ms)
-20:21:52    INFO [4f262ed9] Finished episode in 2m 7s rollouts=1 failed=0
-20:21:52    INFO [bac8b36c] Starting episode env=metric-bug-env idx=2 name=lat_weighted_rmse_denominator id=lat_weighted_rmse_denominator
-20:22:04    INFO [11bd74b8/462fa430 agent] Finished rollout in 1m 29s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=0.000 has_test=1.000 passes_correct=1.000 screen_ok=1.000) tokens=(input=556 output=263) timing=(boot=0ms setup=30.4s agent=57.4s finalize=0ms score=1.5s teardown=0ms)
-20:22:04    INFO [11bd74b8] Finished episode in 1m 29s rollouts=1 failed=0
-20:22:04    INFO [423888a7] Starting episode env=metric-bug-env idx=2 name=lat_weighted_rmse_denominator id=lat_weighted_rmse_denominator
-20:22:18    INFO [e5fbfc77/9204da78 agent] Finished rollout in 38.9s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=556 output=337) timing=(boot=1ms setup=0ms agent=37.5s finalize=0ms score=1.4s teardown=0ms)
-20:22:18    INFO [e5fbfc77] Finished episode in 38.9s rollouts=1 failed=0
-20:22:18    INFO [5819672f] Starting episode env=metric-bug-env idx=2 name=lat_weighted_rmse_denominator id=lat_weighted_rmse_denominator
-20:22:34    INFO [bac8b36c/723bd6f9 agent] Finished rollout in 42.1s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=583 output=333) timing=(boot=0ms setup=0ms agent=40.7s finalize=0ms score=1.4s teardown=0ms)
-20:22:34    INFO [bac8b36c] Finished episode in 42.1s rollouts=1 failed=0
-20:22:34    INFO [43c34351] Starting episode env=metric-bug-env idx=3 name=mape_additive_floor id=mape_additive_floor
-20:22:48    INFO [423888a7/b9a8c760 agent] Finished rollout in 43.9s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=583 output=304) timing=(boot=0ms setup=0ms agent=42.5s finalize=0ms score=1.4s teardown=0ms)
-20:22:48    INFO [423888a7] Finished episode in 43.9s rollouts=1 failed=0
-20:22:48    INFO [4796c02f] Starting episode env=metric-bug-env idx=3 name=mape_additive_floor id=mape_additive_floor
-20:23:05    INFO [5819672f/e03250ec agent] Finished rollout in 47.3s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=583 output=413) timing=(boot=0ms setup=0ms agent=45.9s finalize=0ms score=1.4s teardown=0ms)
-20:23:05    INFO [5819672f] Finished episode in 47.3s rollouts=1 failed=0
-20:23:05    INFO [6080cbfe] Starting episode env=metric-bug-env idx=3 name=mape_additive_floor id=mape_additive_floor
-20:23:21    INFO [43c34351/ce5212e1 agent] Finished rollout in 46.2s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=493 output=315) timing=(boot=0ms setup=0ms agent=44.7s finalize=0ms score=1.5s teardown=0ms)
-20:23:21    INFO [43c34351] Finished episode in 46.2s rollouts=1 failed=0
-20:23:21    INFO [5db4f5f8] Starting episode env=metric-bug-env idx=4 name=masked_mae_mask_ignored id=masked_mae_mask_ignored
-20:23:46    INFO [4796c02f/7c6b190e agent] Finished rollout in 58.3s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=493 output=586) timing=(boot=0ms setup=0ms agent=56.9s finalize=0ms score=1.5s teardown=0ms)
-20:23:46    INFO [4796c02f] Finished episode in 58.4s rollouts=1 failed=0
-20:23:46    INFO [d827a798] Starting episode env=metric-bug-env idx=4 name=masked_mae_mask_ignored id=masked_mae_mask_ignored
-20:24:05    INFO [6080cbfe/ac49978a agent] Finished rollout in 1m 0s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=0.000 has_test=1.000 passes_correct=0.000 screen_ok=0.000) tokens=(input=493 output=492) timing=(boot=0ms setup=0ms agent=1m 0s finalize=0ms score=1ms teardown=0ms)
-20:24:05    INFO [6080cbfe] Finished episode in 1m 0s rollouts=1 failed=0
-20:24:05    INFO [fcf1f59f] Starting episode env=metric-bug-env idx=4 name=masked_mae_mask_ignored id=masked_mae_mask_ignored
-20:24:41    INFO [5db4f5f8/878d647d agent] Finished rollout in 1m 20s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=544 output=733) timing=(boot=0ms setup=0ms agent=1m 18s finalize=0ms score=1.5s teardown=1ms)
-20:24:41    INFO [5db4f5f8] Finished episode in 1m 20s rollouts=1 failed=0
-20:24:41    INFO [cbdd099d] Starting episode env=metric-bug-env idx=5 name=masked_mse_count id=masked_mse_count
-20:24:57    INFO [d827a798/72654c20 agent] Finished rollout in 1m 10s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=544 output=375) timing=(boot=0ms setup=0ms agent=1m 9s finalize=0ms score=1.5s teardown=0ms)
-20:24:57    INFO [d827a798] Finished episode in 1m 10s rollouts=1 failed=0
-20:24:57    INFO [97936424] Starting episode env=metric-bug-env idx=5 name=masked_mse_count id=masked_mse_count
-20:25:21    INFO [fcf1f59f/301b80b6 agent] Finished rollout in 1m 15s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=544 output=563) timing=(boot=0ms setup=0ms agent=1m 14s finalize=0ms score=1.4s teardown=0ms)
-20:25:21    INFO [fcf1f59f] Finished episode in 1m 15s rollouts=1 failed=0
-20:25:21    INFO [86c6d9d0] Starting episode env=metric-bug-env idx=5 name=masked_mse_count id=masked_mse_count
-20:25:52    INFO [cbdd099d/2fb95641 agent] Finished rollout in 1m 10s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=557 output=662) timing=(boot=0ms setup=0ms agent=1m 9s finalize=0ms score=1.5s teardown=0ms)
-20:25:52    INFO [cbdd099d] Finished episode in 1m 10s rollouts=1 failed=0
-20:25:52    INFO [89c32b90] Starting episode env=metric-bug-env idx=6 name=nmse_max_floor id=nmse_max_floor
-20:26:20    INFO [97936424/3e44f6a6 agent] Finished rollout in 1m 22s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=557 output=644) timing=(boot=0ms setup=0ms agent=1m 21s finalize=0ms score=1.5s teardown=0ms)
-20:26:20    INFO [97936424] Finished episode in 1m 22s rollouts=1 failed=0
-20:26:20    INFO [44ae4247] Starting episode env=metric-bug-env idx=6 name=nmse_max_floor id=nmse_max_floor
-20:26:45    INFO [86c6d9d0/150560ab agent] Finished rollout in 1m 24s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=557 output=600) timing=(boot=0ms setup=0ms agent=1m 23s finalize=0ms score=1.4s teardown=0ms)
-20:26:45    INFO [86c6d9d0] Finished episode in 1m 24s rollouts=1 failed=0
-20:26:45    INFO [aedaf7b9] Starting episode env=metric-bug-env idx=6 name=nmse_max_floor id=nmse_max_floor
-20:27:04    INFO [89c32b90/8ebe6cd6 agent] Finished rollout in 1m 11s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=502 output=381) timing=(boot=0ms setup=0ms agent=1m 10s finalize=0ms score=1.5s teardown=0ms)
-20:27:04    INFO [89c32b90] Finished episode in 1m 11s rollouts=1 failed=0
-20:27:04    INFO [85d0d936] Starting episode env=metric-bug-env idx=7 name=pearson_center_axis id=pearson_center_axis
-20:27:15    INFO [44ae4247/80a27800 agent] Finished rollout in 55.5s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=0.000 has_test=1.000 passes_correct=1.000 screen_ok=1.000) tokens=(input=502 output=266) timing=(boot=0ms setup=0ms agent=54.0s finalize=0ms score=1.5s teardown=0ms)
-20:27:15    INFO [44ae4247] Finished episode in 55.5s rollouts=1 failed=0
-20:27:15    INFO [ec83513e] Starting episode env=metric-bug-env idx=7 name=pearson_center_axis id=pearson_center_axis
-20:27:26    INFO [aedaf7b9/46ed8389 agent] Finished rollout in 40.4s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=502 output=255) timing=(boot=0ms setup=0ms agent=39.0s finalize=0ms score=1.4s teardown=0ms)
-20:27:26    INFO [aedaf7b9] Finished episode in 40.4s rollouts=1 failed=0
-20:27:26    INFO [926162d4] Starting episode env=metric-bug-env idx=7 name=pearson_center_axis id=pearson_center_axis
-20:27:48    INFO [85d0d936/f85594df agent] Finished rollout in 43.9s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=581 output=453) timing=(boot=0ms setup=0ms agent=42.4s finalize=0ms score=1.5s teardown=0ms)
-20:27:48    INFO [85d0d936] Finished episode in 43.9s rollouts=1 failed=0
-20:27:48    INFO [d4b41b00] Starting episode env=metric-bug-env idx=8 name=per_field_rmse_axis id=per_field_rmse_axis
-20:28:05    INFO [ec83513e/c6dbf284 agent] Finished rollout in 49.9s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=0.000 has_test=1.000 passes_correct=0.000 screen_ok=0.000) tokens=(input=581 output=436) timing=(boot=0ms setup=0ms agent=49.9s finalize=0ms score=2ms teardown=0ms)
-20:28:05    INFO [ec83513e] Finished episode in 49.9s rollouts=1 failed=0
-20:28:05    INFO [fa67068c] Starting episode env=metric-bug-env idx=8 name=per_field_rmse_axis id=per_field_rmse_axis
-20:28:18    INFO [926162d4/3d9e2056 agent] Finished rollout in 52.4s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=581 output=278) timing=(boot=0ms setup=0ms agent=51.0s finalize=0ms score=1.4s teardown=0ms)
-20:28:18    INFO [926162d4] Finished episode in 52.4s rollouts=1 failed=0
-20:28:18    INFO [66da23db] Starting episode env=metric-bug-env idx=8 name=per_field_rmse_axis id=per_field_rmse_axis
-20:28:39    INFO [d4b41b00/8c392418 agent] Finished rollout in 51.6s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=443 output=450) timing=(boot=0ms setup=0ms agent=50.1s finalize=0ms score=1.5s teardown=0ms)
-20:28:39    INFO [d4b41b00] Finished episode in 51.6s rollouts=1 failed=0
-20:28:39    INFO [0099e6c9] Starting episode env=metric-bug-env idx=9 name=running_mean_overwrite id=running_mean_overwrite
-20:29:02    INFO [fa67068c/f88364a9 agent] Finished rollout in 57.0s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=443 output=530) timing=(boot=0ms setup=0ms agent=55.5s finalize=0ms score=1.5s teardown=0ms)
-20:29:02    INFO [fa67068c] Finished episode in 57.0s rollouts=1 failed=0
-20:29:02    INFO [52ab8864] Starting episode env=metric-bug-env idx=9 name=running_mean_overwrite id=running_mean_overwrite
-20:29:16    INFO [66da23db/a0131999 agent] Finished rollout in 57.7s stop=agent_completed turns=1 branches=1 reward=1.000 rewards=(catches_bug=1.000 fails_buggy=1.000 has_test=1.000 passes_correct=1.000 screen_ok=1.000) tokens=(input=443 output=331) timing=(boot=0ms setup=0ms agent=56.3s finalize=0ms score=1.4s teardown=0ms)
-20:29:16    INFO [66da23db] Finished episode in 57.7s rollouts=1 failed=0
-20:29:16    INFO [6ae58bc5] Starting episode env=metric-bug-env idx=9 name=running_mean_overwrite id=running_mean_overwrite
-20:29:32    INFO [0099e6c9/c7326576 agent] Finished rollout in 53.0s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=472 output=335) timing=(boot=0ms setup=0ms agent=51.5s finalize=0ms score=1.5s teardown=0ms)
-20:29:32    INFO [0099e6c9] Finished episode in 53.0s rollouts=1 failed=0
-20:29:32    INFO [d69aed10] Starting episode env=metric-bug-env idx=10 name=vrmse_eps_outside_sqrt id=vrmse_eps_outside_sqrt
-20:29:49    INFO [52ab8864/db084dac agent] Finished rollout in 47.6s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=472 output=405) timing=(boot=0ms setup=0ms agent=46.1s finalize=0ms score=1.5s teardown=0ms)
-20:29:49    INFO [52ab8864] Finished episode in 47.6s rollouts=1 failed=0
-20:29:49    INFO [01965e69] Starting episode env=metric-bug-env idx=10 name=vrmse_eps_outside_sqrt id=vrmse_eps_outside_sqrt
-20:30:05    INFO [6ae58bc5/35e7f4a4 agent] Finished rollout in 48.8s stop=agent_completed turns=1 branches=1 reward=1.000 rewards=(catches_bug=1.000 fails_buggy=1.000 has_test=1.000 passes_correct=1.000 screen_ok=1.000) tokens=(input=472 output=360) timing=(boot=0ms setup=0ms agent=47.4s finalize=0ms score=1.4s teardown=0ms)
-20:30:05    INFO [6ae58bc5] Finished episode in 48.8s rollouts=1 failed=0
-20:30:05    INFO [9b3a5f80] Starting episode env=metric-bug-env idx=10 name=vrmse_eps_outside_sqrt id=vrmse_eps_outside_sqrt
-20:30:18    INFO [d69aed10/8ff66d9a agent] Finished rollout in 45.6s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=525 output=258) timing=(boot=0ms setup=0ms agent=44.1s finalize=0ms score=1.5s teardown=0ms)
-20:30:18    INFO [d69aed10] Finished episode in 45.6s rollouts=1 failed=0
-20:30:18    INFO [56be24aa] Starting episode env=metric-bug-env idx=11 name=well92_vmse_eps id=well92_vmse_eps
-20:30:33    INFO [01965e69/a0178114 agent] Finished rollout in 43.2s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=0.000 has_test=1.000 passes_correct=1.000 screen_ok=1.000) tokens=(input=525 output=347) timing=(boot=0ms setup=0ms agent=41.7s finalize=0ms score=1.5s teardown=0ms)
-20:30:33    INFO [01965e69] Finished episode in 43.2s rollouts=1 failed=0
-20:30:33    INFO [5d8a130e] Starting episode env=metric-bug-env idx=11 name=well92_vmse_eps id=well92_vmse_eps
-20:30:43    INFO [9b3a5f80/afc3c7d8 agent] Finished rollout in 38.7s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=525 output=255) timing=(boot=0ms setup=0ms agent=37.3s finalize=0ms score=1.4s teardown=0ms)
-20:30:43    INFO [9b3a5f80] Finished episode in 38.7s rollouts=1 failed=0
-20:30:43    INFO [64c4df09] Starting episode env=metric-bug-env idx=11 name=well92_vmse_eps id=well92_vmse_eps
-20:31:01    INFO [56be24aa/1516915a agent] Finished rollout in 43.1s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=1025 output=305) timing=(boot=0ms setup=0ms agent=41.7s finalize=0ms score=1.5s teardown=0ms)
-20:31:01    INFO [56be24aa] Finished episode in 43.1s rollouts=1 failed=0
-20:31:01    INFO [e2df5bee] Starting episode env=metric-bug-env idx=12 name=well92_vrmse_eps id=well92_vrmse_eps
-20:31:11    INFO [5d8a130e/b0fc8ffe agent] Finished rollout in 38.0s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=1025 output=225) timing=(boot=0ms setup=0ms agent=36.6s finalize=0ms score=1.4s teardown=0ms)
-20:31:11    INFO [5d8a130e] Finished episode in 38.0s rollouts=1 failed=0
-20:31:11    INFO [5d4b1c1b] Starting episode env=metric-bug-env idx=12 name=well92_vrmse_eps id=well92_vrmse_eps
-20:31:26    INFO [64c4df09/0fe043a6 agent] Finished rollout in 42.3s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=1025 output=340) timing=(boot=1ms setup=0ms agent=40.9s finalize=0ms score=1.4s teardown=0ms)
-20:31:26    INFO [64c4df09] Finished episode in 42.3s rollouts=1 failed=0
-20:31:26    INFO [a65d09ef] Starting episode env=metric-bug-env idx=12 name=well92_vrmse_eps id=well92_vrmse_eps
-20:31:52    INFO [e2df5bee/2b461418 agent] Finished rollout in 51.2s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=1031 output=523) timing=(boot=1ms setup=0ms agent=49.7s finalize=0ms score=1.5s teardown=0ms)
-20:31:52    INFO [e2df5bee] Finished episode in 51.2s rollouts=1 failed=0
-20:31:52    INFO [1e7d0a78] Starting episode env=metric-bug-env idx=13 name=well93_time_curves id=well93_time_curves
-20:32:08    INFO [5d4b1c1b/6d770b3c agent] Finished rollout in 57.2s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=1031 output=358) timing=(boot=0ms setup=0ms agent=55.7s finalize=0ms score=1.5s teardown=0ms)
-20:32:08    INFO [5d4b1c1b] Finished episode in 57.2s rollouts=1 failed=0
-20:32:08    INFO [2d5d5e38] Starting episode env=metric-bug-env idx=13 name=well93_time_curves id=well93_time_curves
-20:32:20    INFO [a65d09ef/dc1ae68e agent] Finished rollout in 54.0s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=1031 output=271) timing=(boot=0ms setup=0ms agent=52.6s finalize=0ms score=1.4s teardown=0ms)
-20:32:20    INFO [a65d09ef] Finished episode in 54.0s rollouts=1 failed=0
-20:32:20    INFO [637dd1ca] Starting episode env=metric-bug-env idx=13 name=well93_time_curves id=well93_time_curves
-20:32:43    INFO [1e7d0a78/6b289a3c agent] Finished rollout in 50.8s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=826 output=457) timing=(boot=0ms setup=0ms agent=49.3s finalize=0ms score=1.5s teardown=0ms)
-20:32:43    INFO [1e7d0a78] Finished episode in 50.8s rollouts=1 failed=0
-20:33:08    INFO [2d5d5e38/c96040c8 agent] Finished rollout in 59.7s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=826 output=564) timing=(boot=0ms setup=0ms agent=58.3s finalize=0ms score=1.4s teardown=0ms)
-20:33:08    INFO [2d5d5e38] Finished episode in 59.7s rollouts=1 failed=0
-20:33:32    INFO [637dd1ca/0a1e7b3e agent] Finished rollout in 1m 12s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=826 output=552) timing=(boot=0ms setup=0ms agent=1m 10s finalize=0ms score=1.4s teardown=0ms)
-20:33:32    INFO [637dd1ca] Finished episode in 1m 12s rollouts=1 failed=0
-20:33:32    INFO Stopped interception server url=http://127.0.0.1:50881
-40/42 episodes ok, mean reward 0.048: results/eval/metric-bug-env--qwen2.5:7b-instruct--null--955a9027
+16:30:20    INFO [5aeb9584] Starting episode env=metric-bug-env idx=0 name=dataset_mse_unweighted id=dataset_mse_unweighted
+16:30:20 WARNING [5aeb9584] rollout checkpointing is off: the 'subprocess' runtime takes no memory snapshots; a failed rollout retries from the start
+16:30:20    INFO [08e7f272] Starting episode env=metric-bug-env idx=0 name=dataset_mse_unweighted id=dataset_mse_unweighted
+16:30:20    INFO [1258d27d] Starting episode env=metric-bug-env idx=0 name=dataset_mse_unweighted id=dataset_mse_unweighted
+16:30:20    INFO Started interception server url=http://127.0.0.1:57442
+16:30:20    INFO Grew interception pool to 1 server(s) multiplex=32
+16:34:51    INFO [08e7f272/8576e55a agent] Finished rollout in 4m 30s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=511 output=455) timing=(boot=1ms setup=22.3s agent=4m 2s finalize=0ms score=5.2s teardown=112ms)
+16:34:51    INFO [08e7f272] Finished episode in 4m 30s rollouts=1 failed=0
+16:34:51    INFO [9b4794ad] Starting episode env=metric-bug-env idx=1 name=huber_delta_dropped id=huber_delta_dropped
+16:35:23    INFO [1258d27d/1af40e18 agent] Finished rollout in 5m 2s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=0.000 fails_decoys=0.000 has_test=1.000 passes_correct=1.000 screen_ok=1.000) tokens=(input=511 output=345) timing=(boot=0ms setup=22.3s agent=4m 35s finalize=0ms score=5.3s teardown=5ms)
+16:35:23    INFO [1258d27d] Finished episode in 5m 2s rollouts=1 failed=0
+16:35:23    INFO [53285141] Starting episode env=metric-bug-env idx=1 name=huber_delta_dropped id=huber_delta_dropped
+16:35:53    INFO [5aeb9584/78b2e835 agent] Finished rollout in 5m 32s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=511 output=254) timing=(boot=8ms setup=22.3s agent=5m 5s finalize=0ms score=4.5s teardown=14ms)
+16:35:53    INFO [5aeb9584] Finished episode in 5m 32s rollouts=1 failed=0
+16:35:53    INFO [a8e36455] Starting episode env=metric-bug-env idx=1 name=huber_delta_dropped id=huber_delta_dropped
+16:36:34    INFO [9b4794ad/659033cb agent] Finished rollout in 1m 43s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=595 output=300) timing=(boot=20ms setup=36ms agent=1m 38s finalize=0ms score=4.6s teardown=1ms)
+16:36:34    INFO [9b4794ad] Finished episode in 1m 43s rollouts=1 failed=0
+16:36:34    INFO [e95db28a] Starting episode env=metric-bug-env idx=2 name=lat_weighted_rmse_denominator id=lat_weighted_rmse_denominator
+16:37:09    INFO [53285141/13c9d09c agent] Finished rollout in 1m 45s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=595 output=402) timing=(boot=2ms setup=1ms agent=1m 43s finalize=0ms score=2.3s teardown=1ms)
+16:37:09    INFO [53285141] Finished episode in 1m 45s rollouts=1 failed=0
+16:37:09    INFO [36e03adf] Starting episode env=metric-bug-env idx=2 name=lat_weighted_rmse_denominator id=lat_weighted_rmse_denominator
+16:37:25    INFO [a8e36455/bb630ff9 agent] Finished rollout in 1m 32s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=595 output=392) timing=(boot=1ms setup=8ms agent=1m 29s finalize=0ms score=2.2s teardown=1ms)
+16:37:25    INFO [a8e36455] Finished episode in 1m 32s rollouts=1 failed=0
+16:37:25    INFO [88e89115] Starting episode env=metric-bug-env idx=2 name=lat_weighted_rmse_denominator id=lat_weighted_rmse_denominator
+16:39:10    INFO [36e03adf/7a71449e agent] Finished rollout in 2m 1s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=622 output=794) timing=(boot=1ms setup=1ms agent=1m 58s finalize=1ms score=2.9s teardown=4ms)
+16:39:10    INFO [36e03adf] Finished episode in 2m 1s rollouts=1 failed=0
+16:39:10    INFO [b239a2b7] Starting episode env=metric-bug-env idx=3 name=mape_additive_floor id=mape_additive_floor
+16:39:30    INFO [e95db28a/4f32adc0 agent] Finished rollout in 2m 56s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=622 output=297) timing=(boot=1ms setup=1ms agent=2m 53s finalize=0ms score=2.6s teardown=2ms)
+16:39:30    INFO [e95db28a] Finished episode in 2m 56s rollouts=1 failed=0
+16:39:30    INFO [53081f03] Starting episode env=metric-bug-env idx=3 name=mape_additive_floor id=mape_additive_floor
+16:40:10    INFO [88e89115/84e2c809 agent] Finished rollout in 2m 44s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=0.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=622 output=578) timing=(boot=1ms setup=0ms agent=2m 41s finalize=0ms score=3.1s teardown=2ms)
+16:40:10    INFO [88e89115] Finished episode in 2m 44s rollouts=1 failed=0
+16:40:10    INFO [f495a40b] Starting episode env=metric-bug-env idx=3 name=mape_additive_floor id=mape_additive_floor
+16:40:45    INFO [b239a2b7/beda2218 agent] Finished rollout in 1m 35s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=532 output=511) timing=(boot=2ms setup=1ms agent=1m 32s finalize=0ms score=2.7s teardown=2ms)
+16:40:45    INFO [b239a2b7] Finished episode in 1m 35s rollouts=1 failed=0
+16:40:45    INFO [1be1ed6c] Starting episode env=metric-bug-env idx=4 name=masked_mae_mask_ignored id=masked_mae_mask_ignored
+16:41:22    INFO [53081f03/5d4f2232 agent] Finished rollout in 1m 51s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=532 output=498) timing=(boot=1ms setup=1ms agent=1m 48s finalize=0ms score=2.7s teardown=1ms)
+16:41:22    INFO [53081f03] Finished episode in 1m 51s rollouts=1 failed=0
+16:41:22    INFO [5fdd2dd9] Starting episode env=metric-bug-env idx=4 name=masked_mae_mask_ignored id=masked_mae_mask_ignored
+16:41:55    INFO [f495a40b/cd72369c agent] Finished rollout in 1m 45s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=532 output=501) timing=(boot=1ms setup=1ms agent=1m 42s finalize=0ms score=2.7s teardown=1ms)
+16:41:55    INFO [f495a40b] Finished episode in 1m 45s rollouts=1 failed=0
+16:41:55    INFO [b0c1bbec] Starting episode env=metric-bug-env idx=4 name=masked_mae_mask_ignored id=masked_mae_mask_ignored
+16:42:15    INFO [1be1ed6c/82ceefbd agent] Finished rollout in 1m 29s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=0.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=0.000) tokens=(input=583 output=288) timing=(boot=1ms setup=1ms agent=1m 29s finalize=0ms score=4ms teardown=2ms)
+16:42:15    INFO [1be1ed6c] Finished episode in 1m 29s rollouts=1 failed=0
+16:42:15    INFO [d0c20629] Starting episode env=metric-bug-env idx=5 name=masked_mse_count id=masked_mse_count
+16:42:47    INFO [5fdd2dd9/38cc9936 agent] Finished rollout in 1m 24s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=0.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=583 output=405) timing=(boot=1ms setup=1ms agent=1m 20s finalize=0ms score=4.2s teardown=3ms)
+16:42:47    INFO [5fdd2dd9] Finished episode in 1m 24s rollouts=1 failed=0
+16:42:47    INFO [8e258fab] Starting episode env=metric-bug-env idx=5 name=masked_mse_count id=masked_mse_count
+16:43:08    INFO [b0c1bbec/f2e0bc2a agent] Finished rollout in 1m 13s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=0.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=0.000) tokens=(input=583 output=319) timing=(boot=1ms setup=1ms agent=1m 13s finalize=0ms score=4ms teardown=2ms)
+16:43:08    INFO [b0c1bbec] Finished episode in 1m 13s rollouts=1 failed=0
+16:43:08    INFO [91ec504a] Starting episode env=metric-bug-env idx=5 name=masked_mse_count id=masked_mse_count
+16:43:48    INFO [d0c20629/6e7101eb agent] Finished rollout in 1m 33s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=0.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=0.000) tokens=(input=596 output=573) timing=(boot=2ms setup=1ms agent=1m 33s finalize=0ms score=6ms teardown=2ms)
+16:43:48    INFO [d0c20629] Finished episode in 1m 33s rollouts=1 failed=0
+16:43:48    INFO [9fedf8d6] Starting episode env=metric-bug-env idx=6 name=nmse_max_floor id=nmse_max_floor
+16:44:59    INFO [8e258fab/18687fa3 agent] Finished rollout in 2m 11s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=596 output=840) timing=(boot=1ms setup=1ms agent=2m 5s finalize=0ms score=6.5s teardown=2ms)
+16:44:59    INFO [8e258fab] Finished episode in 2m 11s rollouts=1 failed=0
+16:44:59    INFO [ee6ad161] Starting episode env=metric-bug-env idx=6 name=nmse_max_floor id=nmse_max_floor
+16:46:41    INFO [91ec504a/dbfdf6b1 agent] Finished rollout in 3m 32s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=596 output=573) timing=(boot=1ms setup=2ms agent=3m 28s finalize=0ms score=4.5s teardown=2ms)
+16:46:41    INFO [91ec504a] Finished episode in 3m 32s rollouts=1 failed=0
+16:46:41    INFO [db5757d8] Starting episode env=metric-bug-env idx=6 name=nmse_max_floor id=nmse_max_floor
+16:47:18    INFO [9fedf8d6/1477b29a agent] Finished rollout in 3m 29s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=0.000 fails_decoys=0.000 has_test=1.000 passes_correct=1.000 screen_ok=1.000) tokens=(input=541 output=294) timing=(boot=2ms setup=1ms agent=3m 25s finalize=0ms score=4.9s teardown=2ms)
+16:47:18    INFO [9fedf8d6] Finished episode in 3m 29s rollouts=1 failed=0
+16:47:18    INFO [f9b13e08] Starting episode env=metric-bug-env idx=7 name=pearson_center_axis id=pearson_center_axis
+16:48:05    INFO [ee6ad161/35c20ae9 agent] Finished rollout in 3m 6s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=541 output=286) timing=(boot=1ms setup=2ms agent=3m 1s finalize=0ms score=4.6s teardown=2ms)
+16:48:05    INFO [ee6ad161] Finished episode in 3m 6s rollouts=1 failed=0
+16:48:05    INFO [d9675e64] Starting episode env=metric-bug-env idx=7 name=pearson_center_axis id=pearson_center_axis
+16:48:39    INFO [db5757d8/8f638a6b agent] Finished rollout in 1m 58s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=541 output=226) timing=(boot=1ms setup=1ms agent=1m 52s finalize=0ms score=5.9s teardown=1ms)
+16:48:39    INFO [db5757d8] Finished episode in 1m 58s rollouts=1 failed=0
+16:48:39    INFO [c677937d] Starting episode env=metric-bug-env idx=7 name=pearson_center_axis id=pearson_center_axis
+16:49:02    INFO [f9b13e08/391f6ed8 agent] Finished rollout in 1m 44s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=620 output=337) timing=(boot=2ms setup=1ms agent=1m 42s finalize=0ms score=2.0s teardown=1ms)
+16:49:02    INFO [f9b13e08] Finished episode in 1m 44s rollouts=1 failed=0
+16:49:02    INFO [a9797bf2] Starting episode env=metric-bug-env idx=8 name=per_field_rmse_axis id=per_field_rmse_axis
+16:49:37    INFO [d9675e64/79f75fba agent] Finished rollout in 1m 32s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=620 output=539) timing=(boot=0ms setup=0ms agent=1m 29s finalize=0ms score=2.4s teardown=1ms)
+16:49:37    INFO [d9675e64] Finished episode in 1m 32s rollouts=1 failed=0
+16:49:37    INFO [66ad1f9e] Starting episode env=metric-bug-env idx=8 name=per_field_rmse_axis id=per_field_rmse_axis
+16:49:58    INFO [c677937d/ab56af26 agent] Finished rollout in 1m 19s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=620 output=335) timing=(boot=1ms setup=1ms agent=1m 16s finalize=0ms score=2.2s teardown=1ms)
+16:49:58    INFO [c677937d] Finished episode in 1m 19s rollouts=1 failed=0
+16:49:58    INFO [e7c2574a] Starting episode env=metric-bug-env idx=8 name=per_field_rmse_axis id=per_field_rmse_axis
+16:50:25    INFO [a9797bf2/6c47d7e9 agent] Finished rollout in 1m 22s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=482 output=397) timing=(boot=0ms setup=0ms agent=1m 20s finalize=0ms score=2.2s teardown=1ms)
+16:50:25    INFO [a9797bf2] Finished episode in 1m 22s rollouts=1 failed=0
+16:50:25    INFO [3ebd94ba] Starting episode env=metric-bug-env idx=9 name=running_mean_overwrite id=running_mean_overwrite
+16:50:49    INFO [66ad1f9e/56638aae agent] Finished rollout in 1m 11s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=482 output=386) timing=(boot=2ms setup=1ms agent=1m 9s finalize=0ms score=2.2s teardown=1ms)
+16:50:49    INFO [66ad1f9e] Finished episode in 1m 11s rollouts=1 failed=0
+16:50:49    INFO [313f4f03] Starting episode env=metric-bug-env idx=9 name=running_mean_overwrite id=running_mean_overwrite
+16:51:20    INFO [e7c2574a/2d95d575 agent] Finished rollout in 1m 21s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=482 output=505) timing=(boot=1ms setup=0ms agent=1m 19s finalize=0ms score=2.1s teardown=1ms)
+16:51:20    INFO [e7c2574a] Finished episode in 1m 21s rollouts=1 failed=0
+16:51:20    INFO [d297cf0e] Starting episode env=metric-bug-env idx=9 name=running_mean_overwrite id=running_mean_overwrite
+16:51:42    INFO [3ebd94ba/73ef1052 agent] Finished rollout in 1m 16s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=511 output=301) timing=(boot=1ms setup=0ms agent=1m 14s finalize=0ms score=2.2s teardown=1ms)
+16:51:42    INFO [3ebd94ba] Finished episode in 1m 16s rollouts=1 failed=0
+16:51:42    INFO [f02917fa] Starting episode env=metric-bug-env idx=10 name=vrmse_eps_outside_sqrt id=vrmse_eps_outside_sqrt
+16:52:06    INFO [313f4f03/55066191 agent] Finished rollout in 1m 17s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=511 output=397) timing=(boot=1ms setup=0ms agent=1m 15s finalize=0ms score=1.7s teardown=1ms)
+16:52:06    INFO [313f4f03] Finished episode in 1m 17s rollouts=1 failed=0
+16:52:06    INFO [f7e70430] Starting episode env=metric-bug-env idx=10 name=vrmse_eps_outside_sqrt id=vrmse_eps_outside_sqrt
+16:52:24    INFO [d297cf0e/6b91372c agent] Finished rollout in 1m 4s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=511 output=348) timing=(boot=1ms setup=0ms agent=1m 2s finalize=0ms score=1.6s teardown=2ms)
+16:52:24    INFO [d297cf0e] Finished episode in 1m 4s rollouts=1 failed=0
+16:52:24    INFO [7c9fe31b] Starting episode env=metric-bug-env idx=10 name=vrmse_eps_outside_sqrt id=vrmse_eps_outside_sqrt
+16:52:40    INFO [f02917fa/447c5c2e agent] Finished rollout in 58.3s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=564 output=244) timing=(boot=1ms setup=0ms agent=56.7s finalize=0ms score=1.6s teardown=1ms)
+16:52:40    INFO [f02917fa] Finished episode in 58.3s rollouts=1 failed=0
+16:52:40    INFO [6e7bffec] Starting episode env=metric-bug-env idx=11 name=well92_vmse_eps id=well92_vmse_eps
+16:52:53    INFO [f7e70430/01a16ae3 agent] Finished rollout in 47.2s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=564 output=245) timing=(boot=1ms setup=0ms agent=45.6s finalize=0ms score=1.6s teardown=1ms)
+16:52:53    INFO [f7e70430] Finished episode in 47.2s rollouts=1 failed=0
+16:52:53    INFO [a090dba3] Starting episode env=metric-bug-env idx=11 name=well92_vmse_eps id=well92_vmse_eps
+16:53:03    INFO [7c9fe31b/2b388159 agent] Finished rollout in 39.0s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=564 output=198) timing=(boot=2ms setup=0ms agent=37.5s finalize=0ms score=1.5s teardown=7ms)
+16:53:03    INFO [7c9fe31b] Finished episode in 39.0s rollouts=1 failed=0
+16:53:03    INFO [e9732f6e] Starting episode env=metric-bug-env idx=11 name=well92_vmse_eps id=well92_vmse_eps
+16:53:20    INFO [6e7bffec/44860ee1 agent] Finished rollout in 39.8s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=1064 output=202) timing=(boot=0ms setup=0ms agent=38.0s finalize=0ms score=1.9s teardown=1ms)
+16:53:20    INFO [6e7bffec] Finished episode in 39.8s rollouts=1 failed=0
+16:53:20    INFO [86ff7820] Starting episode env=metric-bug-env idx=12 name=well92_vrmse_eps id=well92_vrmse_eps
+16:53:35    INFO [a090dba3/a2b95720 agent] Finished rollout in 41.5s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=0.000 fails_decoys=0.000 has_test=1.000 passes_correct=1.000 screen_ok=1.000) tokens=(input=1064 output=268) timing=(boot=0ms setup=0ms agent=39.8s finalize=0ms score=1.7s teardown=1ms)
+16:53:35    INFO [a090dba3] Finished episode in 41.5s rollouts=1 failed=0
+16:53:35    INFO [6a1efd25] Starting episode env=metric-bug-env idx=12 name=well92_vrmse_eps id=well92_vrmse_eps
+16:53:50    INFO [e9732f6e/35337cd3 agent] Finished rollout in 47.0s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=0.000 fails_decoys=0.000 has_test=1.000 passes_correct=1.000 screen_ok=1.000) tokens=(input=1064 output=297) timing=(boot=0ms setup=0ms agent=45.5s finalize=0ms score=1.5s teardown=1ms)
+16:53:50    INFO [e9732f6e] Finished episode in 47.0s rollouts=1 failed=0
+16:53:50    INFO [149ef4ec] Starting episode env=metric-bug-env idx=12 name=well92_vrmse_eps id=well92_vrmse_eps
+16:54:10    INFO [86ff7820/a6f8d839 agent] Finished rollout in 50.3s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=1070 output=299) timing=(boot=1ms setup=0ms agent=48.8s finalize=0ms score=1.6s teardown=1ms)
+16:54:10    INFO [86ff7820] Finished episode in 50.3s rollouts=1 failed=0
+16:54:10    INFO [3205e08c] Starting episode env=metric-bug-env idx=13 name=well93_time_curves id=well93_time_curves
+16:54:41    INFO [6a1efd25/b56fd7ba agent] Finished rollout in 1m 6s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=1070 output=557) timing=(boot=1ms setup=0ms agent=1m 4s finalize=0ms score=1.6s teardown=1ms)
+16:54:41    INFO [6a1efd25] Finished episode in 1m 6s rollouts=1 failed=0
+16:54:41    INFO [df2794aa] Starting episode env=metric-bug-env idx=13 name=well93_time_curves id=well93_time_curves
+16:55:03    INFO [149ef4ec/cedac616 agent] Finished rollout in 1m 12s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=1070 output=417) timing=(boot=2ms setup=0ms agent=1m 11s finalize=0ms score=1.6s teardown=1ms)
+16:55:03    INFO [149ef4ec] Finished episode in 1m 12s rollouts=1 failed=0
+16:55:03    INFO [12481bb6] Starting episode env=metric-bug-env idx=13 name=well93_time_curves id=well93_time_curves
+16:55:34    INFO [3205e08c/d97d4a97 agent] Finished rollout in 1m 23s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=865 output=482) timing=(boot=0ms setup=0ms agent=1m 21s finalize=0ms score=1.6s teardown=1ms)
+16:55:34    INFO [3205e08c] Finished episode in 1m 23s rollouts=1 failed=0
+16:56:04    INFO [df2794aa/a330d140 agent] Finished rollout in 1m 22s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=865 output=552) timing=(boot=1ms setup=0ms agent=1m 21s finalize=0ms score=1.6s teardown=1ms)
+16:56:04    INFO [df2794aa] Finished episode in 1m 22s rollouts=1 failed=0
+16:56:45    INFO [12481bb6/03d43100 agent] Finished rollout in 1m 41s stop=agent_completed turns=1 branches=1 reward=0.000 rewards=(catches_bug=0.000 fails_buggy=1.000 fails_decoys=0.000 has_test=1.000 passes_correct=0.000 screen_ok=1.000) tokens=(input=865 output=755) timing=(boot=0ms setup=0ms agent=1m 39s finalize=0ms score=1.6s teardown=2ms)
+16:56:45    INFO [12481bb6] Finished episode in 1m 41s rollouts=1 failed=0
+16:56:45    INFO Stopped interception server url=http://127.0.0.1:57442
+42/42 episodes ok, mean reward 0.000: results/eval/metric-bug-env--qwen2.5:7b-instruct--null--667cae7a

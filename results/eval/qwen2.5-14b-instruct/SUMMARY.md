@@ -1,18 +1,24 @@
 # Local evaluation: `qwen2.5:14b-instruct`
 
-Run directory: `results/eval/qwen2.5-14b-instruct`: 26 graded rollouts over 13 tasks, plus 2 that failed before grading (listed at the end, not counted). Reward is binary: 1 when the test fails on every hidden buggy run and passes on every hidden correct run.
+Run directory: `results/eval/qwen2.5-14b-instruct`: 28 graded rollouts over 14 tasks. Reward is binary: 1 when the test fails on every hidden buggy run and passes on every hidden correct run.
 
-- Mean reward: **0.000** (0/26 rollouts scored 1)
-- Reward histogram: 0: 26
-- Zero-weight components (mean over rollouts): `catches_bug` 0.00, `fails_buggy` 0.85, `has_test` 1.00, `passes_correct` 0.04, `screen_ok` 1.00
+- Mean reward: **0.000** (0/28 rollouts scored 1)
+- Reward histogram: 0: 28
+- Zero-weight components (mean over rollouts): `catches_bug` 0.00, `fails_buggy` 0.64, `fails_decoys` 0.00, `has_test` 1.00, `passes_correct` 0.11, `screen_ok` 0.96
 
 ## Why rollouts scored 0
 
 | reason | rollouts |
 |---|---|
-| fails_on_correct | 22 |
-| invalid_run | 3 |
-| passes_on_buggy | 1 |
+| fails_on_correct | 19 |
+| invalid_run | 4 |
+| passes_on_buggy | 3 |
+| runtime_violation | 1 |
+| screen | 1 |
+
+Most frequent static-screen violations:
+
+- syntax error: closing parenthesis ']' does not match opening parenthesis '(' (line 41) (1)
 
 ## By bug class
 
@@ -22,13 +28,14 @@ Run directory: `results/eval/qwen2.5-14b-instruct`: 26 graded rollouts over 13 t
 | denominator_floor | 6 | 0.00 |
 | mask_ignored | 4 | 0.00 |
 | param_dropped | 6 | 0.00 |
-| weighted_unweighted_mix | 2 | 0.00 |
+| weighted_unweighted_mix | 4 | 0.00 |
 | wrong_reduction_axis | 4 | 0.00 |
 
 ## By seed
 
 | seed | rewards | mean |
 |---|---|---|
+| `dataset_mse_unweighted` | 0 0 | 0.00 |
 | `huber_delta_dropped` | 0 0 | 0.00 |
 | `lat_weighted_rmse_denominator` | 0 0 | 0.00 |
 | `mape_additive_floor` | 0 0 | 0.00 |
@@ -42,8 +49,3 @@ Run directory: `results/eval/qwen2.5-14b-instruct`: 26 graded rollouts over 13 t
 | `well92_vmse_eps` | 0 0 | 0.00 |
 | `well92_vrmse_eps` | 0 0 | 0.00 |
 | `well93_time_curves` | 0 0 | 0.00 |
-
-## Failed before grading
-
-- `dataset_mse_unweighted`: harness setup: RuntimeError: failed to prepare uv script: error: Request failed after 3 retries in 22.3s Caused by: Failed to fetch: `https://pypi.org/simple/httpx/` Caused by: error sending request f
-- `dataset_mse_unweighted`: harness setup: RuntimeError: failed to prepare uv script: error: Request failed after 3 retries in 20.5s Caused by: Failed to fetch: `https://pypi.org/simple/httpx2/` Caused by: error sending request 

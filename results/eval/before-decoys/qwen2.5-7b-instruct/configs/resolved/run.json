@@ -1,0 +1,138 @@
+{
+  "env": {
+    "taskset": {
+      "task": {
+        "judges": [],
+        "stops": {},
+        "metrics": {},
+        "rewards": {},
+        "repeats": 3,
+        "timeout_s": 30.0,
+        "concurrency": 4,
+        "static_screen": true,
+        "sandbox": "auto"
+      },
+      "system_prompt": null,
+      "id": "metric-bug-env",
+      "seeds": null,
+      "bug_classes": null
+    },
+    "timeout": {
+      "episode": null,
+      "finalize": null
+    },
+    "retries": {
+      "max_retries": 0,
+      "rules": []
+    },
+    "max_concurrent_agents": 1,
+    "interception": {
+      "type": "elastic",
+      "multiplex": 32
+    },
+    "id": "",
+    "agent": {
+      "harness": {
+        "id": "null",
+        "env": {},
+        "forward_env": [],
+        "mcp_header_env": {},
+        "tool_timeout": 600.0,
+        "disabled_tools": null,
+        "dialect": "chat_completions",
+        "skills": [],
+        "compaction": null
+      },
+      "runtime": {
+        "type": "subprocess"
+      },
+      "scoring": {},
+      "deployment": {
+        "mode": "colocated",
+        "trust_compose": false
+      },
+      "model": null,
+      "client": null,
+      "sampling": null,
+      "max_turns": null,
+      "max_input_tokens": null,
+      "max_output_tokens": null,
+      "max_total_tokens": null,
+      "max_turn_tokens": null,
+      "timeout": {
+        "setup": null,
+        "rollout": null,
+        "finalize": null,
+        "scoring": null
+      },
+      "retries": {
+        "max_retries": 0,
+        "rules": []
+      },
+      "checkpoint": {
+        "interval": null,
+        "keep": "last"
+      },
+      "network_notice": true
+    }
+  },
+  "run": {
+    "name": "metric-bug-env--qwen2.5:7b-instruct--null--955a9027",
+    "dir": "metric-bug-env--qwen2.5:7b-instruct--null--955a9027"
+  },
+  "model": "qwen2.5:7b-instruct",
+  "client": {
+    "base_url": "http://localhost:11434/v1",
+    "api_key_var": "OLLAMA_API_KEY",
+    "headers": {},
+    "headers_from_env": {},
+    "timeout": {
+      "connect": 30.0,
+      "read": null,
+      "write": null,
+      "pool": null
+    },
+    "type": "eval",
+    "cache_retention": null
+  },
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": null,
+    "reasoning_effort": null,
+    "max_tokens": 1500
+  },
+  "select": {
+    "include": {
+      "idx": [],
+      "ids": [],
+      "keys": [],
+      "names": [],
+      "files": {
+        "idx": null,
+        "ids": null,
+        "keys": null,
+        "names": null
+      }
+    },
+    "exclude": {
+      "idx": [],
+      "ids": [],
+      "keys": [],
+      "names": [],
+      "files": {
+        "idx": null,
+        "ids": null,
+        "keys": null,
+        "names": null
+      }
+    },
+    "shuffle": false,
+    "seed": 0,
+    "skip": 0,
+    "limit": 14
+  },
+  "num_rollouts": 3,
+  "max_concurrent": 3,
+  "output_dir": "results/eval",
+  "verbose": false
+}

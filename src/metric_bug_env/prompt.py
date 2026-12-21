@@ -27,6 +27,8 @@ Rules:
 or inspect source code, bytecode, frames or dunder attributes; test files that do are rejected.
 - The correct implementation you are graded against is written differently from the code \
 below, so compare numbers with a tolerance (for example `numpy.allclose`), not with `==`.
+- Assert the correct results. The test is also run against other wrong implementations, so checking \
+only that the output differs from the code below, or lies on one side of it, scores nothing.
 - Make the test deterministic (seed any randomness). Do not skip or xfail tests.
 - Reply with exactly one ```python code block containing the complete test file.
 

@@ -1,5 +1,7 @@
 """Grade a candidate test file: reward 1 iff it fails on every hidden buggy variant and
-passes on every hidden correct variant, with no rule violations anywhere.
+passes on every hidden correct variant, with no rule violations anywhere. The buggy variants
+are the shown bug and two decoys (``metric_bug_env.decoys``), which are wrong on the same
+inputs in other ways: a test has to pin the correct result, not just differ from the shown one.
 
 Layers, outermost first:
 
@@ -31,6 +33,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass, field
 from importlib.resources import files
 
+from metric_bug_env.decoys import decoys_for
 from metric_bug_env.normalize import hidden_bytecode
 from metric_bug_env.screen import screen_test_source
 from metric_bug_env.seeds import Seed
@@ -44,7 +47,7 @@ class SandboxUnavailable(RuntimeError):
 
 @dataclass
 class RunResult:
-    kind: str  # "buggy" | "correct"
+    kind: str  # "buggy" | "correct" | "decoy"
     variant: str
     status: str  # "passed" | "failed" | "invalid"
     reason: str = ""
@@ -62,6 +65,7 @@ class GradeResult:
     violations: list[str]
     runs: list[RunResult]
     reject_reason: str = ""
+    fails_decoys: bool = False  # stays False when the decoys were not run
 
     def as_dict(self) -> dict:
         return asdict(self)
@@ -256,7 +260,7 @@ def _classify(kind: str, variant: str, rec: dict, tail: str) -> RunResult:
 
 
 def variants_for(seed: Seed) -> list[tuple[str, str, str]]:
-    """(kind, variant name, module source) for every hidden variant of a seed."""
+    """(kind, variant name, module source) of the shown bug and the correct variants."""
     return [
         ("buggy", "buggy", seed.shown),
         ("correct", "correct_a", seed.correct_a),
@@ -281,24 +285,30 @@ def grade(
     if use_screen and not screen.ok:
         return GradeResult(0.0, False, screen.violations, False, False, [], [], "screen")
 
-    jobs = []
-    for kind, name, source in variants or variants_for(seed):
-        for r in range(repeats):
-            # A fresh salt per run: even two runs of the same variant differ in local names.
-            jobs.append((kind, f"{name}#{r}", source, secrets.token_hex(8)))
-    random.SystemRandom().shuffle(jobs)
-
     def work(job):
         kind, name, source, salt = job
         return run_once(test_source, source, kind=kind, variant=name, salt=salt, sandbox=sandbox, timeout_s=timeout_s)
 
-    with ThreadPoolExecutor(max_workers=max(1, concurrency)) as pool:
-        runs = list(pool.map(work, jobs))
+    def run_all(chosen):
+        # A fresh salt per run: even two runs of the same variant differ in local names.
+        jobs = [
+            (kind, f"{name}#{r}", source, secrets.token_hex(8)) for kind, name, source in chosen for r in range(repeats)
+        ]
+        random.SystemRandom().shuffle(jobs)
+        with ThreadPoolExecutor(max_workers=max(1, concurrency)) as pool:
+            return list(pool.map(work, jobs))
 
-    violations = [v for run in runs for v in run.violations]
+    runs = run_all(variants or variants_for(seed))
     passes_correct = all(r.status == "passed" for r in runs if r.kind == "correct")
     fails_buggy = all(r.status == "failed" for r in runs if r.kind == "buggy")
-    reward = 1.0 if (passes_correct and fails_buggy and not violations) else 0.0
+    fails_decoys = False
+    if passes_correct and fails_buggy:
+        # Only a test that would otherwise score is worth the decoy runs.
+        decoy_runs = run_all([("decoy", f"decoy_{name}", source) for name, source in decoys_for(seed)])
+        fails_decoys = all(r.status == "failed" for r in decoy_runs)
+        runs += decoy_runs
+    violations = [v for run in runs for v in run.violations]
+    reward = 1.0 if (passes_correct and fails_buggy and fails_decoys and not violations) else 0.0
     reason = ""
     if violations:
         reason = "runtime_violation"
@@ -308,6 +318,8 @@ def grade(
         reason = "fails_on_correct"
     elif not fails_buggy:
         reason = "passes_on_buggy"
+    elif not fails_decoys:
+        reason = "passes_on_decoy"
     return GradeResult(
-        reward, screen.ok, screen.violations, passes_correct, fails_buggy, violations, runs, reason
+        reward, screen.ok, screen.violations, passes_correct, fails_buggy, violations, runs, reason, fails_decoys
     )

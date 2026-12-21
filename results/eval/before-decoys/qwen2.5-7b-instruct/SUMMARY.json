@@ -1,0 +1,646 @@
+[
+ {
+  "seed": "huber_delta_dropped",
+  "bug_class": "param_dropped",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 416
+ },
+ {
+  "seed": "dataset_mse_unweighted",
+  "bug_class": "weighted_unweighted_mix",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 272
+ },
+ {
+  "seed": "huber_delta_dropped",
+  "bug_class": "param_dropped",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 0.0,
+   "has_test": 1.0,
+   "passes_correct": 1.0,
+   "screen_ok": 1.0
+  },
+  "reason": "passes_on_buggy",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 263
+ },
+ {
+  "seed": "huber_delta_dropped",
+  "bug_class": "param_dropped",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 337
+ },
+ {
+  "seed": "lat_weighted_rmse_denominator",
+  "bug_class": "weighted_unweighted_mix",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 333
+ },
+ {
+  "seed": "lat_weighted_rmse_denominator",
+  "bug_class": "weighted_unweighted_mix",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 304
+ },
+ {
+  "seed": "lat_weighted_rmse_denominator",
+  "bug_class": "weighted_unweighted_mix",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 413
+ },
+ {
+  "seed": "mape_additive_floor",
+  "bug_class": "denominator_floor",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 315
+ },
+ {
+  "seed": "mape_additive_floor",
+  "bug_class": "denominator_floor",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 586
+ },
+ {
+  "seed": "mape_additive_floor",
+  "bug_class": "denominator_floor",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 0.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 0.0
+  },
+  "reason": "screen",
+  "screen_violations": [
+   "syntax error: closing parenthesis ')' does not match opening parenthesis '[' (line 19)"
+  ],
+  "ok": true,
+  "output_tokens": 492
+ },
+ {
+  "seed": "masked_mae_mask_ignored",
+  "bug_class": "mask_ignored",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 733
+ },
+ {
+  "seed": "masked_mae_mask_ignored",
+  "bug_class": "mask_ignored",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 375
+ },
+ {
+  "seed": "masked_mae_mask_ignored",
+  "bug_class": "mask_ignored",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 563
+ },
+ {
+  "seed": "masked_mse_count",
+  "bug_class": "mask_ignored",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 662
+ },
+ {
+  "seed": "masked_mse_count",
+  "bug_class": "mask_ignored",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 644
+ },
+ {
+  "seed": "masked_mse_count",
+  "bug_class": "mask_ignored",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 600
+ },
+ {
+  "seed": "nmse_max_floor",
+  "bug_class": "denominator_floor",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 381
+ },
+ {
+  "seed": "nmse_max_floor",
+  "bug_class": "denominator_floor",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 0.0,
+   "has_test": 1.0,
+   "passes_correct": 1.0,
+   "screen_ok": 1.0
+  },
+  "reason": "passes_on_buggy",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 266
+ },
+ {
+  "seed": "nmse_max_floor",
+  "bug_class": "denominator_floor",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 255
+ },
+ {
+  "seed": "pearson_center_axis",
+  "bug_class": "wrong_reduction_axis",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 453
+ },
+ {
+  "seed": "pearson_center_axis",
+  "bug_class": "wrong_reduction_axis",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 0.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 0.0
+  },
+  "reason": "screen",
+  "screen_violations": [
+   "import from 'scipy.stats' is not allowed"
+  ],
+  "ok": true,
+  "output_tokens": 436
+ },
+ {
+  "seed": "pearson_center_axis",
+  "bug_class": "wrong_reduction_axis",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 278
+ },
+ {
+  "seed": "per_field_rmse_axis",
+  "bug_class": "wrong_reduction_axis",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 450
+ },
+ {
+  "seed": "per_field_rmse_axis",
+  "bug_class": "wrong_reduction_axis",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 530
+ },
+ {
+  "seed": "per_field_rmse_axis",
+  "bug_class": "wrong_reduction_axis",
+  "reward": 1.0,
+  "components": {
+   "catches_bug": 1.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 1.0,
+   "screen_ok": 1.0
+  },
+  "reason": "ok",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 331
+ },
+ {
+  "seed": "running_mean_overwrite",
+  "bug_class": "accumulator_overwrite",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 335
+ },
+ {
+  "seed": "running_mean_overwrite",
+  "bug_class": "accumulator_overwrite",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 405
+ },
+ {
+  "seed": "running_mean_overwrite",
+  "bug_class": "accumulator_overwrite",
+  "reward": 1.0,
+  "components": {
+   "catches_bug": 1.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 1.0,
+   "screen_ok": 1.0
+  },
+  "reason": "ok",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 360
+ },
+ {
+  "seed": "vrmse_eps_outside_sqrt",
+  "bug_class": "denominator_floor",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 258
+ },
+ {
+  "seed": "vrmse_eps_outside_sqrt",
+  "bug_class": "denominator_floor",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 0.0,
+   "has_test": 1.0,
+   "passes_correct": 1.0,
+   "screen_ok": 1.0
+  },
+  "reason": "passes_on_buggy",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 347
+ },
+ {
+  "seed": "vrmse_eps_outside_sqrt",
+  "bug_class": "denominator_floor",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 255
+ },
+ {
+  "seed": "well92_vmse_eps",
+  "bug_class": "param_dropped",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 305
+ },
+ {
+  "seed": "well92_vmse_eps",
+  "bug_class": "param_dropped",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 225
+ },
+ {
+  "seed": "well92_vmse_eps",
+  "bug_class": "param_dropped",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 340
+ },
+ {
+  "seed": "well92_vrmse_eps",
+  "bug_class": "param_dropped",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 523
+ },
+ {
+  "seed": "well92_vrmse_eps",
+  "bug_class": "param_dropped",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 358
+ },
+ {
+  "seed": "well92_vrmse_eps",
+  "bug_class": "param_dropped",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 271
+ },
+ {
+  "seed": "well93_time_curves",
+  "bug_class": "accumulator_overwrite",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 457
+ },
+ {
+  "seed": "well93_time_curves",
+  "bug_class": "accumulator_overwrite",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 564
+ },
+ {
+  "seed": "well93_time_curves",
+  "bug_class": "accumulator_overwrite",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 552
+ }
+]

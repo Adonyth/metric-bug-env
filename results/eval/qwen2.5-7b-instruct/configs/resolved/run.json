@@ -77,8 +77,8 @@
     }
   },
   "run": {
-    "name": "metric-bug-env--qwen2.5:7b-instruct--null--955a9027",
-    "dir": "metric-bug-env--qwen2.5:7b-instruct--null--955a9027"
+    "name": "metric-bug-env--qwen2.5:7b-instruct--null--667cae7a",
+    "dir": "metric-bug-env--qwen2.5:7b-instruct--null--667cae7a"
   },
   "model": "qwen2.5:7b-instruct",
   "client": {

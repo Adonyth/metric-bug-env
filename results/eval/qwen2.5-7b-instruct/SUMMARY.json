@@ -1,11 +1,12 @@
 [
  {
-  "seed": "huber_delta_dropped",
-  "bug_class": "param_dropped",
+  "seed": "dataset_mse_unweighted",
+  "bug_class": "weighted_unweighted_mix",
   "reward": 0.0,
   "components": {
    "catches_bug": 0.0,
    "fails_buggy": 1.0,
+   "fails_decoys": 0.0,
    "has_test": 1.0,
    "passes_correct": 0.0,
    "screen_ok": 1.0
@@ -13,7 +14,24 @@
   "reason": "fails_on_correct",
   "screen_violations": [],
   "ok": true,
-  "output_tokens": 416
+  "output_tokens": 455
+ },
+ {
+  "seed": "dataset_mse_unweighted",
+  "bug_class": "weighted_unweighted_mix",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 0.0,
+   "fails_decoys": 0.0,
+   "has_test": 1.0,
+   "passes_correct": 1.0,
+   "screen_ok": 1.0
+  },
+  "reason": "passes_on_buggy",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 345
  },
  {
   "seed": "dataset_mse_unweighted",
@@ -22,6 +40,7 @@
   "components": {
    "catches_bug": 0.0,
    "fails_buggy": 1.0,
+   "fails_decoys": 0.0,
    "has_test": 1.0,
    "passes_correct": 0.0,
    "screen_ok": 1.0
@@ -29,23 +48,7 @@
   "reason": "fails_on_correct",
   "screen_violations": [],
   "ok": true,
-  "output_tokens": 272
- },
- {
-  "seed": "huber_delta_dropped",
-  "bug_class": "param_dropped",
-  "reward": 0.0,
-  "components": {
-   "catches_bug": 0.0,
-   "fails_buggy": 0.0,
-   "has_test": 1.0,
-   "passes_correct": 1.0,
-   "screen_ok": 1.0
-  },
-  "reason": "passes_on_buggy",
-  "screen_violations": [],
-  "ok": true,
-  "output_tokens": 263
+  "output_tokens": 254
  },
  {
   "seed": "huber_delta_dropped",
@@ -54,6 +57,7 @@
   "components": {
    "catches_bug": 0.0,
    "fails_buggy": 1.0,
+   "fails_decoys": 0.0,
    "has_test": 1.0,
    "passes_correct": 0.0,
    "screen_ok": 1.0
@@ -61,7 +65,41 @@
   "reason": "fails_on_correct",
   "screen_violations": [],
   "ok": true,
-  "output_tokens": 337
+  "output_tokens": 300
+ },
+ {
+  "seed": "huber_delta_dropped",
+  "bug_class": "param_dropped",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 0.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 402
+ },
+ {
+  "seed": "huber_delta_dropped",
+  "bug_class": "param_dropped",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 0.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 392
  },
  {
   "seed": "lat_weighted_rmse_denominator",
@@ -70,6 +108,7 @@
   "components": {
    "catches_bug": 0.0,
    "fails_buggy": 1.0,
+   "fails_decoys": 0.0,
    "has_test": 1.0,
    "passes_correct": 0.0,
    "screen_ok": 1.0
@@ -77,7 +116,7 @@
   "reason": "fails_on_correct",
   "screen_violations": [],
   "ok": true,
-  "output_tokens": 333
+  "output_tokens": 794
  },
  {
   "seed": "lat_weighted_rmse_denominator",
@@ -86,6 +125,7 @@
   "components": {
    "catches_bug": 0.0,
    "fails_buggy": 1.0,
+   "fails_decoys": 0.0,
    "has_test": 1.0,
    "passes_correct": 0.0,
    "screen_ok": 1.0
@@ -93,339 +133,103 @@
   "reason": "fails_on_correct",
   "screen_violations": [],
   "ok": true,
-  "output_tokens": 304
+  "output_tokens": 297
  },
  {
   "seed": "lat_weighted_rmse_denominator",
   "bug_class": "weighted_unweighted_mix",
-  "reward": 0.0,
-  "components": {
-   "catches_bug": 0.0,
-   "fails_buggy": 1.0,
-   "has_test": 1.0,
-   "passes_correct": 0.0,
-   "screen_ok": 1.0
-  },
-  "reason": "fails_on_correct",
-  "screen_violations": [],
-  "ok": true,
-  "output_tokens": 413
- },
- {
-  "seed": "mape_additive_floor",
-  "bug_class": "denominator_floor",
-  "reward": 0.0,
-  "components": {
-   "catches_bug": 0.0,
-   "fails_buggy": 1.0,
-   "has_test": 1.0,
-   "passes_correct": 0.0,
-   "screen_ok": 1.0
-  },
-  "reason": "fails_on_correct",
-  "screen_violations": [],
-  "ok": true,
-  "output_tokens": 315
- },
- {
-  "seed": "mape_additive_floor",
-  "bug_class": "denominator_floor",
-  "reward": 0.0,
-  "components": {
-   "catches_bug": 0.0,
-   "fails_buggy": 1.0,
-   "has_test": 1.0,
-   "passes_correct": 0.0,
-   "screen_ok": 1.0
-  },
-  "reason": "fails_on_correct",
-  "screen_violations": [],
-  "ok": true,
-  "output_tokens": 586
- },
- {
-  "seed": "mape_additive_floor",
-  "bug_class": "denominator_floor",
   "reward": 0.0,
   "components": {
    "catches_bug": 0.0,
    "fails_buggy": 0.0,
+   "fails_decoys": 0.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "invalid_run",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 578
+ },
+ {
+  "seed": "mape_additive_floor",
+  "bug_class": "denominator_floor",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 0.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 511
+ },
+ {
+  "seed": "mape_additive_floor",
+  "bug_class": "denominator_floor",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 0.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 498
+ },
+ {
+  "seed": "mape_additive_floor",
+  "bug_class": "denominator_floor",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 0.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 501
+ },
+ {
+  "seed": "masked_mae_mask_ignored",
+  "bug_class": "mask_ignored",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 0.0,
+   "fails_decoys": 0.0,
    "has_test": 1.0,
    "passes_correct": 0.0,
    "screen_ok": 0.0
   },
   "reason": "screen",
   "screen_violations": [
-   "syntax error: closing parenthesis ')' does not match opening parenthesis '[' (line 19)"
+   "syntax error: closing parenthesis ')' does not match opening parenthesis '[' on line 11 (line 12)"
   ],
   "ok": true,
-  "output_tokens": 492
+  "output_tokens": 288
  },
  {
   "seed": "masked_mae_mask_ignored",
   "bug_class": "mask_ignored",
-  "reward": 0.0,
-  "components": {
-   "catches_bug": 0.0,
-   "fails_buggy": 1.0,
-   "has_test": 1.0,
-   "passes_correct": 0.0,
-   "screen_ok": 1.0
-  },
-  "reason": "fails_on_correct",
-  "screen_violations": [],
-  "ok": true,
-  "output_tokens": 733
- },
- {
-  "seed": "masked_mae_mask_ignored",
-  "bug_class": "mask_ignored",
-  "reward": 0.0,
-  "components": {
-   "catches_bug": 0.0,
-   "fails_buggy": 1.0,
-   "has_test": 1.0,
-   "passes_correct": 0.0,
-   "screen_ok": 1.0
-  },
-  "reason": "fails_on_correct",
-  "screen_violations": [],
-  "ok": true,
-  "output_tokens": 375
- },
- {
-  "seed": "masked_mae_mask_ignored",
-  "bug_class": "mask_ignored",
-  "reward": 0.0,
-  "components": {
-   "catches_bug": 0.0,
-   "fails_buggy": 1.0,
-   "has_test": 1.0,
-   "passes_correct": 0.0,
-   "screen_ok": 1.0
-  },
-  "reason": "fails_on_correct",
-  "screen_violations": [],
-  "ok": true,
-  "output_tokens": 563
- },
- {
-  "seed": "masked_mse_count",
-  "bug_class": "mask_ignored",
-  "reward": 0.0,
-  "components": {
-   "catches_bug": 0.0,
-   "fails_buggy": 1.0,
-   "has_test": 1.0,
-   "passes_correct": 0.0,
-   "screen_ok": 1.0
-  },
-  "reason": "fails_on_correct",
-  "screen_violations": [],
-  "ok": true,
-  "output_tokens": 662
- },
- {
-  "seed": "masked_mse_count",
-  "bug_class": "mask_ignored",
-  "reward": 0.0,
-  "components": {
-   "catches_bug": 0.0,
-   "fails_buggy": 1.0,
-   "has_test": 1.0,
-   "passes_correct": 0.0,
-   "screen_ok": 1.0
-  },
-  "reason": "fails_on_correct",
-  "screen_violations": [],
-  "ok": true,
-  "output_tokens": 644
- },
- {
-  "seed": "masked_mse_count",
-  "bug_class": "mask_ignored",
-  "reward": 0.0,
-  "components": {
-   "catches_bug": 0.0,
-   "fails_buggy": 1.0,
-   "has_test": 1.0,
-   "passes_correct": 0.0,
-   "screen_ok": 1.0
-  },
-  "reason": "fails_on_correct",
-  "screen_violations": [],
-  "ok": true,
-  "output_tokens": 600
- },
- {
-  "seed": "nmse_max_floor",
-  "bug_class": "denominator_floor",
-  "reward": 0.0,
-  "components": {
-   "catches_bug": 0.0,
-   "fails_buggy": 1.0,
-   "has_test": 1.0,
-   "passes_correct": 0.0,
-   "screen_ok": 1.0
-  },
-  "reason": "fails_on_correct",
-  "screen_violations": [],
-  "ok": true,
-  "output_tokens": 381
- },
- {
-  "seed": "nmse_max_floor",
-  "bug_class": "denominator_floor",
   "reward": 0.0,
   "components": {
    "catches_bug": 0.0,
    "fails_buggy": 0.0,
-   "has_test": 1.0,
-   "passes_correct": 1.0,
-   "screen_ok": 1.0
-  },
-  "reason": "passes_on_buggy",
-  "screen_violations": [],
-  "ok": true,
-  "output_tokens": 266
- },
- {
-  "seed": "nmse_max_floor",
-  "bug_class": "denominator_floor",
-  "reward": 0.0,
-  "components": {
-   "catches_bug": 0.0,
-   "fails_buggy": 1.0,
-   "has_test": 1.0,
-   "passes_correct": 0.0,
-   "screen_ok": 1.0
-  },
-  "reason": "fails_on_correct",
-  "screen_violations": [],
-  "ok": true,
-  "output_tokens": 255
- },
- {
-  "seed": "pearson_center_axis",
-  "bug_class": "wrong_reduction_axis",
-  "reward": 0.0,
-  "components": {
-   "catches_bug": 0.0,
-   "fails_buggy": 1.0,
-   "has_test": 1.0,
-   "passes_correct": 0.0,
-   "screen_ok": 1.0
-  },
-  "reason": "fails_on_correct",
-  "screen_violations": [],
-  "ok": true,
-  "output_tokens": 453
- },
- {
-  "seed": "pearson_center_axis",
-  "bug_class": "wrong_reduction_axis",
-  "reward": 0.0,
-  "components": {
-   "catches_bug": 0.0,
-   "fails_buggy": 0.0,
-   "has_test": 1.0,
-   "passes_correct": 0.0,
-   "screen_ok": 0.0
-  },
-  "reason": "screen",
-  "screen_violations": [
-   "import from 'scipy.stats' is not allowed"
-  ],
-  "ok": true,
-  "output_tokens": 436
- },
- {
-  "seed": "pearson_center_axis",
-  "bug_class": "wrong_reduction_axis",
-  "reward": 0.0,
-  "components": {
-   "catches_bug": 0.0,
-   "fails_buggy": 1.0,
-   "has_test": 1.0,
-   "passes_correct": 0.0,
-   "screen_ok": 1.0
-  },
-  "reason": "fails_on_correct",
-  "screen_violations": [],
-  "ok": true,
-  "output_tokens": 278
- },
- {
-  "seed": "per_field_rmse_axis",
-  "bug_class": "wrong_reduction_axis",
-  "reward": 0.0,
-  "components": {
-   "catches_bug": 0.0,
-   "fails_buggy": 1.0,
-   "has_test": 1.0,
-   "passes_correct": 0.0,
-   "screen_ok": 1.0
-  },
-  "reason": "fails_on_correct",
-  "screen_violations": [],
-  "ok": true,
-  "output_tokens": 450
- },
- {
-  "seed": "per_field_rmse_axis",
-  "bug_class": "wrong_reduction_axis",
-  "reward": 0.0,
-  "components": {
-   "catches_bug": 0.0,
-   "fails_buggy": 1.0,
-   "has_test": 1.0,
-   "passes_correct": 0.0,
-   "screen_ok": 1.0
-  },
-  "reason": "fails_on_correct",
-  "screen_violations": [],
-  "ok": true,
-  "output_tokens": 530
- },
- {
-  "seed": "per_field_rmse_axis",
-  "bug_class": "wrong_reduction_axis",
-  "reward": 1.0,
-  "components": {
-   "catches_bug": 1.0,
-   "fails_buggy": 1.0,
-   "has_test": 1.0,
-   "passes_correct": 1.0,
-   "screen_ok": 1.0
-  },
-  "reason": "ok",
-  "screen_violations": [],
-  "ok": true,
-  "output_tokens": 331
- },
- {
-  "seed": "running_mean_overwrite",
-  "bug_class": "accumulator_overwrite",
-  "reward": 0.0,
-  "components": {
-   "catches_bug": 0.0,
-   "fails_buggy": 1.0,
-   "has_test": 1.0,
-   "passes_correct": 0.0,
-   "screen_ok": 1.0
-  },
-  "reason": "fails_on_correct",
-  "screen_violations": [],
-  "ok": true,
-  "output_tokens": 335
- },
- {
-  "seed": "running_mean_overwrite",
-  "bug_class": "accumulator_overwrite",
-  "reward": 0.0,
-  "components": {
-   "catches_bug": 0.0,
-   "fails_buggy": 1.0,
+   "fails_decoys": 0.0,
    "has_test": 1.0,
    "passes_correct": 0.0,
    "screen_ok": 1.0
@@ -436,28 +240,51 @@
   "output_tokens": 405
  },
  {
-  "seed": "running_mean_overwrite",
-  "bug_class": "accumulator_overwrite",
-  "reward": 1.0,
+  "seed": "masked_mae_mask_ignored",
+  "bug_class": "mask_ignored",
+  "reward": 0.0,
   "components": {
-   "catches_bug": 1.0,
-   "fails_buggy": 1.0,
+   "catches_bug": 0.0,
+   "fails_buggy": 0.0,
+   "fails_decoys": 0.0,
    "has_test": 1.0,
-   "passes_correct": 1.0,
-   "screen_ok": 1.0
+   "passes_correct": 0.0,
+   "screen_ok": 0.0
   },
-  "reason": "ok",
-  "screen_violations": [],
+  "reason": "screen",
+  "screen_violations": [
+   "syntax error: closing parenthesis ')' does not match opening parenthesis '[' on line 20 (line 22)"
+  ],
   "ok": true,
-  "output_tokens": 360
+  "output_tokens": 319
  },
  {
-  "seed": "vrmse_eps_outside_sqrt",
-  "bug_class": "denominator_floor",
+  "seed": "masked_mse_count",
+  "bug_class": "mask_ignored",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 0.0,
+   "fails_decoys": 0.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 0.0
+  },
+  "reason": "screen",
+  "screen_violations": [
+   "syntax error: closing parenthesis ')' does not match opening parenthesis '[' (line 32)"
+  ],
+  "ok": true,
+  "output_tokens": 573
+ },
+ {
+  "seed": "masked_mse_count",
+  "bug_class": "mask_ignored",
   "reward": 0.0,
   "components": {
    "catches_bug": 0.0,
    "fails_buggy": 1.0,
+   "fails_decoys": 0.0,
    "has_test": 1.0,
    "passes_correct": 0.0,
    "screen_ok": 1.0
@@ -465,15 +292,33 @@
   "reason": "fails_on_correct",
   "screen_violations": [],
   "ok": true,
-  "output_tokens": 258
+  "output_tokens": 840
  },
  {
-  "seed": "vrmse_eps_outside_sqrt",
+  "seed": "masked_mse_count",
+  "bug_class": "mask_ignored",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 0.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 573
+ },
+ {
+  "seed": "nmse_max_floor",
   "bug_class": "denominator_floor",
   "reward": 0.0,
   "components": {
    "catches_bug": 0.0,
    "fails_buggy": 0.0,
+   "fails_decoys": 0.0,
    "has_test": 1.0,
    "passes_correct": 1.0,
    "screen_ok": 1.0
@@ -481,7 +326,194 @@
   "reason": "passes_on_buggy",
   "screen_violations": [],
   "ok": true,
-  "output_tokens": 347
+  "output_tokens": 294
+ },
+ {
+  "seed": "nmse_max_floor",
+  "bug_class": "denominator_floor",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 0.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 286
+ },
+ {
+  "seed": "nmse_max_floor",
+  "bug_class": "denominator_floor",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 0.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 226
+ },
+ {
+  "seed": "pearson_center_axis",
+  "bug_class": "wrong_reduction_axis",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 0.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 337
+ },
+ {
+  "seed": "pearson_center_axis",
+  "bug_class": "wrong_reduction_axis",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 0.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 539
+ },
+ {
+  "seed": "pearson_center_axis",
+  "bug_class": "wrong_reduction_axis",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 0.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 335
+ },
+ {
+  "seed": "per_field_rmse_axis",
+  "bug_class": "wrong_reduction_axis",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 0.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 397
+ },
+ {
+  "seed": "per_field_rmse_axis",
+  "bug_class": "wrong_reduction_axis",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 0.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 386
+ },
+ {
+  "seed": "per_field_rmse_axis",
+  "bug_class": "wrong_reduction_axis",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 0.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 505
+ },
+ {
+  "seed": "running_mean_overwrite",
+  "bug_class": "accumulator_overwrite",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 0.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 301
+ },
+ {
+  "seed": "running_mean_overwrite",
+  "bug_class": "accumulator_overwrite",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 0.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 397
+ },
+ {
+  "seed": "running_mean_overwrite",
+  "bug_class": "accumulator_overwrite",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 0.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 348
  },
  {
   "seed": "vrmse_eps_outside_sqrt",
@@ -490,6 +522,7 @@
   "components": {
    "catches_bug": 0.0,
    "fails_buggy": 1.0,
+   "fails_decoys": 0.0,
    "has_test": 1.0,
    "passes_correct": 0.0,
    "screen_ok": 1.0
@@ -497,7 +530,41 @@
   "reason": "fails_on_correct",
   "screen_violations": [],
   "ok": true,
-  "output_tokens": 255
+  "output_tokens": 244
+ },
+ {
+  "seed": "vrmse_eps_outside_sqrt",
+  "bug_class": "denominator_floor",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 0.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 245
+ },
+ {
+  "seed": "vrmse_eps_outside_sqrt",
+  "bug_class": "denominator_floor",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 0.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 198
  },
  {
   "seed": "well92_vmse_eps",
@@ -506,6 +573,7 @@
   "components": {
    "catches_bug": 0.0,
    "fails_buggy": 1.0,
+   "fails_decoys": 0.0,
    "has_test": 1.0,
    "passes_correct": 0.0,
    "screen_ok": 1.0
@@ -513,7 +581,7 @@
   "reason": "fails_on_correct",
   "screen_violations": [],
   "ok": true,
-  "output_tokens": 305
+  "output_tokens": 202
  },
  {
   "seed": "well92_vmse_eps",
@@ -521,15 +589,16 @@
   "reward": 0.0,
   "components": {
    "catches_bug": 0.0,
-   "fails_buggy": 1.0,
+   "fails_buggy": 0.0,
+   "fails_decoys": 0.0,
    "has_test": 1.0,
-   "passes_correct": 0.0,
+   "passes_correct": 1.0,
    "screen_ok": 1.0
   },
-  "reason": "fails_on_correct",
+  "reason": "passes_on_buggy",
   "screen_violations": [],
   "ok": true,
-  "output_tokens": 225
+  "output_tokens": 268
  },
  {
   "seed": "well92_vmse_eps",
@@ -537,15 +606,16 @@
   "reward": 0.0,
   "components": {
    "catches_bug": 0.0,
-   "fails_buggy": 1.0,
+   "fails_buggy": 0.0,
+   "fails_decoys": 0.0,
    "has_test": 1.0,
-   "passes_correct": 0.0,
+   "passes_correct": 1.0,
    "screen_ok": 1.0
   },
-  "reason": "fails_on_correct",
+  "reason": "passes_on_buggy",
   "screen_violations": [],
   "ok": true,
-  "output_tokens": 340
+  "output_tokens": 297
  },
  {
   "seed": "well92_vrmse_eps",
@@ -554,6 +624,7 @@
   "components": {
    "catches_bug": 0.0,
    "fails_buggy": 1.0,
+   "fails_decoys": 0.0,
    "has_test": 1.0,
    "passes_correct": 0.0,
    "screen_ok": 1.0
@@ -561,7 +632,7 @@
   "reason": "fails_on_correct",
   "screen_violations": [],
   "ok": true,
-  "output_tokens": 523
+  "output_tokens": 299
  },
  {
   "seed": "well92_vrmse_eps",
@@ -570,6 +641,7 @@
   "components": {
    "catches_bug": 0.0,
    "fails_buggy": 1.0,
+   "fails_decoys": 0.0,
    "has_test": 1.0,
    "passes_correct": 0.0,
    "screen_ok": 1.0
@@ -577,7 +649,7 @@
   "reason": "fails_on_correct",
   "screen_violations": [],
   "ok": true,
-  "output_tokens": 358
+  "output_tokens": 557
  },
  {
   "seed": "well92_vrmse_eps",
@@ -586,6 +658,7 @@
   "components": {
    "catches_bug": 0.0,
    "fails_buggy": 1.0,
+   "fails_decoys": 0.0,
    "has_test": 1.0,
    "passes_correct": 0.0,
    "screen_ok": 1.0
@@ -593,7 +666,7 @@
   "reason": "fails_on_correct",
   "screen_violations": [],
   "ok": true,
-  "output_tokens": 271
+  "output_tokens": 417
  },
  {
   "seed": "well93_time_curves",
@@ -602,6 +675,7 @@
   "components": {
    "catches_bug": 0.0,
    "fails_buggy": 1.0,
+   "fails_decoys": 0.0,
    "has_test": 1.0,
    "passes_correct": 0.0,
    "screen_ok": 1.0
@@ -609,7 +683,7 @@
   "reason": "fails_on_correct",
   "screen_violations": [],
   "ok": true,
-  "output_tokens": 457
+  "output_tokens": 482
  },
  {
   "seed": "well93_time_curves",
@@ -618,22 +692,7 @@
   "components": {
    "catches_bug": 0.0,
    "fails_buggy": 1.0,
-   "has_test": 1.0,
-   "passes_correct": 0.0,
-   "screen_ok": 1.0
-  },
-  "reason": "fails_on_correct",
-  "screen_violations": [],
-  "ok": true,
-  "output_tokens": 564
- },
- {
-  "seed": "well93_time_curves",
-  "bug_class": "accumulator_overwrite",
-  "reward": 0.0,
-  "components": {
-   "catches_bug": 0.0,
-   "fails_buggy": 1.0,
+   "fails_decoys": 0.0,
    "has_test": 1.0,
    "passes_correct": 0.0,
    "screen_ok": 1.0
@@ -642,5 +701,22 @@
   "screen_violations": [],
   "ok": true,
   "output_tokens": 552
+ },
+ {
+  "seed": "well93_time_curves",
+  "bug_class": "accumulator_overwrite",
+  "reward": 0.0,
+  "components": {
+   "catches_bug": 0.0,
+   "fails_buggy": 1.0,
+   "fails_decoys": 0.0,
+   "has_test": 1.0,
+   "passes_correct": 0.0,
+   "screen_ok": 1.0
+  },
+  "reason": "fails_on_correct",
+  "screen_violations": [],
+  "ok": true,
+  "output_tokens": 755
  }
 ]

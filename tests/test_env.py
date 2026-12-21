@@ -6,6 +6,7 @@ import numpy as np
 import pytest
 
 from metric_bug_env.checks import fingerprint_mismatches, load_variant
+from metric_bug_env.decoys import blend, decoys_for
 from metric_bug_env.grader import grade
 from metric_bug_env.normalize import normalize_source
 from metric_bug_env.prompt import build_prompt, extract_test
@@ -28,7 +29,7 @@ def test_fourteen_seeds_with_at_least_two_per_class():
 @pytest.mark.parametrize("seed", load_seeds(), ids=lambda s: s.id)
 def test_hidden_variants_share_a_fingerprint(seed):
     assert fingerprint_mismatches(
-        {"buggy": seed.shown, "correct_a": seed.correct_a, "correct_b": seed.correct_b}
+        {"buggy": seed.shown, "correct_a": seed.correct_a, "correct_b": seed.correct_b, **dict(decoys_for(seed))}
     ) == []
 
 
@@ -116,3 +117,50 @@ def test_grade_cache_key_is_per_trace_and_per_reply():
     a2 = SimpleNamespace(id="a", last_reply="y")
     assert len({_grade_key(a), _grade_key(b), _grade_key(a2)}) == 3
     assert _grade_key(a) == _grade_key(SimpleNamespace(id="a", last_reply="x"))
+
+
+def test_blend_is_wrong_only_where_the_shown_value_is_wrong():
+    good = np.array([1.0, 2.0, 0.0, np.nan, 3.0, 1e-17])
+    bad = np.array([1.0, 4.0, 5.0, 7.0, np.nan, 0.9])
+    for side in (1.0, -1.0):
+        out = blend(good, bad, side)
+        assert out[0] == 1.0
+        assert np.all(np.isfinite(out))
+        assert np.all(np.abs(out[[1, 2, 4, 5]] - good[[1, 2, 4, 5]]) >= 0.4)
+    assert blend(good, bad, 1.0)[1] > 2.0 > blend(good, bad, -1.0)[1]
+    assert blend(2.5, 2.5, 1.0) == 2.5
+    assert blend({"a": 1.0, "b": 2.0}, {"a": 1.0, "b": 3.0}, -1.0) == {"a": 1.0, "b": 1.0}
+    assert blend(np.ones(2), np.ones(3), 1.0).shape == (3,)
+
+
+def test_renamer_respects_nested_scopes():
+    source = (
+        "def f(x):\n"
+        "    scale = 2.0\n"
+        "    def g(values):\n"
+        "        values = values * scale\n"
+        "        return values\n"
+        "    values = g(x)\n"
+        "    return values + scale\n"
+    )
+    assert load_variant(source).f(3.0) == 8.0
+    assert "scale" not in normalize_source(source, "salt")
+
+
+def test_grader_rejects_a_test_that_only_differs_from_the_shown_code():
+    seed = get_seed("well92_vrmse_eps")
+    head = "import numpy as np\nfrom metric import vrmse\n\ndef test_a():\n    y = np.ones((8, 1))\n    got = vrmse(y + 1, y, 1, eps=5.0)\n"
+    differs = grade(seed, head + "    assert not np.allclose(got, np.sqrt(1 / 1e-7))\n", repeats=1)
+    assert (differs.reward, differs.reject_reason) == (0.0, "passes_on_decoy")
+    value = grade(seed, head + "    assert np.allclose(got, np.sqrt(1 / 5))\n", repeats=1)
+    assert value.reward == 1.0 and value.fails_decoys
+
+
+def test_decoys_keep_the_result_type():
+    for good, bad in [(np.float32(1), np.float32(3)), (np.ones(2, np.float32), np.zeros(2, np.float32)), (1.0, 3.0), (np.float64(1), np.float64(3))]:
+        out = blend(good, bad, 1.0)
+        assert type(out) is type(good) and getattr(out, "dtype", None) == getattr(good, "dtype", None)
+    seed = get_seed("well92_vrmse_eps")
+    y = np.ones((8, 1), np.float32)
+    for _, source in decoys_for(seed):
+        assert load_variant(source).vrmse(y + 1, y, 1, eps=5.0).dtype == np.float32

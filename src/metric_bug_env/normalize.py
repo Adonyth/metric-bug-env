@@ -41,19 +41,32 @@ def _strip_docstrings(tree: ast.AST) -> None:
                     body.append(ast.Pass())
 
 
-def _function_locals(fn: ast.FunctionDef | ast.AsyncFunctionDef) -> set[str]:
+_SCOPES = (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)
+
+
+def _params(fn: ast.FunctionDef | ast.AsyncFunctionDef) -> set[str]:
     params = {a.arg for a in fn.args.posonlyargs + fn.args.args + fn.args.kwonlyargs}
     if fn.args.vararg:
         params.add(fn.args.vararg.arg)
     if fn.args.kwarg:
         params.add(fn.args.kwarg.arg)
+    return params
+
+
+def _function_locals(fn: ast.FunctionDef | ast.AsyncFunctionDef) -> set[str]:
+    params = _params(fn)
     declared: set[str] = set()
     assigned: set[str] = set()
-    for node in ast.walk(fn):
+    stack: list[ast.AST] = list(fn.body)
+    while stack:
+        node = stack.pop()
+        if isinstance(node, _SCOPES):
+            continue  # a nested function has its own locals
         if isinstance(node, (ast.Global, ast.Nonlocal)):
             declared.update(node.names)
         elif isinstance(node, ast.Name) and isinstance(node.ctx, ast.Store):
             assigned.add(node.id)
+        stack.extend(ast.iter_child_nodes(node))
     return assigned - params - declared
 
 
@@ -64,6 +77,14 @@ class _Renamer(ast.NodeTransformer):
     def visit_Name(self, node: ast.Name) -> ast.Name:
         if node.id in self.mapping:
             node.id = self.mapping[node.id]
+        return node
+
+    def visit_FunctionDef(self, node: ast.FunctionDef) -> ast.FunctionDef:
+        """Rename free variables of a nested function, but not names it binds itself."""
+        own = _params(node) | _function_locals(node)
+        inner = _Renamer({k: v for k, v in self.mapping.items() if k not in own})
+        node.args = self.visit(node.args)  # defaults are evaluated in the enclosing scope
+        node.body = [inner.visit(stmt) for stmt in node.body]
         return node
 
 

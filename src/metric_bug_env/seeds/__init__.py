@@ -8,6 +8,8 @@ Each seed directory holds:
 - ``correct_a.py``     hidden: the minimal fix of ``shown.py``
 - ``correct_b.py``     hidden: an independently written correct implementation
 - ``reference_test.py`` hidden: a gold test, used by ``validate`` and the mutation check
+- ``decoy_*.py``       hidden, optional: hand-written decoys, for targets that
+                       ``metric_bug_env.decoys`` cannot generate them for (classes)
 
 The model only ever sees ``spec.md`` and ``shown.py``. Grading never runs the shown text
 itself: it runs normalized rewrites of it (see ``metric_bug_env.normalize``).
@@ -44,6 +46,7 @@ class Seed:
     correct_a: str
     correct_b: str
     reference_test: str
+    decoys: tuple[tuple[str, str], ...] = ()
 
     @property
     def hidden_correct(self) -> tuple[str, ...]:
@@ -83,6 +86,11 @@ def load_seeds() -> tuple[Seed, ...]:
                 correct_a=read("correct_a.py"),
                 correct_b=read("correct_b.py"),
                 reference_test=read("reference_test.py"),
+                decoys=tuple(
+                    (name, read(f"decoy_{name}.py"))
+                    for name in ("toward", "away")
+                    if entry.joinpath(f"decoy_{name}.py").is_file()
+                ),
             )
         )
     return tuple(seeds)

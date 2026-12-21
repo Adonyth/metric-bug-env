@@ -2,7 +2,7 @@
 
 The agent receives a specification and a buggy implementation and replies with a test
 file. The reward executes that file in a sandbox against hidden variants: 1.0 when it fails
-on every buggy variant and passes on every correct one, else 0.0. See README.md.
+on every buggy variant, decoys included, and passes on every correct one, else 0.0. See README.md.
 """
 
 from __future__ import annotations
@@ -27,9 +27,9 @@ class MetricBugData(vf.TaskData):
 
 class MetricBugTaskConfig(vf.TaskConfig):
     repeats: int = 3
-    """Runs per hidden variant. Each run is a fresh sandboxed process. With 1 buggy and 2
-    correct variants, 3 repeats means 9 runs; a test that passes at random with
-    probability p scores with probability p**6 * (1 - p)**3, at most 0.33%."""
+    """Runs per hidden variant. Each run is a fresh sandboxed process. With 1 buggy, 2
+    correct and 2 decoy variants, 3 repeats means up to 15 runs; a test that passes at random
+    with probability p scores with probability p**6 * (1 - p)**9, at most 0.004%."""
     timeout_s: float = 30.0
     """Wall-clock limit per run (CPU limit is the same)."""
     concurrency: int = 4
@@ -115,6 +115,11 @@ class MetricBugTask(vf.Task[MetricBugData, vf.State, MetricBugTaskConfig]):
     @vf.reward(weight=0.0)
     async def fails_buggy(self, trace: vf.Trace) -> float:
         return float((await self._grade(trace)).fails_buggy)
+
+    @vf.reward(weight=0.0)
+    async def fails_decoys(self, trace: vf.Trace) -> float:
+        """0 also when the decoys were not run because the test had already lost."""
+        return float((await self._grade(trace)).fails_decoys)
 
     async def validate(self) -> bool:
         """Gold check: the seed's reference test must score 1.0."""
