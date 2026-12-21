@@ -1,0 +1,275 @@
+{
+  "seed": "valid_time_mixed_batch",
+  "bug_class": "edge_case_missed",
+  "target": "valid_prediction_time",
+  "seeded_bug_killed": true,
+  "mutants_total": 43,
+  "killed": 42,
+  "killed_by_error": 0,
+  "survived": 0,
+  "likely_equivalent": 1,
+  "not_compilable": 0,
+  "mutation_score": 1.0,
+  "survivors": [],
+  "mutants": [
+    {
+      "index": 0,
+      "mutation": "constant 0.4->0.8",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 1,
+      "mutation": "constant 0.4->0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 2,
+      "mutation": "drop np.sqrt() in `np.sqrt(np.mean(true ** 2, axis=(1, 2)))`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 3,
+      "mutation": "Div->Mult in `np.sqrt(np.mean((pred - true) ** 2, axis=2)) / scale[:, None]`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 4,
+      "mutation": "BinOp->left operand in `np.sqrt(np.mean((pred - true) ** 2, axis=2)) / scale[:, None]`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 5,
+      "mutation": "BinOp->right operand in `np.sqrt(np.mean((pred - true) ** 2, axis=2)) / scale[:, None]`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 6,
+      "mutation": "Gt->GtE in `error > threshold`",
+      "result": "likely_equivalent",
+      "note": ""
+    },
+    {
+      "index": 7,
+      "mutation": "drop keyword `axis=` in `np.argmax(exceeds, axis=1)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 8,
+      "mutation": "drop last positional arg in `np.where(exceeds.any(axis=1), n_valid, exceeds.shape[1])`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 9,
+      "mutation": "Mult->Div in `n_valid * dt`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 10,
+      "mutation": "BinOp->left operand in `n_valid * dt`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 11,
+      "mutation": "BinOp->right operand in `n_valid * dt`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 12,
+      "mutation": "drop keyword `axis=` in `np.mean(true ** 2, axis=(1, 2))`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 13,
+      "mutation": "np.mean->np.sum in `np.mean(true ** 2, axis=(1, 2))`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 14,
+      "mutation": "drop np.sqrt() in `np.sqrt(np.mean((pred - true) ** 2, axis=2))`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 15,
+      "mutation": "drop keyword `axis=` in `exceeds.any(axis=1)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 16,
+      "mutation": "Pow->Mult in `true ** 2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 17,
+      "mutation": "BinOp->left operand in `true ** 2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 18,
+      "mutation": "BinOp->right operand in `true ** 2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 19,
+      "mutation": "drop keyword `axis=` in `np.mean((pred - true) ** 2, axis=2)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 20,
+      "mutation": "np.mean->np.sum in `np.mean((pred - true) ** 2, axis=2)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 21,
+      "mutation": "constant 1->2",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 22,
+      "mutation": "constant 1->0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 23,
+      "mutation": "constant 1->2",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 24,
+      "mutation": "constant 1->0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 25,
+      "mutation": "constant 2->3",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 26,
+      "mutation": "constant 2->0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 27,
+      "mutation": "Pow->Mult in `(pred - true) ** 2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 28,
+      "mutation": "BinOp->left operand in `(pred - true) ** 2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 29,
+      "mutation": "BinOp->right operand in `(pred - true) ** 2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 30,
+      "mutation": "constant 1->2",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 31,
+      "mutation": "constant 1->0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 32,
+      "mutation": "constant 1->2",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 33,
+      "mutation": "constant 1->0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 34,
+      "mutation": "constant 2->3",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 35,
+      "mutation": "constant 2->0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 36,
+      "mutation": "Sub->Add in `pred - true`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 37,
+      "mutation": "BinOp->left operand in `pred - true`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 38,
+      "mutation": "BinOp->right operand in `pred - true`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 39,
+      "mutation": "constant 2->3",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 40,
+      "mutation": "constant 2->0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 41,
+      "mutation": "constant 2->3",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 42,
+      "mutation": "constant 2->0",
+      "result": "killed",
+      "note": ""
+    }
+  ],
+  "seconds": 4.4
+}

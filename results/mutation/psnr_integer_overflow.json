@@ -1,0 +1,197 @@
+{
+  "seed": "psnr_integer_overflow",
+  "bug_class": "dtype_or_units",
+  "target": "psnr",
+  "seeded_bug_killed": true,
+  "mutants_total": 30,
+  "killed": 30,
+  "killed_by_error": 0,
+  "survived": 0,
+  "likely_equivalent": 0,
+  "not_compilable": 0,
+  "mutation_score": 1.0,
+  "survivors": [],
+  "mutants": [
+    {
+      "index": 0,
+      "mutation": "Eq->NotEq in `pred.dtype == np.uint8`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 1,
+      "mutation": "np.mean->np.sum in `np.mean(diff ** 2)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 2,
+      "mutation": "Sub->Add in `pred.astype(np.int64) - true.astype(np.int64)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 3,
+      "mutation": "BinOp->left operand in `pred.astype(np.int64) - true.astype(np.int64)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 4,
+      "mutation": "BinOp->right operand in `pred.astype(np.int64) - true.astype(np.int64)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 5,
+      "mutation": "constant 255.0->510.0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 6,
+      "mutation": "constant 255.0->0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 7,
+      "mutation": "Sub->Add in `pred - true`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 8,
+      "mutation": "BinOp->left operand in `pred - true`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 9,
+      "mutation": "BinOp->right operand in `pred - true`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 10,
+      "mutation": "constant 1.0->2.0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 11,
+      "mutation": "constant 1.0->0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 12,
+      "mutation": "Pow->Mult in `diff ** 2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 13,
+      "mutation": "BinOp->left operand in `diff ** 2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 14,
+      "mutation": "BinOp->right operand in `diff ** 2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 15,
+      "mutation": "Mult->Div in `10.0 * np.log10(peak ** 2 / mse)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 16,
+      "mutation": "BinOp->left operand in `10.0 * np.log10(peak ** 2 / mse)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 17,
+      "mutation": "BinOp->right operand in `10.0 * np.log10(peak ** 2 / mse)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 18,
+      "mutation": "constant 2->3",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 19,
+      "mutation": "constant 2->0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 20,
+      "mutation": "constant 10.0->20.0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 21,
+      "mutation": "constant 10.0->0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 22,
+      "mutation": "Div->Mult in `peak ** 2 / mse`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 23,
+      "mutation": "BinOp->left operand in `peak ** 2 / mse`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 24,
+      "mutation": "BinOp->right operand in `peak ** 2 / mse`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 25,
+      "mutation": "Pow->Mult in `peak ** 2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 26,
+      "mutation": "BinOp->left operand in `peak ** 2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 27,
+      "mutation": "BinOp->right operand in `peak ** 2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 28,
+      "mutation": "constant 2->3",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 29,
+      "mutation": "constant 2->0",
+      "result": "killed",
+      "note": ""
+    }
+  ],
+  "seconds": 2.9
+}

@@ -1,0 +1,8 @@
+id = "area_mean_polar_rows"
+target = "area_weighted_mean"
+bug_class = "dtype_or_units"
+difficulty = "hard"
+origin = "synthetic"
+source = "Written for this environment; grids that place a row on each pole are standard in weather data."
+summary = "Row edges are limited to +-90 after conversion to radians, so the limit never acts and polar rows get a wrong area."
+notes = "Only grids with a row closer to a pole than half the row spacing are affected."

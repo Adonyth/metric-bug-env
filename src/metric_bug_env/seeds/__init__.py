@@ -2,7 +2,7 @@
 
 Each seed directory holds:
 
-- ``meta.toml``        id, target, bug class, origin, one-line summary
+- ``meta.toml``        id, target, bug class, difficulty, origin, one-line summary
 - ``spec.md``          the specification shown to the model
 - ``shown.py``         the buggy module shown to the model (imported as ``metric``)
 - ``correct_a.py``     hidden: the minimal fix of ``shown.py``
@@ -29,7 +29,11 @@ BUG_CLASSES = (
     "denominator_floor",
     "mask_ignored",
     "weighted_unweighted_mix",
+    "edge_case_missed",
+    "dtype_or_units",
 )
+
+DIFFICULTIES = ("base", "hard")
 
 
 @dataclass(frozen=True)
@@ -47,6 +51,7 @@ class Seed:
     correct_b: str
     reference_test: str
     decoys: tuple[tuple[str, str], ...] = ()
+    difficulty: str = "base"
 
     @property
     def hidden_correct(self) -> tuple[str, ...]:
@@ -68,6 +73,8 @@ def load_seeds() -> tuple[Seed, ...]:
             raise ValueError(f"seed dir {entry.name} has id {meta['id']}")
         if meta["bug_class"] not in BUG_CLASSES:
             raise ValueError(f"seed {entry.name}: unknown bug class {meta['bug_class']}")
+        if meta.get("difficulty", "base") not in DIFFICULTIES:
+            raise ValueError(f"seed {entry.name}: unknown difficulty {meta['difficulty']}")
 
         def read(name: str) -> str:
             return entry.joinpath(name).read_text()
@@ -91,6 +98,7 @@ def load_seeds() -> tuple[Seed, ...]:
                     for name in ("toward", "away")
                     if entry.joinpath(f"decoy_{name}.py").is_file()
                 ),
+                difficulty=meta.get("difficulty", "base"),
             )
         )
     return tuple(seeds)

@@ -1,0 +1,293 @@
+{
+  "seed": "area_mean_polar_rows",
+  "bug_class": "dtype_or_units",
+  "target": "area_weighted_mean",
+  "seeded_bug_killed": true,
+  "mutants_total": 46,
+  "killed": 44,
+  "killed_by_error": 0,
+  "survived": 0,
+  "likely_equivalent": 2,
+  "not_compilable": 0,
+  "mutation_score": 1.0,
+  "survivors": [],
+  "mutants": [
+    {
+      "index": 0,
+      "mutation": "drop keyword `dtype=` in `np.asarray(lat, dtype=float)`",
+      "result": "likely_equivalent",
+      "note": ""
+    },
+    {
+      "index": 1,
+      "mutation": "drop np.asarray() in `np.asarray(lat, dtype=float)`",
+      "result": "likely_equivalent",
+      "note": ""
+    },
+    {
+      "index": 2,
+      "mutation": "Mult->Div in `0.5 * (lat[1] - lat[0])`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 3,
+      "mutation": "BinOp->left operand in `0.5 * (lat[1] - lat[0])`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 4,
+      "mutation": "BinOp->right operand in `0.5 * (lat[1] - lat[0])`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 5,
+      "mutation": "drop last positional arg in `np.append(lat - half, lat[-1] + half)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 6,
+      "mutation": "drop keyword `axis=` in `np.mean(field, axis=-1)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 7,
+      "mutation": "np.mean->np.sum in `np.mean(field, axis=-1)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 8,
+      "mutation": "Div->Mult in `np.sum(zonal_mean * weights, axis=-1) / np.sum(weights)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 9,
+      "mutation": "BinOp->left operand in `np.sum(zonal_mean * weights, axis=-1) / np.sum(weights)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 10,
+      "mutation": "BinOp->right operand in `np.sum(zonal_mean * weights, axis=-1) / np.sum(weights)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 11,
+      "mutation": "constant 0.5->1.0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 12,
+      "mutation": "constant 0.5->0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 13,
+      "mutation": "Sub->Add in `lat[1] - lat[0]`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 14,
+      "mutation": "BinOp->left operand in `lat[1] - lat[0]`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 15,
+      "mutation": "BinOp->right operand in `lat[1] - lat[0]`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 16,
+      "mutation": "Sub->Add in `lat - half`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 17,
+      "mutation": "BinOp->left operand in `lat - half`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 18,
+      "mutation": "BinOp->right operand in `lat - half`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 19,
+      "mutation": "Add->Sub in `lat[-1] + half`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 20,
+      "mutation": "BinOp->left operand in `lat[-1] + half`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 21,
+      "mutation": "BinOp->right operand in `lat[-1] + half`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 22,
+      "mutation": "drop last positional arg in `np.clip(edges, -90.0, 90.0)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 23,
+      "mutation": "drop keyword `axis=` in `np.sum(zonal_mean * weights, axis=-1)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 24,
+      "mutation": "np.sum->np.mean in `np.sum(zonal_mean * weights, axis=-1)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 25,
+      "mutation": "np.sum->np.mean in `np.sum(weights)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 26,
+      "mutation": "drop unary minus in `-90.0`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 27,
+      "mutation": "constant 90.0->180.0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 28,
+      "mutation": "constant 90.0->0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 29,
+      "mutation": "drop unary minus in `-1`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 30,
+      "mutation": "Mult->Div in `zonal_mean * weights`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 31,
+      "mutation": "BinOp->left operand in `zonal_mean * weights`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 32,
+      "mutation": "BinOp->right operand in `zonal_mean * weights`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 33,
+      "mutation": "constant 1->2",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 34,
+      "mutation": "constant 1->0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 35,
+      "mutation": "constant 0->1",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 36,
+      "mutation": "drop unary minus in `-1`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 37,
+      "mutation": "constant 90.0->180.0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 38,
+      "mutation": "constant 90.0->0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 39,
+      "mutation": "constant 1->2",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 40,
+      "mutation": "constant 1->0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 41,
+      "mutation": "drop unary minus in `-1`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 42,
+      "mutation": "constant 1->2",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 43,
+      "mutation": "constant 1->0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 44,
+      "mutation": "constant 1->2",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 45,
+      "mutation": "constant 1->0",
+      "result": "killed",
+      "note": ""
+    }
+  ],
+  "seconds": 4.5
+}

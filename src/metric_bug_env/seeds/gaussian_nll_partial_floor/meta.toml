@@ -1,0 +1,8 @@
+id = "gaussian_nll_partial_floor"
+target = "gaussian_nll"
+bug_class = "edge_case_missed"
+difficulty = "hard"
+origin = "synthetic"
+source = "Written for this environment; flooring the predicted log-variance is standard in probabilistic regression heads."
+summary = "The floor on the log-variance is applied to the squared-error term but not to the log term."
+notes = "Only visible when a predicted log-variance is below the floor."

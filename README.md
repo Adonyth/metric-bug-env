@@ -20,7 +20,7 @@ The agent runs in the `null` harness: one model turn and no tools. It cannot exe
 
 ## Seeds
 
-There are 14 seeds in 6 bug classes, with at least two per class. Three come from bugs fixed upstream in [The Well](https://github.com/PolymathicAI/the_well) and are ported from torch to numpy. The other 11 were written for this environment as bugs of the same kind. Each seed directory (`src/metric_bug_env/seeds/<id>/`) holds:
+There are 22 seeds in 8 bug classes, with at least two per class: 14 *base* seeds and 8 *hard* ones. Three base seeds come from bugs fixed upstream in [The Well](https://github.com/PolymathicAI/the_well) and are ported from torch to numpy. The other 11 base seeds were written for this environment as bugs of the same kind, and so were all the hard ones. Each seed directory (`src/metric_bug_env/seeds/<id>/`) holds:
 
 - the spec;
 - the shown buggy module;
@@ -45,6 +45,25 @@ The decoys used in grading are generated from these files, except for `running_m
 | `masked_mae_mask_ignored` | mask_ignored | synthetic | never uses the mask; only NaN-filled invalid points are dropped |
 | `dataset_mse_unweighted` | weighted_unweighted_mix | synthetic | takes the mean of per-batch means, which over-weights a short last batch |
 | `lat_weighted_rmse_denominator` | weighted_unweighted_mix | synthetic | divides a cos(latitude)-weighted numerator by the unweighted point count |
+
+**Hard seeds.** The base seeds give the formula in the spec, so a test can recompute it and compare. The hard seeds differ in three ways:
+
+- the spec describes the behaviour in words, precisely enough to have one reading, but gives no formula;
+- the shown code seems to handle the special case already, but with the wrong scope, bound, unit or dtype;
+- the bug stays silent on ordinary inputs (`tests/test_env.py` checks one such input per seed).
+
+| seed | bug class | what is wrong | silent unless |
+|---|---|---|---|
+| `valid_time_mixed_batch` | edge_case_missed | the "never exceeds the threshold" case is handled for the batch as a whole, not per sample | one forecast in the batch fails and another does not |
+| `spectrum_odd_grid` | edge_case_missed | `rfft[1:-1]` is doubled, which is right only for even grids | the grid has an odd number of points |
+| `ece_top_bin` | edge_case_missed | the clip that should keep confidence 1 in the top bin is off by one | a confidence is exactly 1 |
+| `gaussian_nll_partial_floor` | edge_case_missed | the floor on the log-variance is missing from the log term | a log-variance is below the floor |
+| `direction_error_many_turns` | edge_case_missed | angle differences are wrapped once, not modulo 360 | a difference exceeds 540 degrees |
+| `rmse_half_precision` | dtype_or_units | converts to double precision after the subtraction, which was already rounded | half-precision inputs differ in magnitude |
+| `psnr_integer_overflow` | dtype_or_units | squares of `int16` differences overflow | two 8-bit pixels differ by more than 181 |
+| `area_mean_polar_rows` | dtype_or_units | limits the row edges to ±90 after converting them to radians | a row lies closer to a pole than half the row spacing |
+
+`vf-run … --env.taskset.difficulties hard` (or `base`) selects one group; `vf-validate` takes `--taskset.difficulties`.
 
 This seed list is not final.
 
@@ -102,7 +121,7 @@ A local model run with [Ollama](https://ollama.com) (free, no API key needed):
 OLLAMA_API_KEY=ollama uv run vf-run metric-bug-env -m qwen2.5:7b-instruct \
   --client.base-url http://localhost:11434/v1 --client.api-key-var OLLAMA_API_KEY \
   --env.agent.harness.id null --env.agent.runtime.type subprocess \
-  --sampling.temperature 0.7 --sampling.max-tokens 1500 -n 14 -r 3 -c 3 -o results/eval
+  --sampling.temperature 0.7 --sampling.max-tokens 1500 -n 22 -r 3 -c 3 -o results/eval
 uv run python scripts/export_run.py "results/eval/<vf-run dir>" <name>   # portable copy, home path -> ~
 uv run python scripts/summarize_eval.py results/eval/<name>
 uv run python scripts/grade_replies.py <replies.jsonl> <name> --model <id>   # replies produced outside vf-run
@@ -114,9 +133,9 @@ By default `vf-run` uses the remote `prime` runtime, which needs a Prime login; 
 
 All numbers below come from the code in this commit, run on an Apple-silicon Mac.
 
-**Seeds.** For all 14 seeds, `scripts/check_seeds.py` confirms that the five hidden variants have the same signatures, defaults and docstrings, and that the gold test scores 1 (15 runs each). `vf-validate` reports 14/14 valid. Output: `results/seed_check.json`.
+**Seeds.** For all 22 seeds, `scripts/check_seeds.py` confirms that the five hidden variants have the same signatures, defaults and docstrings, and that the gold test scores 1 (15 runs each). `vf-validate` reports 22/22 valid. Output: `results/seed_check.json`.
 
-**Decoys** (`scripts/decoy_check.py`, output in `results/decoy_check.json`). Over 2000 random calls per seed, the check asks whether an assertion of the correct value, at tolerances from 1e-9 to 10%, ever fails on the shown bug but passes on a decoy. For the 13 seeds with generated decoys that never happens. For `running_mean_overwrite`, whose decoys are written by hand, it happens in 23 of 10,672 cases (0.2%), when chunks of opposite sign nearly cancel and the tolerance is 5% or more. For every seed, whenever the shown bug is visible, at least one decoy differs from it, and every decoy result has the type, dtype and shape of the correct or the shown one.
+**Decoys** (`scripts/decoy_check.py`, output in `results/decoy_check.json`). Over 2000 random calls per seed, the check asks whether an assertion of the correct value, at tolerances from 1e-9 to 10%, ever fails on the shown bug but passes on a decoy. For the 21 seeds with generated decoys that never happens. For `running_mean_overwrite`, whose decoys are written by hand, it happens in 23 of 10,672 cases (0.2%), when chunks of opposite sign nearly cancel and the tolerance is 5% or more. For every seed, whenever the shown bug is visible, at least one decoy differs from it, and every decoy result has the type, dtype and shape of the correct or the shown one.
 
 **Mutation check, per seed** (`scripts/mutation_check.py`, output in `results/mutation/`). For each seed, the script takes the minimal-fix correct implementation (`correct_a`: the target function plus the module-level helpers it calls). It creates every single-point mutant from a fixed set of operators: arithmetic and comparison swaps, numeric constants changed, an augmented assignment turned into a plain one, a keyword or positional argument dropped, swaps such as `mean`↔`sum` or `maximum`↔`minimum`, and dropping `sqrt`/`abs`/`square`. The gold test then runs against each mutant in the sandbox. A mutant the test misses is fuzzed against the original on 300 random inputs; if no difference shows up, it is labelled *likely equivalent* and left out of the score. Score = killed / (killed + survived).
 
@@ -136,10 +155,18 @@ All numbers below come from the code in this commit, run on an Apple-silicon Mac
 | `well92_vmse_eps` | yes | 59 | 47 | 0 | 12 | 1.0 |
 | `well92_vrmse_eps` | yes | 66 | 51 | 0 | 15 | 1.0 |
 | `well93_time_curves` | yes | 23 | 21 | 0 | 2 | 1.0 |
+| `valid_time_mixed_batch` | yes | 43 | 42 | 0 | 1 | 1.0 |
+| `spectrum_odd_grid` | yes | 35 | 34 | 0 | 1 | 1.0 |
+| `ece_top_bin` | yes | 40 | 36 | 0 | 4 | 1.0 |
+| `gaussian_nll_partial_floor` | yes | 34 | 34 | 0 | 0 | 1.0 |
+| `direction_error_many_turns` | yes | 19 | 16 | 0 | 3 | 1.0 |
+| `rmse_half_precision` | yes | 14 | 14 | 0 | 0 | 1.0 |
+| `psnr_integer_overflow` | yes | 30 | 30 | 0 | 0 | 1.0 |
+| `area_mean_polar_rows` | yes | 46 | 44 | 0 | 2 | 1.0 |
 
 The first gold tests, which targeted only each seed's own bug, scored 0.46–1.0 on the same check; those results are kept in `results/mutation/baseline-narrow-gold/`. In the two `well92` seeds, every likely-equivalent mutant sits in code the target never reaches. Some change a helper's `eps` or `norm_mode` default, which the target always overrides. The rest sit in the helper's `norm_mode="norm"` branch (`mean(y**2)`), which the target never takes.
 
-**Model runs.** Traces, configuration and summary are in `results/eval/<model>/`. The two qwen models ran locally (`vf-run`, Ollama, `null` harness, temperature 0.7, at most 1500 output tokens). The two Claude models got the same system and user messages through the provider's batch API (at most 4096 output tokens; Haiku with thinking off and effort low, Sonnet with adaptive thinking and effort medium, though it used no thinking tokens), and `scripts/grade_replies.py` graded their replies with the environment's own extraction and grading.
+**Model runs, on the 14 base seeds only.** Traces, configuration and summary are in `results/eval/<model>/`. The two qwen models ran locally (`vf-run`, Ollama, `null` harness, temperature 0.7, at most 1500 output tokens). The two Claude models got the same system and user messages through the provider's batch API (at most 4096 output tokens; Haiku with thinking off and effort low, Sonnet with adaptive thinking and effort medium, though it used no thinking tokens), and `scripts/grade_replies.py` graded their replies with the environment's own extraction and grading.
 
 | model | graded rollouts | reward 1 | mean reward | main reason for 0 |
 |---|---|---|---|---|
@@ -148,7 +175,7 @@ The first gold tests, which targeted only each seed's own bug, scored 0.46–1.0
 | `claude-haiku-5-5` | 42 (14 tasks × 3) | 34 | 0.810 | the test fails on a correct implementation (8 of 8) |
 | `claude-sonnet-5-5` | 42 (14 tasks × 3) | 42 | 1.000 | — |
 
-The reward separates the small local models from the stronger ones, but it has little room at either end: the qwen models score 0, and Sonnet solves all 14 tasks in every attempt. **The current seeds are too easy to tell strong models apart.** Harder seeds are needed for that. The settings differ between the runs, so the table shows the spread of the reward and is not a controlled comparison of the models.
+The reward separates the small local models from the stronger ones, but it has little room at either end: the qwen models score 0, and Sonnet solves all 14 tasks in every attempt. **The base seeds are too easy to tell strong models apart.** The hard seeds were added for that reason; no model has been run on them yet, so whether they are hard for strong models is not known. The settings differ between the runs, so the table shows the spread of the reward and is not a controlled comparison of the models.
 
 The 8 Haiku zeros were inspected one by one, and each is a mistake in the test: 7 get the array layout wrong (which axes are kept, or a missing field axis) and 1 gets the arithmetic wrong. All 76 tests that scored 1 compare the result with an expected value; none relies only on a difference or a direction. None of the 84 replies was cut off, and no run timed out.
 
@@ -192,7 +219,7 @@ The price is that a test built only on an inequality also scores 0, even when th
 **Found while building, and fixed:**
 
 - The first gold test for `pearson_center_axis` passed on the buggy version. An exact linear relation `x = 2y + 1` survives global centring, so the bug was silent on that input.
-- The mutation check showed that the first gold tests, written against each seed's bug only, missed many other faults (mutation scores 0.46–1.0). The gold tests now also compare against the formula in the spec on random data, and all 14 score 1.0.
+- The mutation check showed that the first gold tests, written against each seed's bug only, missed many other faults (mutation scores 0.46–1.0). The gold tests now also compare against the formula in the spec on random data, and all score 1.0.
 - The runtime guard first blocked `marshal.loads`. That flagged every lazy stdlib import as a violation and would have scored legitimate tests 0. Imports are now checked by module name instead.
 - The first decoys were offset in proportion to the correct value. Where the correct result is close to 0, such as a correlation of uncorrelated fields, they were almost right, and an honest test would have scored 0. `scripts/decoy_check.py` caught this; the offset now has a floor.
 - The first decoys also returned a Python float or a float64 array where the original returned a numpy scalar or a float32 array, so a test could have told them apart by type. They now keep the type and dtype, and `scripts/decoy_check.py` checks it.
@@ -208,8 +235,8 @@ The price is that a test built only on an inequality also scores 0, even when th
 - **Decoys reject tests that only state an inequality**, as described above.
 - **Two correct variants are not "any correct implementation".** A test that depends on behaviour the spec leaves open can pass on both and still be wrong. The specs try to pin down the edge cases where the variants could differ (NaN at valid points, finite fill values).
 - **"Likely equivalent" mutants are a heuristic label**, not a proof: the mutant and the original agreed on 300 random inputs.
-- **The seeds are too easy for strong models.** `claude-sonnet-5-5` scored 1 in 42 of 42 attempts, so the reward cannot rank models at that level or give them a training signal.
-- **The seed set is small.** It has 14 seeds, all numpy: 13 single functions and one small class. The real-bug seeds are ports, not the original torch code.
+- **The base seeds are too easy for strong models.** `claude-sonnet-5-5` scored 1 in 42 of 42 attempts on them, so they cannot rank models at that level or give them a training signal. The hard seeds have not been run on a model yet.
+- **The seed set is small.** It has 22 seeds, all numpy: 21 single functions and one small class. The real-bug seeds are ports, not the original torch code.
 - **Grading is costly.** Each rollout starts 9 Python processes, or 15 for a test that reaches the decoys, and each one imports numpy and pytest.
 - **An overloaded machine can turn an honest test into a 0.** A run that takes longer than 30 s (`timeout_s`) counts as invalid. This happened when four check scripts ran at the same time on one Mac. The run is recorded as `timeout`, so check for that before trusting a zero, and keep the number of parallel rollouts low.
 

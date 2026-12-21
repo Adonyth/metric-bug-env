@@ -1,0 +1,257 @@
+{
+  "seed": "ece_top_bin",
+  "bug_class": "edge_case_missed",
+  "target": "expected_calibration_error",
+  "seeded_bug_killed": true,
+  "mutants_total": 40,
+  "killed": 36,
+  "killed_by_error": 0,
+  "survived": 0,
+  "likely_equivalent": 4,
+  "not_compilable": 0,
+  "mutation_score": 1.0,
+  "survivors": [],
+  "mutants": [
+    {
+      "index": 0,
+      "mutation": "constant 10->11",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 1,
+      "mutation": "constant 10->0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 2,
+      "mutation": "drop keyword `dtype=` in `np.asarray(confidence, dtype=float)`",
+      "result": "likely_equivalent",
+      "note": ""
+    },
+    {
+      "index": 3,
+      "mutation": "drop np.asarray() in `np.asarray(confidence, dtype=float)`",
+      "result": "likely_equivalent",
+      "note": ""
+    },
+    {
+      "index": 4,
+      "mutation": "drop keyword `dtype=` in `np.asarray(correct, dtype=float)`",
+      "result": "likely_equivalent",
+      "note": ""
+    },
+    {
+      "index": 5,
+      "mutation": "drop np.asarray() in `np.asarray(correct, dtype=float)`",
+      "result": "likely_equivalent",
+      "note": ""
+    },
+    {
+      "index": 6,
+      "mutation": "drop last positional arg in `np.linspace(0.0, 1.0, n_bins + 1)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 7,
+      "mutation": "drop last positional arg in `np.clip(np.digitize(confidence, edges) - 1, 0, n_bins - 1)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 8,
+      "mutation": "constant 0.0->1.0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 9,
+      "mutation": "constant 0.0->1.0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 10,
+      "mutation": "constant 1.0->2.0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 11,
+      "mutation": "constant 1.0->0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 12,
+      "mutation": "Add->Sub in `n_bins + 1`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 13,
+      "mutation": "BinOp->left operand in `n_bins + 1`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 14,
+      "mutation": "BinOp->right operand in `n_bins + 1`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 15,
+      "mutation": "Sub->Add in `np.digitize(confidence, edges) - 1`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 16,
+      "mutation": "BinOp->left operand in `np.digitize(confidence, edges) - 1`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 17,
+      "mutation": "BinOp->right operand in `np.digitize(confidence, edges) - 1`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 18,
+      "mutation": "constant 0->1",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 19,
+      "mutation": "Sub->Add in `n_bins - 1`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 20,
+      "mutation": "BinOp->left operand in `n_bins - 1`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 21,
+      "mutation": "BinOp->right operand in `n_bins - 1`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 22,
+      "mutation": "Eq->NotEq in `bins == b`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 23,
+      "mutation": "AugAssign->Assign in `total += gap * members.sum()`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 24,
+      "mutation": "Div->Mult in `total / len(confidence)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 25,
+      "mutation": "BinOp->left operand in `total / len(confidence)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 26,
+      "mutation": "BinOp->right operand in `total / len(confidence)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 27,
+      "mutation": "constant 1->2",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 28,
+      "mutation": "constant 1->0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 29,
+      "mutation": "drop last positional arg in `np.digitize(confidence, edges)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 30,
+      "mutation": "constant 1->2",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 31,
+      "mutation": "constant 1->0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 32,
+      "mutation": "constant 1->2",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 33,
+      "mutation": "constant 1->0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 34,
+      "mutation": "Mult->Div in `gap * members.sum()`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 35,
+      "mutation": "BinOp->left operand in `gap * members.sum()`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 36,
+      "mutation": "BinOp->right operand in `gap * members.sum()`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 37,
+      "mutation": "Sub->Add in `correct[members].mean() - confidence[members].mean()`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 38,
+      "mutation": "BinOp->left operand in `correct[members].mean() - confidence[members].mean()`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 39,
+      "mutation": "BinOp->right operand in `correct[members].mean() - confidence[members].mean()`",
+      "result": "killed",
+      "note": ""
+    }
+  ],
+  "seconds": 4.1
+}

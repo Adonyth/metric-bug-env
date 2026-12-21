@@ -15,7 +15,7 @@ import verifiers.v1 as vf
 
 from metric_bug_env.grader import GradeResult, grade
 from metric_bug_env.prompt import SYSTEM_PROMPT, build_prompt, extract_test
-from metric_bug_env.seeds import BUG_CLASSES, get_seed, load_seeds
+from metric_bug_env.seeds import BUG_CLASSES, DIFFICULTIES, get_seed, load_seeds
 
 
 class MetricBugData(vf.TaskData):
@@ -137,6 +137,8 @@ class MetricBugConfig(vf.TasksetConfig):
     """Seed ids to include (default: all)."""
     bug_classes: list[str] | None = None
     """Bug classes to include (default: all)."""
+    difficulties: list[str] | None = None
+    """"base", "hard" or both (default: all)."""
     task: MetricBugTaskConfig = MetricBugTaskConfig()
 
 
@@ -145,11 +147,16 @@ class MetricBugTaskset(vf.Taskset[MetricBugTask, MetricBugConfig]):
         unknown = set(self.config.bug_classes or []) - set(BUG_CLASSES)
         if unknown:
             raise ValueError(f"unknown bug classes: {sorted(unknown)}")
+        unknown = set(self.config.difficulties or []) - set(DIFFICULTIES)
+        if unknown:
+            raise ValueError(f"unknown difficulties: {sorted(unknown)}")
         tasks = []
         for seed in load_seeds():
             if self.config.seeds and seed.id not in self.config.seeds:
                 continue
             if self.config.bug_classes and seed.bug_class not in self.config.bug_classes:
+                continue
+            if self.config.difficulties and seed.difficulty not in self.config.difficulties:
                 continue
             tasks.append(
                 MetricBugTask(

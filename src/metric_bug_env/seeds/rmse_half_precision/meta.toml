@@ -1,0 +1,8 @@
+id = "rmse_half_precision"
+target = "rmse"
+bug_class = "dtype_or_units"
+difficulty = "hard"
+origin = "synthetic"
+source = "Written for this environment; evaluating models that run in half precision is a common source of this error."
+summary = "The conversion to double precision happens after the subtraction, which was already rounded in half precision."
+notes = "Squares no longer overflow, so tests with large half-precision errors pass; the lost digits (or an overflow of the difference itself) remain."

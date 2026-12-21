@@ -12,11 +12,13 @@ from metric_bug_env.normalize import normalize_source
 from metric_bug_env.prompt import build_prompt, extract_test
 from metric_bug_env.screen import screen_test_source
 from metric_bug_env.seeds import BUG_CLASSES, get_seed, load_seeds
+from metric_bug_env.taskset import MetricBugConfig, MetricBugTaskset
 
 
-def test_fourteen_seeds_with_at_least_two_per_class():
+def test_seed_counts_and_at_least_two_per_class():
     seeds = load_seeds()
-    assert len(seeds) == 14
+    assert len(seeds) == 22
+    assert sum(s.difficulty == "hard" for s in seeds) == 8
     for bug_class in BUG_CLASSES:
         assert sum(s.bug_class == bug_class for s in seeds) >= 2, bug_class
     assert {s.id for s in seeds if s.origin == "real"} == {
@@ -164,3 +166,29 @@ def test_decoys_keep_the_result_type():
     y = np.ones((8, 1), np.float32)
     for _, source in decoys_for(seed):
         assert load_variant(source).vrmse(y + 1, y, 1, eps=5.0).dtype == np.float32
+
+
+def test_taskset_filters_by_difficulty():
+    hard = MetricBugTaskset(MetricBugConfig(id="metric-bug-env", difficulties=["hard"])).load()
+    assert len(hard) == 8 and all(get_seed(t.data.seed_id).difficulty == "hard" for t in hard)
+    with pytest.raises(ValueError, match="unknown difficulties"):
+        MetricBugTaskset(MetricBugConfig(id="metric-bug-env", difficulties=["easy"])).load()
+
+
+# Ordinary inputs on which each hard bug stays silent: the obvious test does not catch it.
+ORDINARY = {
+    "area_mean_polar_rows": lambda m: m.area_weighted_mean(np.arange(12.0).reshape(3, 4), np.array([-60.0, 0.0, 60.0])),
+    "direction_error_many_turns": lambda m: m.mean_direction_error(np.array([350.0, 370.0, -170.0]), np.array([10.0, 0.0, 170.0])),
+    "ece_top_bin": lambda m: m.expected_calibration_error(np.array([0.0, 0.33, 0.95, 0.99]), np.array([0, 1, 1, 0])),
+    "gaussian_nll_partial_floor": lambda m: m.gaussian_nll(np.ones(3), np.zeros(3), np.array([-3.0, 0.0, 2.0])),
+    "psnr_integer_overflow": lambda m: m.psnr(np.array([10, 200], np.uint8), np.array([190, 20], np.uint8)),
+    "rmse_half_precision": lambda m: m.rmse(np.array([1000.0, -800.0], np.float16), np.zeros(2, np.float16)),
+    "spectrum_odd_grid": lambda m: m.energy_spectrum(np.sin(np.arange(16.0))),
+    "valid_time_mixed_batch": lambda m: m.valid_prediction_time(np.full((2, 3, 1), 2.0), np.ones((2, 3, 1)), 0.5),
+}
+
+
+@pytest.mark.parametrize("seed", [s for s in load_seeds() if s.difficulty == "hard"], ids=lambda s: s.id)
+def test_hard_bugs_are_silent_on_ordinary_inputs(seed):
+    call = ORDINARY[seed.id]
+    assert np.allclose(call(load_variant(seed.shown)), call(load_variant(seed.correct_a)), rtol=1e-12)

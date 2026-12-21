@@ -1,0 +1,8 @@
+id = "spectrum_odd_grid"
+target = "energy_spectrum"
+bug_class = "edge_case_missed"
+difficulty = "hard"
+origin = "synthetic"
+source = "Written for this environment; doubling rfft[1:-1] is a widespread idiom that is only right for even grids."
+summary = "On grids with an odd number of points the highest wavenumber is not counted twice."
+notes = "For even n the last rfft mode is the unpaired Nyquist mode, so 1:-1 is right. For odd n it has a negative partner."

@@ -1,0 +1,8 @@
+id = "ece_top_bin"
+target = "expected_calibration_error"
+bug_class = "edge_case_missed"
+difficulty = "hard"
+origin = "synthetic"
+source = "Written for this environment; losing confidence 1.0 to an extra bin is a known pitfall of digitize-based calibration code."
+summary = "Predictions with confidence exactly 1 land in a bin index that the loop never visits."
+notes = "digitize puts 1.0 one past the last bin; the clip that should catch it uses n_bins instead of n_bins - 1."

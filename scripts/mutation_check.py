@@ -256,6 +256,55 @@ def fuzz_inputs(seed_id: str, rng):
             b = int(rng.integers(1, 4))
             batches.append({k: rng.normal(size=(b, T)) for k in ("VRMSE", "MSE", "x_spectral_error")})
         return lambda m: m.fold_validation_batches(batches, "ds")
+    if seed_id == "valid_time_mixed_batch":
+        b, t, f = (int(rng.integers(1, 5)) for _ in range(3))
+        true = rng.normal(size=(b, t, f)) * rng.uniform(0.2, 5.0)
+        pred = true + rng.normal(size=true.shape) * rng.uniform(0.0, 0.6, size=(b, 1, 1)) * np.sqrt(np.mean(true**2))
+        kw = {} if rng.random() < 0.5 else {"threshold": float(rng.uniform(0.1, 0.8))}
+        dt = float(rng.uniform(0.1, 3.0))
+        return lambda m: m.valid_prediction_time(pred, true, dt, **kw)
+    if seed_id == "spectrum_odd_grid":
+        u = rng.normal(size=(*(2,) * int(rng.integers(0, 3)), int(rng.integers(3, 12))))
+        return lambda m: m.energy_spectrum(u)
+    if seed_id == "ece_top_bin":
+        confidence = rng.random(int(rng.integers(1, 30)))
+        ends = rng.random(confidence.shape)
+        confidence = np.where(ends < 0.05, 0.0, np.where(ends > 0.95, 1.0, confidence))
+        correct = rng.integers(0, 2, size=confidence.shape)
+        kw = {} if rng.random() < 0.5 else {"n_bins": int(rng.integers(1, 15))}
+        return lambda m: m.expected_calibration_error(confidence, correct, **kw)
+    if seed_id == "gaussian_nll_partial_floor":
+        y, mean = rng.normal(size=(2, 3, 4))
+        log_var = rng.uniform(rng.choice([-12.0, -4.0]), 3.0, size=y.shape)
+        kw = {} if rng.random() < 0.5 else {"min_log_var": float(rng.uniform(-10.0, 0.0))}
+        return lambda m: m.gaussian_nll(y, mean, log_var, **kw)
+    if seed_id == "direction_error_many_turns":
+        span = float(rng.choice([180.0, 360.0, 2000.0]))
+        pred, true = rng.uniform(-span, span, size=(2, int(rng.integers(1, 6))))
+        return lambda m: m.mean_direction_error(pred, true)
+    if seed_id == "rmse_half_precision":
+        dtype = rng.choice([np.float16, np.float32, np.float64])
+        size = (*(2,) * int(rng.integers(0, 3)), int(rng.integers(1, 9)))
+        pred = (rng.normal(size=size) * rng.choice([1.0, 100.0, 20000.0])).astype(dtype)
+        true = rng.normal(size=size).astype(dtype)
+        return lambda m: m.rmse(pred, true)
+    if seed_id == "psnr_integer_overflow":
+        size = (int(rng.integers(1, 5)), int(rng.integers(1, 5)))
+        if rng.random() < 0.3:
+            a, b = rng.random(size=(2, *size))
+        else:
+            b = rng.integers(0, 256, size=size)
+            step = rng.integers(1, int(rng.choice([20, 256])), size=size)
+            a, b = np.clip(b + step * rng.choice([-1, 1], size=size), 0, 255).astype(np.uint8), b.astype(np.uint8)
+            if np.array_equal(a, b):
+                a = 255 - b
+        return lambda m: m.psnr(a, b)
+    if seed_id == "area_mean_polar_rows":
+        n_lat = int(rng.integers(2, 7))
+        ends = (-90.0, 90.0) if rng.random() < 0.4 else np.sort(rng.uniform(-90, 90, size=2))
+        lat = np.linspace(*ends, n_lat)[:: int(rng.choice([-1, 1]))]
+        field = rng.normal(size=(*(2,) * int(rng.integers(0, 3)), n_lat, int(rng.integers(1, 5))))
+        return lambda m: m.area_weighted_mean(field, lat)
     raise KeyError(seed_id)
 
 

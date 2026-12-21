@@ -1,5 +1,17 @@
 [
   {
+    "seed": "area_mean_polar_rows",
+    "bug_class": "dtype_or_units",
+    "seeded_bug_killed": true,
+    "mutants_total": 46,
+    "killed": 44,
+    "killed_by_error": 0,
+    "survived": 0,
+    "likely_equivalent": 2,
+    "not_compilable": 0,
+    "mutation_score": 1.0
+  },
+  {
     "seed": "dataset_mse_unweighted",
     "bug_class": "weighted_unweighted_mix",
     "seeded_bug_killed": true,
@@ -8,6 +20,42 @@
     "killed_by_error": 0,
     "survived": 0,
     "likely_equivalent": 3,
+    "not_compilable": 0,
+    "mutation_score": 1.0
+  },
+  {
+    "seed": "direction_error_many_turns",
+    "bug_class": "edge_case_missed",
+    "seeded_bug_killed": true,
+    "mutants_total": 19,
+    "killed": 16,
+    "killed_by_error": 0,
+    "survived": 0,
+    "likely_equivalent": 3,
+    "not_compilable": 0,
+    "mutation_score": 1.0
+  },
+  {
+    "seed": "ece_top_bin",
+    "bug_class": "edge_case_missed",
+    "seeded_bug_killed": true,
+    "mutants_total": 40,
+    "killed": 36,
+    "killed_by_error": 0,
+    "survived": 0,
+    "likely_equivalent": 4,
+    "not_compilable": 0,
+    "mutation_score": 1.0
+  },
+  {
+    "seed": "gaussian_nll_partial_floor",
+    "bug_class": "edge_case_missed",
+    "seeded_bug_killed": true,
+    "mutants_total": 34,
+    "killed": 34,
+    "killed_by_error": 0,
+    "survived": 0,
+    "likely_equivalent": 0,
     "not_compilable": 0,
     "mutation_score": 1.0
   },
@@ -108,6 +156,30 @@
     "mutation_score": 1.0
   },
   {
+    "seed": "psnr_integer_overflow",
+    "bug_class": "dtype_or_units",
+    "seeded_bug_killed": true,
+    "mutants_total": 30,
+    "killed": 30,
+    "killed_by_error": 0,
+    "survived": 0,
+    "likely_equivalent": 0,
+    "not_compilable": 0,
+    "mutation_score": 1.0
+  },
+  {
+    "seed": "rmse_half_precision",
+    "bug_class": "dtype_or_units",
+    "seeded_bug_killed": true,
+    "mutants_total": 14,
+    "killed": 14,
+    "killed_by_error": 0,
+    "survived": 0,
+    "likely_equivalent": 0,
+    "not_compilable": 0,
+    "mutation_score": 1.0
+  },
+  {
     "seed": "running_mean_overwrite",
     "bug_class": "accumulator_overwrite",
     "seeded_bug_killed": true,
@@ -116,6 +188,30 @@
     "killed_by_error": 0,
     "survived": 0,
     "likely_equivalent": 2,
+    "not_compilable": 0,
+    "mutation_score": 1.0
+  },
+  {
+    "seed": "spectrum_odd_grid",
+    "bug_class": "edge_case_missed",
+    "seeded_bug_killed": true,
+    "mutants_total": 35,
+    "killed": 34,
+    "killed_by_error": 0,
+    "survived": 0,
+    "likely_equivalent": 1,
+    "not_compilable": 0,
+    "mutation_score": 1.0
+  },
+  {
+    "seed": "valid_time_mixed_batch",
+    "bug_class": "edge_case_missed",
+    "seeded_bug_killed": true,
+    "mutants_total": 43,
+    "killed": 42,
+    "killed_by_error": 0,
+    "survived": 0,
+    "likely_equivalent": 1,
     "not_compilable": 0,
     "mutation_score": 1.0
   },

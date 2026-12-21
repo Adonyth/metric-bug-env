@@ -1,0 +1,221 @@
+{
+  "seed": "gaussian_nll_partial_floor",
+  "bug_class": "edge_case_missed",
+  "target": "gaussian_nll",
+  "seeded_bug_killed": true,
+  "mutants_total": 34,
+  "killed": 34,
+  "killed_by_error": 0,
+  "survived": 0,
+  "likely_equivalent": 0,
+  "not_compilable": 0,
+  "mutation_score": 1.0,
+  "survivors": [],
+  "mutants": [
+    {
+      "index": 0,
+      "mutation": "drop unary minus in `-8.0`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 1,
+      "mutation": "drop last positional arg in `np.maximum(log_var, min_log_var)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 2,
+      "mutation": "np.maximum->np.minimum in `np.maximum(log_var, min_log_var)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 3,
+      "mutation": "Mult->Div in `precision * (y - mean) ** 2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 4,
+      "mutation": "BinOp->left operand in `precision * (y - mean) ** 2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 5,
+      "mutation": "BinOp->right operand in `precision * (y - mean) ** 2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 6,
+      "mutation": "constant 8.0->16.0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 7,
+      "mutation": "constant 8.0->0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 8,
+      "mutation": "drop unary minus in `-log_var`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 9,
+      "mutation": "Pow->Mult in `(y - mean) ** 2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 10,
+      "mutation": "BinOp->left operand in `(y - mean) ** 2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 11,
+      "mutation": "BinOp->right operand in `(y - mean) ** 2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 12,
+      "mutation": "Mult->Div in `0.5 * np.mean(mahalanobis + log_var + np.log(2.0 * np.pi))`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 13,
+      "mutation": "BinOp->left operand in `0.5 * np.mean(mahalanobis + log_var + np.log(2.0 * np.pi))`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 14,
+      "mutation": "BinOp->right operand in `0.5 * np.mean(mahalanobis + log_var + np.log(2.0 * np.pi))`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 15,
+      "mutation": "Sub->Add in `y - mean`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 16,
+      "mutation": "BinOp->left operand in `y - mean`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 17,
+      "mutation": "BinOp->right operand in `y - mean`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 18,
+      "mutation": "constant 2->3",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 19,
+      "mutation": "constant 2->0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 20,
+      "mutation": "constant 0.5->1.0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 21,
+      "mutation": "constant 0.5->0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 22,
+      "mutation": "np.mean->np.sum in `np.mean(mahalanobis + log_var + np.log(2.0 * np.pi))`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 23,
+      "mutation": "Add->Sub in `mahalanobis + log_var + np.log(2.0 * np.pi)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 24,
+      "mutation": "BinOp->left operand in `mahalanobis + log_var + np.log(2.0 * np.pi)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 25,
+      "mutation": "BinOp->right operand in `mahalanobis + log_var + np.log(2.0 * np.pi)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 26,
+      "mutation": "Add->Sub in `mahalanobis + log_var`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 27,
+      "mutation": "BinOp->left operand in `mahalanobis + log_var`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 28,
+      "mutation": "BinOp->right operand in `mahalanobis + log_var`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 29,
+      "mutation": "Mult->Div in `2.0 * np.pi`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 30,
+      "mutation": "BinOp->left operand in `2.0 * np.pi`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 31,
+      "mutation": "BinOp->right operand in `2.0 * np.pi`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 32,
+      "mutation": "constant 2.0->4.0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 33,
+      "mutation": "constant 2.0->0",
+      "result": "killed",
+      "note": ""
+    }
+  ],
+  "seconds": 3.4
+}

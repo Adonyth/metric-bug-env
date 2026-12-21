@@ -1,0 +1,8 @@
+id = "psnr_integer_overflow"
+target = "psnr"
+bug_class = "dtype_or_units"
+difficulty = "hard"
+origin = "synthetic"
+source = "Written for this environment; integer overflow in 8-bit image metrics is a recurring bug."
+summary = "Differences of 8-bit images are widened to int16, but their squares overflow it when the difference exceeds 181."
+notes = "The widening fixes the usual unsigned wrap-around, so tests with small differences of either sign pass."

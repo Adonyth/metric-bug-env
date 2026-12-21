@@ -1,0 +1,8 @@
+id = "valid_time_mixed_batch"
+target = "valid_prediction_time"
+bug_class = "edge_case_missed"
+difficulty = "hard"
+origin = "synthetic"
+source = "Written for this environment; the argmax-of-a-boolean pitfall is common in forecast-horizon code."
+summary = "Trajectories that never exceed the threshold get time 0 unless the whole batch never exceeds it."
+notes = "np.argmax of an all-False row is 0. The guard tests the whole batch at once, so it only helps when no trajectory fails."

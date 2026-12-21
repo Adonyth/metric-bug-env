@@ -1,0 +1,101 @@
+{
+  "seed": "rmse_half_precision",
+  "bug_class": "dtype_or_units",
+  "target": "rmse",
+  "seeded_bug_killed": true,
+  "mutants_total": 14,
+  "killed": 14,
+  "killed_by_error": 0,
+  "survived": 0,
+  "likely_equivalent": 0,
+  "not_compilable": 0,
+  "mutation_score": 1.0,
+  "survivors": [],
+  "mutants": [
+    {
+      "index": 0,
+      "mutation": "Sub->Add in `pred.astype(np.float64) - true.astype(np.float64)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 1,
+      "mutation": "BinOp->left operand in `pred.astype(np.float64) - true.astype(np.float64)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 2,
+      "mutation": "BinOp->right operand in `pred.astype(np.float64) - true.astype(np.float64)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 3,
+      "mutation": "drop np.sqrt() in `np.sqrt(np.mean(err ** 2, axis=-1))`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 4,
+      "mutation": "drop keyword `axis=` in `np.mean(err ** 2, axis=-1)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 5,
+      "mutation": "np.mean->np.sum in `np.mean(err ** 2, axis=-1)`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 6,
+      "mutation": "Pow->Mult in `err ** 2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 7,
+      "mutation": "BinOp->left operand in `err ** 2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 8,
+      "mutation": "BinOp->right operand in `err ** 2`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 9,
+      "mutation": "constant 2->3",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 10,
+      "mutation": "constant 2->0",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 11,
+      "mutation": "drop unary minus in `-1`",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 12,
+      "mutation": "constant 1->2",
+      "result": "killed",
+      "note": ""
+    },
+    {
+      "index": 13,
+      "mutation": "constant 1->0",
+      "result": "killed",
+      "note": ""
+    }
+  ],
+  "seconds": 1.9
+}
