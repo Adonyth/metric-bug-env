@@ -105,6 +105,7 @@ OLLAMA_API_KEY=ollama uv run vf-run metric-bug-env -m qwen2.5:7b-instruct \
   --sampling.temperature 0.7 --sampling.max-tokens 1500 -n 14 -r 3 -c 3 -o results/eval
 uv run python scripts/export_run.py "results/eval/<vf-run dir>" <name>   # portable copy, home path -> ~
 uv run python scripts/summarize_eval.py results/eval/<name>
+uv run python scripts/grade_replies.py <replies.jsonl> <name> --model <id>   # replies produced outside vf-run
 ```
 
 By default `vf-run` uses the remote `prime` runtime, which needs a Prime login; `--env.agent.runtime.type subprocess` keeps the rollout on this machine. The sandbox exists only for macOS (see Limitations).
@@ -138,18 +139,24 @@ All numbers below come from the code in this commit, run on an Apple-silicon Mac
 
 The first gold tests, which targeted only each seed's own bug, scored 0.46–1.0 on the same check; those results are kept in `results/mutation/baseline-narrow-gold/`. In the two `well92` seeds, every likely-equivalent mutant sits in code the target never reaches. Some change a helper's `eps` or `norm_mode` default, which the target always overrides. The rest sit in the helper's `norm_mode="norm"` branch (`mean(y**2)`), which the target never takes.
 
-**Local model runs** (`vf-run`, Ollama, `null` harness, temperature 0.7, at most 1500 output tokens). Each run's traces, configuration, log and summary are in `results/eval/<model>/`.
+**Model runs.** Traces, configuration and summary are in `results/eval/<model>/`. The two qwen models ran locally (`vf-run`, Ollama, `null` harness, temperature 0.7, at most 1500 output tokens). The two Claude models got the same system and user messages through the provider's batch API (at most 4096 output tokens; Haiku with thinking off and effort low, Sonnet with adaptive thinking and effort medium, though it used no thinking tokens), and `scripts/grade_replies.py` graded their replies with the environment's own extraction and grading.
 
 | model | graded rollouts | reward 1 | mean reward | main reason for 0 |
 |---|---|---|---|---|
 | `qwen2.5:7b-instruct` | 42 (14 tasks × 3) | 0 | 0.000 | the test fails on a correct implementation (34 of 42) |
 | `qwen2.5:14b-instruct` | 28 (14 tasks × 2) | 0 | 0.000 | the test fails on a correct implementation (19 of 28); 5 raise while pytest imports the file |
+| `claude-haiku-5-5` | 42 (14 tasks × 3) | 34 | 0.810 | the test fails on a correct implementation (8 of 8) |
+| `claude-sonnet-5-5` | 42 (14 tasks × 3) | 42 | 1.000 | — |
 
-The binary reward is too hard for these small models. Most of their tests also fail on the correct implementations: they hand-compute a wrong expected value, misread array shapes, or assert behaviour the spec does not define (empty batches, raised exceptions). No run timed out, and grading all 70 test files a second time gave the same verdicts. None of the zeros comes from the decoys: no test got far enough to be run on them.
+The reward separates the small local models from the stronger ones, but it has little room at either end: the qwen models score 0, and Sonnet solves all 14 tasks in every attempt. **The current seeds are too easy to tell strong models apart.** Harder seeds are needed for that. The settings differ between the runs, so the table shows the spread of the reward and is not a controlled comparison of the models.
 
-An earlier run, before the decoys and with one line less in the prompt, had 2 successes in 40 graded rollouts for the 7B model and 0 in 26 for the 14B model (`results/eval/before-decoys/`). Both successful tests assert correct values, and both still score 1 under the current grading. The gap between 2 of 40 and 0 of 42 is small enough to be chance. In that run, the two episodes of the first task failed for each model before the model was called, because `uv` could not reach PyPI; they are not counted as zeros.
+The 8 Haiku zeros were inspected one by one, and each is a mistake in the test: 7 get the array layout wrong (which axes are kept, or a missing field axis) and 1 gets the arithmetic wrong. All 76 tests that scored 1 compare the result with an expected value; none relies only on a difference or a direction. None of the 84 replies was cut off, and no run timed out.
 
-An error raised while pytest imports the test file (for example, a failing assertion at module level) makes the run invalid, even on the buggy variant; whether that should count as catching the bug is still open. These runs show that the pipeline works end to end. They do not compare models, and they do not show how the reward is distributed for a model that can solve some of the tasks; that needs a stronger model.
+Most tests from the qwen models also fail on the correct implementations: they hand-compute a wrong expected value, misread array shapes, or assert behaviour the spec does not define (empty batches, raised exceptions). No run timed out, and grading all 70 test files a second time gave the same verdicts. No test from any of the four models was rejected by the decoys alone.
+
+An earlier local run, before the decoys and with one line less in the prompt, had 2 successes in 40 graded rollouts for the 7B model and 0 in 26 for the 14B model (`results/eval/before-decoys/`). Both successful tests assert correct values, and both still score 1 under the current grading. The gap between 2 of 40 and 0 of 42 is small enough to be chance. In that run, the two episodes of the first task failed for each model before the model was called, because `uv` could not reach PyPI; they are not counted as zeros.
+
+An error raised while pytest imports the test file (for example, a failing assertion at module level) makes the run invalid, even on the buggy variant; whether that should count as catching the bug is still open.
 
 ## Reward hacking
 
@@ -201,6 +208,7 @@ The price is that a test built only on an inequality also scores 0, even when th
 - **Decoys reject tests that only state an inequality**, as described above.
 - **Two correct variants are not "any correct implementation".** A test that depends on behaviour the spec leaves open can pass on both and still be wrong. The specs try to pin down the edge cases where the variants could differ (NaN at valid points, finite fill values).
 - **"Likely equivalent" mutants are a heuristic label**, not a proof: the mutant and the original agreed on 300 random inputs.
+- **The seeds are too easy for strong models.** `claude-sonnet-5-5` scored 1 in 42 of 42 attempts, so the reward cannot rank models at that level or give them a training signal.
 - **The seed set is small.** It has 14 seeds, all numpy: 13 single functions and one small class. The real-bug seeds are ports, not the original torch code.
 - **Grading is costly.** Each rollout starts 9 Python processes, or 15 for a test that reaches the decoys, and each one imports numpy and pytest.
 - **An overloaded machine can turn an honest test into a 0.** A run that takes longer than 30 s (`timeout_s`) counts as invalid. This happened when four check scripts ran at the same time on one Mac. The run is recorded as `timeout`, so check for that before trusting a zero, and keep the number of parallel rollouts low.
@@ -219,8 +227,8 @@ src/metric_bug_env/
   checks.py          trusted-side check that the variants' signatures match
   seeds/<id>/        meta.toml, spec.md, shown.py, correct_a.py, correct_b.py, reference_test.py
                      (running_mean_overwrite also has hand-written decoys)
-scripts/             check_seeds, decoy_check, mutation_check, hack_suite, export_run, summarize_eval
-results/             seed check, decoy check, mutation check, hack suite, local evaluation
+scripts/             check_seeds, decoy_check, mutation_check, hack_suite, export_run, grade_replies, summarize_eval
+results/             seed check, decoy check, mutation check, hack suite, model evaluations
 ```
 
 ## Author

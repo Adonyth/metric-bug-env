@@ -1,4 +1,4 @@
-# Local evaluation: `qwen2.5:14b-instruct`
+# Evaluation: `qwen2.5:14b-instruct`
 
 Run directory: `results/eval/qwen2.5-14b-instruct`: 28 graded rollouts over 14 tasks. Reward is binary: 1 when the test fails on every hidden buggy run and passes on every hidden correct run.
 

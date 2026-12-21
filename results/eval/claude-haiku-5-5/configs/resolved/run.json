@@ -1,0 +1,4 @@
+{
+  "model": "claude-haiku-5-5",
+  "note": "Replies come from the provider's batch API, not from vf-run, with the same system and user messages. Thinking off, effort low, at most 4096 output tokens. Extraction and grading are the environment's own (scripts/grade_replies.py)."
+}

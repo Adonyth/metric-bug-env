@@ -67,12 +67,13 @@ def main() -> int:
     config = json.loads(next((run_dir / "configs" / "resolved").glob("*.json")).read_text())
     model = config.get("model")
     lines = [
-        f"# Local evaluation: `{model}`",
+        f"# Evaluation: `{model}`",
         "",
         f"Run directory: `{run_dir}`: {n} graded rollouts over {len(per_seed)} tasks"
         + (f", plus {len(failed)} that failed before grading (listed at the end, not counted)" if failed else "")
         + ". Reward is binary: 1 when the test fails on every hidden buggy run and passes on every hidden correct run.",
         "",
+        *([config["note"], ""] if config.get("note") else []),
         f"- Mean reward: **{sum(rewards) / n:.3f}** ({int(sum(rewards))}/{n} rollouts scored 1)",
         "- Reward histogram: " + ", ".join(f"{k:g}: {v}" for k, v in sorted(hist.items())),
         "- Zero-weight components (mean over rollouts): "
