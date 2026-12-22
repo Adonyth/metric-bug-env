@@ -268,6 +268,10 @@ scripts/             check_seeds, decoy_check, mutation_check, hack_suite, expor
 results/             seed check, decoy check, mutation check, hack suite, model evaluations
 ```
 
+## License
+
+BSD-3-Clause, see `LICENSE`. The seeds `well92_vrmse_eps`, `well92_vmse_eps` and `well93_time_curves` are ported from [The Well](https://github.com/PolymathicAI/the_well), which is also BSD-3-Clause; its copyright notice and license text are in `THIRD_PARTY_LICENSES/the_well.txt`.
+
 ## Author
 
 Adonyth.

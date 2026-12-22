@@ -3,6 +3,8 @@ name = "metric-bug-env"
 version = "0.1.0"
 description = "verifiers environment: write a pytest test that catches a silent bug in an evaluation metric"
 readme = "README.md"
+license = "BSD-3-Clause"
+license-files = ["LICENSE", "THIRD_PARTY_LICENSES/*"]
 authors = [
     { name = "Adonyth" }
 ]
