@@ -65,7 +65,7 @@ The decoys used in grading are generated from these files, except for `running_m
 
 `vf-run … --env.taskset.difficulties hard` (or `base`) selects one group; `vf-validate` takes `--taskset.difficulties`.
 
-This seed list is not final.
+This is the final seed list for this version.
 
 ## Scoring
 
@@ -270,4 +270,4 @@ results/             seed check, decoy check, mutation check, hack suite, model 
 
 ## Author
 
-Adonyth. The seed list is not final.
+Adonyth.
