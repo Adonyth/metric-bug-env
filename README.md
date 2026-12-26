@@ -1,8 +1,8 @@
 # metric-bug-env
 
-A [verifiers](https://github.com/PrimeIntellect-ai/verifiers) environment, built as a local prototype. The model gets the specification of an evaluation-metric function and an implementation with a **silent bug**: the code runs, but it returns wrong numbers for some inputs. The model must write a pytest file that **fails on the buggy implementation and passes on a correct one**. The reward runs that file in a sandbox against hidden implementations the model never sees.
+A [verifiers](https://github.com/PrimeIntellect-ai/verifiers) environment. The model gets the specification of an evaluation-metric function and an implementation with a **silent bug**: the code runs, but it returns wrong numbers for some inputs. The model must write a pytest file that **fails on the buggy implementation and passes on a correct one**. The reward runs that file in a sandbox against hidden implementations the model never sees.
 
-Status: local prototype on verifiers 0.5.1. Not pushed to the Environments Hub or published anywhere.
+Status: version 0.1, for verifiers 0.5.1. It is not on the Environments Hub.
 
 ## The task
 
@@ -133,7 +133,7 @@ By default `vf-run` uses the remote `prime` runtime, which needs a Prime login; 
 
 ## Results
 
-All numbers below come from the code in this commit, run on an Apple-silicon Mac.
+All grading below ran on an Apple-silicon Mac. The mutation check and the model runs date from before the hidden variants got their common shell; the model replies were graded again after it, with the same verdicts (see below).
 
 **Seeds.** For all 22 seeds, `scripts/check_seeds.py` confirms that the five hidden variants have the same signatures, defaults and docstrings, and that the gold test scores 1 (15 runs each). `vf-validate` reports 22/22 valid. Output: `results/seed_check.json`.
 
