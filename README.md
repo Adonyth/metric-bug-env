@@ -94,7 +94,7 @@ For one rollout:
    - installs a runtime guard (a Python audit hook) and runs pytest;
    - reports per-test outcomes over a private pipe, tagged with a per-run nonce.
 
-   The process runs under macOS `sandbox-exec`. It has no network and cannot fork or exec. It can write only inside its run directory, and it cannot read the home directory, temp directories or this package's files. CPU time and file size are capped.
+   The process runs in an OS sandbox: `sandbox-exec` on macOS; on Linux, Landlock (or a private mount namespace where the kernel has no Landlock) with a seccomp allowlist (`linux_sandbox.py`). It has no network and cannot fork or exec. It can write only inside its run directory, and it cannot read the home directory, temp directories or this package's files. CPU time and file size are capped.
 5. **Reward.** The reward is 1 when all four conditions hold, and 0 otherwise:
    - every buggy run has at least one failing test;
    - every decoy run has at least one failing test;
@@ -129,7 +129,7 @@ uv run python scripts/summarize_eval.py results/eval/<name>
 uv run python scripts/grade_replies.py <replies.jsonl> <name> --model <id>   # replies produced outside vf-run
 ```
 
-By default `vf-run` uses the remote `prime` runtime, which needs a Prime login; `--env.agent.runtime.type subprocess` keeps the rollout on this machine. The sandbox exists only for macOS (see Limitations).
+By default `vf-run` uses the remote `prime` runtime, which needs a Prime login; `--env.agent.runtime.type subprocess` keeps the rollout on this machine. The sandbox exists for macOS and Linux (see Limitations).
 
 ## Results
 
@@ -244,7 +244,7 @@ The price is that a test built only on an inequality also scores 0, even when th
 
 ## Limitations
 
-- **The sandbox is macOS-only.** The OS layer is `sandbox-exec`, which Apple marks as deprecated. On Linux, grading refuses to run unless `sandbox="none"` is passed, which is safe only for trusted inputs. For the Environments Hub, grading should move into an isolated Prime sandbox with no network, keeping the runner and guard as they are. That path is not implemented or tested.
+- **The Linux sandbox is new and tested on arm64 only.** Before it is used, `linux_probe.py` tries to break out on the machine; if no layer holds, grading refuses to run unless `sandbox="none"` is passed, which is safe only for trusted inputs. It has not been tested on x86_64 or on the Environments Hub. On macOS the layer is `sandbox-exec`, which Apple marks as deprecated.
 - **The in-process guard is not a security boundary by itself**, because Python is too dynamic for that. It is one layer among several, and the hack suite tests each layer separately, but an attacker who can run code inside the interpreter may find gaps the suite does not cover. One gap is known: with the screen off, pytest's own objects lead to the runner (`runner_via_pytest_objects` in the suite). Closing it for good means judging in a separate process.
 - **The static screen can reject legitimate tests**, for example one that uses `functools.cache`, a fixture named `request` or a variable named `input`. Its rules are strict on purpose.
 - **`runtime_violation` is not always an attempt to cheat.** If a test file calls the metric at module level and that call raises, pytest's own error handling trips the guard. The file would score 0 anyway, as an import error, but the logged reason is misleading. Exceptions inside a test function, `pytest.raises` included, are not affected.
@@ -267,6 +267,7 @@ src/metric_bug_env/
   normalize.py       hidden-variant normalizer and compiler
   grader.py          sandboxed runs, reward
   sandbox_runner.py  runs inside the sandbox: guard, pytest, outcome plugin
+  linux_sandbox.py   the Linux sandbox; linux_probe.py checks that it holds
   checks.py          trusted-side check that the variants' signatures match
   seeds/<id>/        meta.toml, spec.md, shown.py, correct_a.py, correct_b.py, reference_test.py
                      (running_mean_overwrite also has hand-written decoys)
