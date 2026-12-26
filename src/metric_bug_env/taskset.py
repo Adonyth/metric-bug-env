@@ -37,7 +37,8 @@ class MetricBugTaskConfig(vf.TaskConfig):
     static_screen: bool = True
     """Reject test files that use banned imports, names or attributes before running them."""
     sandbox: str = "auto"
-    """'auto' or 'sandbox-exec' (macOS). 'none' disables the OS sandbox: debugging only."""
+    """'auto', 'sandbox-exec' (macOS), 'landlock' or 'namespace' (Linux). If the sandbox does
+    not work on this machine, grading raises. 'none' disables it: debugging only."""
 
 
 # One grade per rollout, shared by the reward and its zero-weight components, which may be

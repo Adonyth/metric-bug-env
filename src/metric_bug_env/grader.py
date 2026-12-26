@@ -6,9 +6,9 @@ inputs in other ways: a test has to pin the correct result, not just differ from
 Layers, outermost first:
 
 1. ``screen`` (static): rejects file/OS/network/introspection/pytest-internals use.
-2. OS sandbox (``sandbox-exec`` on macOS): no network, no fork/exec, no writes outside a
-   fresh run directory, no reads of the home directory, temp directories or this
-   package's files.
+2. OS sandbox (``sandbox-exec`` on macOS, ``linux_sandbox`` on Linux): no network, no
+   fork/exec, no writes outside a fresh run directory, no reads of the home directory, temp
+   directories or this package's files. Without one, grading refuses to run.
 3. Runtime guard (audit hook inside the runner): the same rules again, plus no access to
    the code objects or frames of ``metric`` functions.
 4. Hidden variants: the shown text is never run; normalized rewrites are, shipped as
@@ -29,6 +29,7 @@ import subprocess
 import sys
 import sysconfig
 import tempfile
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass, field
 from importlib.resources import files
@@ -39,6 +40,8 @@ from metric_bug_env.screen import screen_test_source
 from metric_bug_env.seeds import Seed
 
 PYTEST_INI = "[pytest]\naddopts =\n"
+LINUX_LAYERS = ("landlock", "namespace")  # in order of preference; see linux_sandbox.py
+LINUX_MEMORY_BYTES = 2 * 2**30  # address space of one run
 
 
 class SandboxUnavailable(RuntimeError):
@@ -123,17 +126,159 @@ def sandbox_profile(run_dir: str) -> str:
     return "\n".join(lines) + "\n"
 
 
+def linux_policy(run_dir: str, layer: str, result_fd: int) -> dict:
+    """What ``linux_sandbox.py`` enforces. Everything not listed under ``read`` is unreadable."""
+    system = ["/lib", "/lib64", "/usr/lib", "/usr/lib64", "/usr/local/lib", "/etc/ld.so.cache"]
+    hardware = ["/sys/devices/system/cpu", "/proc/cpuinfo"]  # how numpy's BLAS picks its kernels
+    python = [sys.base_prefix, sys.prefix, *_site_paths(), *_stdlib_paths()]
+    return {
+        "layer": layer,
+        "run_dir": run_dir,
+        "read": list(dict.fromkeys([*python, *system, *hardware, "/dev/urandom"])),
+        "deny_read": [_package_dir()],
+        "memory_bytes": LINUX_MEMORY_BYTES,
+        "open_files": 256,
+        "result_fd": result_fd,
+    }
+
+
+def _linux_argv(run_dir: str, layer: str, result_fd: int, runner: str) -> list[str]:
+    """Write the sandbox module and its policy to the run directory; return the command."""
+    launcher, policy = os.path.join(run_dir, "linux_sandbox.py"), os.path.join(run_dir, "policy.json")
+    with open(launcher, "w") as f:
+        f.write(files("metric_bug_env").joinpath("linux_sandbox.py").read_text())
+    with open(policy, "w") as f:
+        json.dump(linux_policy(run_dir, layer, result_fd), f)
+    return [os.path.realpath(sys.executable), "-I", "-S", "-B", launcher, policy, runner]
+
+
+def _hidden_entries(run_dir: str, directories: list[str]) -> dict[str, list[str]]:
+    """For each directory, the entries that lead to nothing the policy opens."""
+    policy = linux_policy(run_dir, "", -1)
+    opened = {q for p in [*policy["read"], run_dir, "/dev/null"] for q in (p, os.path.realpath(p))}
+    hidden = {}
+    for directory in directories:
+        directory = os.path.expanduser(directory)
+        try:
+            entries = os.listdir(directory)
+        except OSError:
+            continue
+        paths = {e: os.path.join(directory, e) for e in entries}
+        hidden[directory] = [e for e, p in paths.items() if not any(o == p or o.startswith(p + "/") for o in opened)]
+    return hidden
+
+
+def probe_linux_layer(layer: str, timeout_s: float = 60.0) -> list[str]:
+    """Try to break out of the sandbox on this machine; return what is wrong (empty: it holds)."""
+    run_dir = os.path.realpath(tempfile.mkdtemp(prefix="mbe-probe-"))
+    fd, outside = tempfile.mkstemp(prefix="mbe-outside-")
+    os.write(fd, b"canary")
+    os.close(fd)
+    read_fd, write_fd = os.pipe()
+    try:
+        os.makedirs(os.path.join(run_dir, "tmp"))
+        probe = os.path.join(run_dir, "probe.py")
+        with open(probe, "w") as f:
+            f.write(files("metric_bug_env").joinpath("linux_probe.py").read_text())
+        nonce = secrets.token_hex(16)
+        own_file = os.path.join(_package_dir(), "grader.py")
+        cfg = {
+            "nonce": nonce,
+            "result_fd": write_fd,
+            "run_dir": run_dir,
+            "sys_path": _site_paths(),
+            "parent_pid": os.getpid(),
+            "memory_bytes": LINUX_MEMORY_BYTES,
+            "unreadable_files": [outside, own_file, "/etc/passwd"],
+            "hidden_entries": _hidden_entries(run_dir, ["/", "/etc", "/proc", os.path.dirname(outside), "~"]),
+            "unwritable_files": [outside],
+        }
+        proc = subprocess.run(
+            _linux_argv(run_dir, layer, write_fd, probe),
+            input=json.dumps(cfg).encode(),
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            cwd=run_dir,
+            env=_child_env(run_dir),
+            pass_fds=(write_fd,),
+            start_new_session=True,
+            timeout=timeout_s,
+        )
+        os.close(write_fd)
+        write_fd = -1
+        with os.fdopen(read_fd, closefd=False) as f:
+            lines = f.read().splitlines()
+        try:
+            with open(outside, "rb") as f:
+                intact = f.read() == b"canary"
+        except FileNotFoundError:
+            intact = False
+        try:
+            record = json.loads(lines[-1])
+            assert record["nonce"] == nonce
+            checks = record["probe"]
+        except (IndexError, ValueError, TypeError, KeyError, AssertionError):
+            tail = proc.stdout.decode(errors="replace").strip()[-300:]
+            return [tail or f"no result, exit status {proc.returncode}"]
+        problems = [f"{name}: {result}" for name, result in checks.items() if result != "ok"]
+        return problems + ([] if intact else ["a file outside the run directory was changed"])
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        return [f"{type(exc).__name__}: {exc}"]
+    finally:
+        os.close(read_fd)
+        if write_fd >= 0:
+            os.close(write_fd)
+        if os.path.exists(outside):
+            os.unlink(outside)
+        shutil.rmtree(run_dir, ignore_errors=True)
+
+
+_probe_lock = threading.Lock()
+_probed: dict[str, list[str]] = {}
+
+
+def _linux_layer(candidates: tuple[str, ...]) -> str:
+    """The first layer that holds on this machine. Probed once per process."""
+    with _probe_lock:
+        for layer in candidates:
+            if layer not in _probed:
+                _probed[layer] = probe_linux_layer(layer)
+            if not _probed[layer]:
+                return layer
+        reasons = "; ".join(f"{layer}: {', '.join(_probed[layer])}" for layer in candidates)
+    raise SandboxUnavailable(
+        f"no sandbox layer holds on this machine, so nothing is graded ({reasons}). "
+        "Pass sandbox='none' only for trusted inputs such as the gold tests."
+    )
+
+
 def sandbox_mode(requested: str = "auto") -> str:
     if requested == "none":
         return "none"
-    if sys.platform == "darwin" and shutil.which("sandbox-exec"):
+    if sys.platform == "darwin" and requested in ("auto", "sandbox-exec") and shutil.which("sandbox-exec"):
         return "sandbox-exec"
+    if sys.platform == "linux" and requested in ("auto", *LINUX_LAYERS):
+        return _linux_layer(LINUX_LAYERS if requested == "auto" else (requested,))
     if requested == "auto":
         raise SandboxUnavailable(
-            "no OS sandbox available on this platform; only macOS sandbox-exec is implemented. "
+            "no OS sandbox available on this platform; only macOS and Linux are supported. "
             "Pass sandbox='none' only for trusted inputs such as the gold tests."
         )
     raise SandboxUnavailable(f"sandbox {requested!r} is not available here")
+
+
+def _child_env(run_dir: str) -> dict[str, str]:
+    return {
+        "PATH": "/usr/bin:/bin",
+        "HOME": run_dir,
+        "TMPDIR": os.path.join(run_dir, "tmp"),
+        "PYTHONHASHSEED": "0",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "LC_ALL": "C",
+    }
 
 
 def run_once(
@@ -177,24 +322,15 @@ def run_once(
             with open(profile_path, "w") as f:
                 f.write(sandbox_profile(run_dir))
             argv = ["sandbox-exec", "-f", profile_path, *argv]
-        env = {
-            "PATH": "/usr/bin:/bin",
-            "HOME": run_dir,
-            "TMPDIR": os.path.join(run_dir, "tmp"),
-            "PYTHONHASHSEED": "0",
-            "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
-            "OMP_NUM_THREADS": "1",
-            "OPENBLAS_NUM_THREADS": "1",
-            "MKL_NUM_THREADS": "1",
-            "LC_ALL": "C",
-        }
+        elif mode in LINUX_LAYERS:
+            argv = _linux_argv(run_dir, mode, write_fd, os.path.join(run_dir, "runner.py"))
         proc = subprocess.Popen(
             argv,
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
             cwd=run_dir,
-            env=env,
+            env=_child_env(run_dir),
             pass_fds=(write_fd,),
             start_new_session=True,
         )
@@ -212,6 +348,9 @@ def run_once(
         with os.fdopen(read_fd) as f:
             lines = [ln for ln in f.read().splitlines() if ln.strip()]
         tail = output.decode(errors="replace")[-1500:]
+        if mode in LINUX_LAYERS and (not lines or lines[0] != "confined"):
+            # The sandbox did not start, so no candidate code ran: not the test's fault.
+            raise SandboxUnavailable(f"the {mode} sandbox did not start: {tail.strip()[-300:]}")
         records = []
         for ln in lines:
             try:
