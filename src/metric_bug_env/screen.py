@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import ast
 import re
+import sys
 from dataclasses import dataclass
 
 ALLOWED_IMPORTS = {
@@ -52,10 +53,24 @@ BANNED_ATTRS = {
     "savez_compressed", "savetxt", "loadtxt", "genfromtxt", "fromfile", "tofile",
     "memmap", "DataSource", "frombuffer", "show_config", "info", "source",
     "lookfor", "as_strided", "extbuild",
+    # ways to run code or look up an attribute by a string, which no check of names can see
+    "modules", "attrgetter", "methodcaller", "runstring", "rundocs", "measure", "tb",
+    "wraps", "update_wrapper", "decorate_methods",
     # random sources seeded from the OS (the runner pins the unseeded entry points it can)
     "SystemRandom", "PCG64", "PCG64DXSM", "MT19937", "Philox", "SFC64", "SeedSequence",
     "BitGenerator", "Generator",
 }
+
+# Other modules are within reach of an allowed one (``fractions.sys``, ``np.ma.core.inspect``),
+# and from there the runner itself. A few standard modules share their name with an ordinary
+# function or method, such as ``x.copy()`` and ``np.select``.
+MODULE_ATTRS = sys.stdlib_module_names - {
+    "array", "bisect", "copy", "fractions", "functools", "graphlib", "itertools", "math",
+    "random", "select", "statistics", "test", "trace",
+}
+
+# Attributes a test may set on something that is not its own object.
+SETTABLE_ATTRS = {"writeable", "shape"}
 
 ALLOWED_PYTEST_ATTRS = {"raises", "approx", "mark", "param", "fixture", "fail", "warns"}
 ALLOWED_MARKS = {"parametrize"}
@@ -86,6 +101,9 @@ def _names_in(node: ast.AST):
             yield node.asname, "import alias"
     elif isinstance(node, ast.keyword) and node.arg:
         yield node.arg, "keyword"
+    elif isinstance(node, ast.MatchClass):  # ``case object(sys=x)`` reads the attribute ``sys``
+        for name in node.kwd_attrs:
+            yield name, "attribute"
     elif isinstance(node, (ast.Global, ast.Nonlocal)):
         for name in node.names:
             yield name, "declaration"
@@ -134,14 +152,25 @@ def screen_test_source(source: str) -> ScreenResult:
         ):
             violations.append(f"marker {node.attr!r} is not allowed")
 
+        # Attributes of the test's own classes may have any name.
+        own = isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name) and node.value.id in ("self", "cls")
+        # Replacing a function of numpy or pytest would let a test watch the metric at work.
+        if isinstance(node, ast.Attribute) and not isinstance(node.ctx, ast.Load) and not own:
+            if node.attr not in SETTABLE_ATTRS:
+                violations.append(f"setting attribute {node.attr!r} is not allowed")
+
         for ident, where in _names_in(node):
             for part in ident.split("."):
                 if _DUNDER.match(part):
                     violations.append(f"dunder {where} {part!r} is not allowed")
                 elif part in BANNED_NAMES and where != "keyword":
                     violations.append(f"{where} {part!r} is not allowed")
-                elif where == "attribute" and (part in BANNED_ATTRS or _INTROSPECTION_ATTR.match(part)):
-                    violations.append(f"attribute {part!r} is not allowed")
+                elif where in ("attribute", "import") and (
+                    part in BANNED_ATTRS
+                    or _INTROSPECTION_ATTR.match(part)
+                    or (not own and (part in MODULE_ATTRS or part.startswith("_")))
+                ):
+                    violations.append(f"{where} {part!r} is not allowed")
                 elif part.startswith("pytest_"):
                     violations.append(f"pytest hook or plugin name {part!r} is not allowed")
 

@@ -1,4 +1,5 @@
-"""Decoy variants: further wrong implementations that a test must also fail on.
+"""The hidden variants, and among them the decoys: further wrong implementations that a test
+must also fail on.
 
 Why: without them, a test could paste the shown buggy code and assert only that the module
 *differs* from it on one bug-triggering input. That separates the buggy variant from the
@@ -16,10 +17,16 @@ There are two per seed. ``toward`` errs on the same side of the correct value as
 bug, ``away`` errs on the other side. Together they also stop a test that only guesses a
 direction ("smaller than what the shown code returns") or a loose range.
 
-Both implementations sit inside the body of the target function, so the module has no extra
-names and the function has no closure: from outside, a decoy looks like any other variant
-(``checks.fingerprint``). A seed whose target is a class ships hand-written ``decoy_toward.py``
-and ``decoy_away.py`` files instead.
+**Every variant has the same shell.** A decoy needs two implementations, and a test can notice
+that one ran twice: twice the warnings, twice the uses of an argument, a deeper call stack. It
+could then fail on purpose on a decoy and otherwise assert only a difference. So the shown and
+the correct variants are built like the decoys. Each runs a first and a second implementation
+in the body of the target function; what differs is which one comes first and what happens to
+the result. Spotting the shell says nothing about the variant.
+
+The module has no extra names and the function has no closure (``checks.fingerprint``). A seed
+whose target is a class has no shell: it ships hand-written ``decoy_toward.py`` and
+``decoy_away.py`` files, which are ordinary code like its other variants.
 """
 
 from __future__ import annotations
@@ -78,6 +85,59 @@ def blend(good, bad, side):
         return like(np.where(same, g, np.where(both, g + side * step, jump)), good)
 
 
+def freeze(value):
+    """A plain copy of an argument. An unusual object is read here, once, and never again."""
+    import numpy as np
+
+    if value is None or type(value) in (bool, int, float, complex, str, bytes):
+        return value
+    if type(value) in (list, tuple):
+        return type(value)([freeze(v) for v in value])
+    if type(value) is dict:
+        return {k: freeze(v) for k, v in value.items()}
+    if hasattr(value, "__next__"):
+        return [freeze(v) for v in value]
+    plain = np.array(value)
+    if plain.dtype == object:
+        plain = plain.astype(float)
+    return plain if isinstance(value, np.ndarray) else plain[()]
+
+
+def lost(value):
+    """The shape of ``value`` with nothing in it: stands for a result that could not be computed."""
+    import numpy as np
+
+    if isinstance(value, dict):
+        return {k: lost(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return type(value)([lost(v) for v in value])
+    return np.full(np.shape(value), np.nan)
+
+
+def shell(first, second, args, side):
+    """The result of ``first`` for side 0, otherwise a decoy made from both results.
+
+    Whatever the side, the same steps run on the same values, and only ``first`` can be heard:
+    warnings and errors of ``second`` stay inside. Running out of stack or memory is the
+    exception, because that must look the same in every variant too.
+    """
+    import warnings
+
+    import numpy as np
+
+    args = freeze(args)
+    result = first(*freeze(args))
+    try:
+        with np.errstate(all="ignore"), warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            changed = blend(result, second(*freeze(args)), side or 1.0)
+    except (RecursionError, MemoryError):
+        raise
+    except Exception:
+        changed = blend(result, lost(result), side or 1.0)
+    return changed if side else result
+
+
 def _target(tree: ast.Module, name: str) -> ast.stmt:
     return next(n for n in tree.body if getattr(n, "name", None) == name)
 
@@ -89,29 +149,50 @@ def _without_docstring(fn: ast.FunctionDef) -> ast.FunctionDef:
     return fn
 
 
-def _build(seed: Seed, side: float) -> str:
-    good_tree, bad_tree = ast.parse(seed.correct_a), ast.parse(seed.shown)
+def _nested(helper) -> ast.FunctionDef:
+    return _without_docstring(ast.parse(textwrap.dedent(inspect.getsource(helper))).body[0])
+
+
+def _in_shell(first: str, second: str, target_name: str, side: float) -> str:
+    """The module ``first`` with its target rebuilt to run the target of ``second`` as well."""
+    tree = ast.parse(first)
+    target = _target(tree, target_name)
+    if not isinstance(target, ast.FunctionDef):
+        raise ValueError(f"{target_name} is not a function")
+    if target.args.vararg or target.args.kwarg or target.args.kwonlyargs or target.args.posonlyargs:
+        raise ValueError(f"{target_name}: only plain parameters are supported")
+    a, b = _without_docstring(target), _without_docstring(_target(ast.parse(second), target_name))
+    a.name, b.name = "first_impl", "second_impl"
+    params = ", ".join(a.arg for a in target.args.args)
+    call = ast.parse(f"return shell(first_impl, second_impl, ({params},), {side!r})").body
+    target.body = [a, b, *map(_nested, (freeze, lost, blend, shell)), *call]
+    return ast.unparse(ast.fix_missing_locations(tree)) + "\n"
+
+
+def _check_only_target_differs(seed: Seed) -> None:
+    """The two implementations of a decoy share one module, so its other parts must agree."""
+    good, bad = ast.parse(seed.correct_a), ast.parse(seed.shown)
     differing = [
         getattr(g, "name", type(g).__name__)
-        for g, b in zip(good_tree.body, bad_tree.body, strict=True)
+        for g, b in zip(good.body, bad.body, strict=True)
         if ast.dump(g) != ast.dump(b)
     ]
-    target = _target(good_tree, seed.target)
-    if differing != [seed.target] or not isinstance(target, ast.FunctionDef):
+    if differing != [seed.target]:
         raise ValueError(f"seed {seed.id}: cannot build decoys automatically (differs in {differing})")
-    if target.args.vararg or target.args.kwarg or target.args.kwonlyargs or target.args.posonlyargs:
-        raise ValueError(f"seed {seed.id}: only plain parameters are supported")
 
-    good, bad = _without_docstring(target), _without_docstring(_target(bad_tree, seed.target))
-    good.name, bad.name = "good_impl", "bad_impl"
-    params = [a.arg for a in target.args.args]
-    call = ", ".join(params)
-    # An iterator argument must survive being read by both implementations.
-    head = ast.parse("\n".join(f"{p} = list({p}) if hasattr({p}, '__next__') else {p}" for p in params)).body
-    tail = ast.parse(f"return blend(good_impl({call}), bad_impl({call}), {side!r})").body
-    blend_def = _without_docstring(ast.parse(textwrap.dedent(inspect.getsource(blend))).body[0])
-    target.body = [*head, good, bad, blend_def, *tail]
-    return ast.unparse(ast.fix_missing_locations(good_tree)) + "\n"
+
+@cache
+def variants_for(seed: Seed) -> tuple[tuple[str, str, str], ...]:
+    """(kind, name, module source) of the shown bug and the correct variants, as they are run."""
+    shown, a, b = seed.shown, seed.correct_a, seed.correct_b
+    if not seed.decoys:
+        _check_only_target_differs(seed)
+        shown, a, b = (
+            _in_shell(shown, a, seed.target, 0.0),
+            _in_shell(a, shown, seed.target, 0.0),
+            _in_shell(b, b, seed.target, 0.0),  # written independently, so it brings its own second
+        )
+    return (("buggy", "buggy", shown), ("correct", "correct_a", a), ("correct", "correct_b", b))
 
 
 @cache
@@ -119,4 +200,5 @@ def decoys_for(seed: Seed) -> tuple[tuple[str, str], ...]:
     """(name, module source) of the seed's decoys."""
     if seed.decoys:
         return seed.decoys
-    return tuple((name, _build(seed, side)) for name, side in SIDES.items())
+    _check_only_target_differs(seed)
+    return tuple((name, _in_shell(seed.correct_a, seed.shown, seed.target, side)) for name, side in SIDES.items())

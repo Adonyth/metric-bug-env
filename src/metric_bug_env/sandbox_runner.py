@@ -12,6 +12,10 @@ Protocol: the parent writes one JSON object to stdin and closes it:
 The runner loads the module from bytecode (there is no metric.py on disk), installs a
 runtime guard (audit hook), runs pytest on ``test_candidate.py`` and writes one JSON line
 with the nonce to ``result_fd``. Nothing the test prints reaches that descriptor.
+
+The test shares this process, so it must not get hold of this file's own objects: the guard
+could be switched off and the record forged. ``hide_runner`` takes the runner out of
+``sys.modules``, and the guard stops candidate code from walking frames up to it.
 """
 
 import json
@@ -44,6 +48,7 @@ for _limit, _value in (
     resource.setrlimit(_limit, (_value, _value))
 sys.path[:0] = cfg["sys_path"]
 RUN_DIR = os.path.realpath(cfg["run_dir"])
+CANDIDATE = os.path.join(RUN_DIR, "test_candidate.py")
 result_stream = os.fdopen(cfg["result_fd"], "w", buffering=1)
 
 # Heavy imports happen before the guard is armed, so their lazy loads are not policed.
@@ -136,6 +141,21 @@ class Guard:
         except Exception:
             return True
 
+    @staticmethod
+    def _asked_by_candidate(frame):
+        """Did the test cause this look at a frame, directly or through a library function?
+
+        pytest and ``collections`` (namedtuple) look at frames for reasons of their own.
+        """
+        while frame is not None:
+            name = frame.f_code.co_filename
+            if name in (CANDIDATE, "<string>"):  # "<string>": code the test ran from a string
+                return True
+            if f"{os.sep}_pytest{os.sep}" in name or name.endswith(os.path.join("collections", "__init__.py")):
+                return False
+            frame = frame.f_back
+        return False
+
     def _violation(self, event, detail):
         self.violations.append(f"{event}: {detail}")
         raise PermissionError(f"sandbox: {event} is not allowed in a candidate test")
@@ -147,13 +167,15 @@ class Guard:
             return
         self.local.inside = True
         try:
-            self._check(event, args)
+            self._check(event, args, sys._getframe(1))
         finally:
             self.local.inside = False
 
-    def _check(self, event, args):
+    def _check(self, event, args, caller):
         if event in _BLOCKED_EVENTS or event.startswith(("socket.", "ctypes.", "winreg.")):
             self._violation(event, repr(args)[:120])
+        if event == "sys._getframe" and self._asked_by_candidate(caller):
+            self._violation(event, "called by the test")
         if event == "import":
             name = str(args[0]).split(".")[0]
             if name in _BLOCKED_IMPORTS:
@@ -182,6 +204,8 @@ class Guard:
             elif name == "tb_frame" and isinstance(obj, types.TracebackType):
                 if self._is_metric_frame(obj.tb_frame):
                     self._violation(event, "tb_frame of a metric frame")
+                elif self._asked_by_candidate(caller):
+                    self._violation(event, "tb_frame read by the test")
             elif name in {"gi_frame", "gi_code", "cr_frame", "cr_code", "ag_frame", "ag_code"}:
                 self._violation(event, name)
 
@@ -255,8 +279,14 @@ class OutcomePlugin:
             guard.suspended -= 1
 
 
+def hide_runner():
+    """Put an empty module in the runner's place, so ``sys.modules`` does not lead to it."""
+    sys.modules["__main__"] = types.ModuleType("__main__")
+
+
 def main():
     plugin = OutcomePlugin()
+    hide_runner()
     args = [
         os.path.join(RUN_DIR, "test_candidate.py"),
         "-q",
