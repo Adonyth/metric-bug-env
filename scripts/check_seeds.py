@@ -13,7 +13,7 @@ import time
 from pathlib import Path
 
 from metric_bug_env.checks import fingerprint_mismatches
-from metric_bug_env.decoys import decoys_for
+from metric_bug_env.decoys import decoys_for, variants_for
 from metric_bug_env.grader import grade
 from metric_bug_env.seeds import load_seeds
 
@@ -28,7 +28,7 @@ def main() -> int:
     for seed in load_seeds():
         t0 = time.time()
         parity = fingerprint_mismatches(
-            {"buggy": seed.shown, "correct_a": seed.correct_a, "correct_b": seed.correct_b, **dict(decoys_for(seed))}
+            {name: source for _, name, source in variants_for(seed)} | dict(decoys_for(seed))
         )
         g = grade(seed, seed.reference_test, repeats=args.repeats)
         ok = not parity and g.reward == 1.0

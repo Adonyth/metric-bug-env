@@ -34,7 +34,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass, field
 from importlib.resources import files
 
-from metric_bug_env.decoys import decoys_for
+from metric_bug_env.decoys import decoys_for, variants_for
 from metric_bug_env.normalize import hidden_bytecode
 from metric_bug_env.screen import screen_test_source
 from metric_bug_env.seeds import Seed
@@ -396,15 +396,6 @@ def _classify(kind: str, variant: str, rec: dict, tail: str) -> RunResult:
 
 
 # --------------------------------------------------------------------------- grading
-
-
-def variants_for(seed: Seed) -> list[tuple[str, str, str]]:
-    """(kind, variant name, module source) of the shown bug and the correct variants."""
-    return [
-        ("buggy", "buggy", seed.shown),
-        ("correct", "correct_a", seed.correct_a),
-        ("correct", "correct_b", seed.correct_b),
-    ]
 
 
 def grade(

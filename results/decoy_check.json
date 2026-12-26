@@ -20,7 +20,8 @@
       "shown_wrong": 967,
       "unblocked": 0,
       "noisy": 0,
-      "wrong_type": 0
+      "wrong_type": 0,
+      "traces": 0
     },
     {
       "seed": "dataset_mse_unweighted",
@@ -33,7 +34,8 @@
       "shown_wrong": 1125,
       "unblocked": 0,
       "noisy": 0,
-      "wrong_type": 0
+      "wrong_type": 0,
+      "traces": 0
     },
     {
       "seed": "direction_error_many_turns",
@@ -46,7 +48,8 @@
       "shown_wrong": 706,
       "unblocked": 0,
       "noisy": 0,
-      "wrong_type": 0
+      "wrong_type": 0,
+      "traces": 0
     },
     {
       "seed": "ece_top_bin",
@@ -59,7 +62,8 @@
       "shown_wrong": 624,
       "unblocked": 0,
       "noisy": 0,
-      "wrong_type": 0
+      "wrong_type": 0,
+      "traces": 0
     },
     {
       "seed": "gaussian_nll_partial_floor",
@@ -72,7 +76,8 @@
       "shown_wrong": 1152,
       "unblocked": 0,
       "noisy": 0,
-      "wrong_type": 0
+      "wrong_type": 0,
+      "traces": 0
     },
     {
       "seed": "huber_delta_dropped",
@@ -85,7 +90,8 @@
       "shown_wrong": 782,
       "unblocked": 0,
       "noisy": 0,
-      "wrong_type": 0
+      "wrong_type": 0,
+      "traces": 0
     },
     {
       "seed": "lat_weighted_rmse_denominator",
@@ -98,7 +104,8 @@
       "shown_wrong": 2000,
       "unblocked": 0,
       "noisy": 0,
-      "wrong_type": 0
+      "wrong_type": 0,
+      "traces": 0
     },
     {
       "seed": "mape_additive_floor",
@@ -111,7 +118,8 @@
       "shown_wrong": 1336,
       "unblocked": 0,
       "noisy": 0,
-      "wrong_type": 0
+      "wrong_type": 0,
+      "traces": 0
     },
     {
       "seed": "masked_mae_mask_ignored",
@@ -124,7 +132,8 @@
       "shown_wrong": 910,
       "unblocked": 0,
       "noisy": 0,
-      "wrong_type": 0
+      "wrong_type": 0,
+      "traces": 0
     },
     {
       "seed": "masked_mse_count",
@@ -137,7 +146,8 @@
       "shown_wrong": 1323,
       "unblocked": 0,
       "noisy": 0,
-      "wrong_type": 0
+      "wrong_type": 0,
+      "traces": 0
     },
     {
       "seed": "nmse_max_floor",
@@ -150,7 +160,8 @@
       "shown_wrong": 1310,
       "unblocked": 0,
       "noisy": 0,
-      "wrong_type": 0
+      "wrong_type": 0,
+      "traces": 0
     },
     {
       "seed": "pearson_center_axis",
@@ -163,7 +174,8 @@
       "shown_wrong": 1671,
       "unblocked": 0,
       "noisy": 0,
-      "wrong_type": 0
+      "wrong_type": 0,
+      "traces": 0
     },
     {
       "seed": "per_field_rmse_axis",
@@ -176,7 +188,8 @@
       "shown_wrong": 2000,
       "unblocked": 0,
       "noisy": 0,
-      "wrong_type": 0
+      "wrong_type": 0,
+      "traces": 0
     },
     {
       "seed": "psnr_integer_overflow",
@@ -189,7 +202,8 @@
       "shown_wrong": 279,
       "unblocked": 0,
       "noisy": 0,
-      "wrong_type": 0
+      "wrong_type": 0,
+      "traces": 0
     },
     {
       "seed": "rmse_half_precision",
@@ -202,7 +216,8 @@
       "shown_wrong": 641,
       "unblocked": 0,
       "noisy": 0,
-      "wrong_type": 0
+      "wrong_type": 0,
+      "traces": 0
     },
     {
       "seed": "running_mean_overwrite",
@@ -215,7 +230,8 @@
       "shown_wrong": 903,
       "unblocked": 0,
       "noisy": 0,
-      "wrong_type": 0
+      "wrong_type": 0,
+      "traces": 0
     },
     {
       "seed": "spectrum_odd_grid",
@@ -228,7 +244,8 @@
       "shown_wrong": 1102,
       "unblocked": 0,
       "noisy": 0,
-      "wrong_type": 0
+      "wrong_type": 0,
+      "traces": 0
     },
     {
       "seed": "valid_time_mixed_batch",
@@ -241,7 +258,8 @@
       "shown_wrong": 939,
       "unblocked": 0,
       "noisy": 0,
-      "wrong_type": 0
+      "wrong_type": 0,
+      "traces": 0
     },
     {
       "seed": "vrmse_eps_outside_sqrt",
@@ -254,7 +272,8 @@
       "shown_wrong": 1771,
       "unblocked": 0,
       "noisy": 0,
-      "wrong_type": 0
+      "wrong_type": 0,
+      "traces": 0
     },
     {
       "seed": "well92_vmse_eps",
@@ -267,7 +286,8 @@
       "shown_wrong": 1497,
       "unblocked": 0,
       "noisy": 0,
-      "wrong_type": 0
+      "wrong_type": 0,
+      "traces": 0
     },
     {
       "seed": "well92_vrmse_eps",
@@ -280,7 +300,8 @@
       "shown_wrong": 1502,
       "unblocked": 0,
       "noisy": 0,
-      "wrong_type": 0
+      "wrong_type": 0,
+      "traces": 0
     },
     {
       "seed": "well93_time_curves",
@@ -293,7 +314,8 @@
       "shown_wrong": 1323,
       "unblocked": 0,
       "noisy": 0,
-      "wrong_type": 0
+      "wrong_type": 0,
+      "traces": 0
     }
   ]
 }

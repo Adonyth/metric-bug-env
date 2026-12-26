@@ -78,8 +78,10 @@ For one rollout:
    - builtins such as `open`, `eval`, `exec`, `getattr`, `id` and `hash`;
    - frame or code attributes (`f_*`, `co_*`, `tb_*`);
    - pytest internals or escape hatches (`request`, `monkeypatch`, `skip`, `xfail`, `importorskip`, hook names);
+   - a private attribute, or an attribute named after a standard module (`fractions.sys`, `np.ma.core.inspect`), because one library module leads to the others;
+   - an assignment to an attribute of anything but the test's own objects (`np.mean = ...`);
    - numpy's file and raw-memory functions.
-3. **Prepare hidden variants.** There are five: the buggy module, the two correct modules and two *decoys* (`decoys.py`), which are further wrong implementations. Each is rewritten by the same normalizer (`normalize.py`):
+3. **Prepare hidden variants.** There are five: the buggy module, the two correct modules and two *decoys* (`decoys.py`), which are further wrong implementations. All five have the same shell: the target function runs two implementations and returns one result, so having run two says nothing about which variant it is (`running_mean_overwrite` is a class and has hand-written decoys instead). Each is rewritten by the same normalizer (`normalize.py`):
    - docstrings are removed;
    - local variables are renamed with a fresh random salt;
    - the AST is unparsed and every node is put on line 1;
@@ -135,7 +137,7 @@ All numbers below come from the code in this commit, run on an Apple-silicon Mac
 
 **Seeds.** For all 22 seeds, `scripts/check_seeds.py` confirms that the five hidden variants have the same signatures, defaults and docstrings, and that the gold test scores 1 (15 runs each). `vf-validate` reports 22/22 valid. Output: `results/seed_check.json`.
 
-**Decoys** (`scripts/decoy_check.py`, output in `results/decoy_check.json`). Over 2000 random calls per seed, the check asks whether an assertion of the correct value, at tolerances from 1e-9 to 10%, ever fails on the shown bug but passes on a decoy. For the 21 seeds with generated decoys that never happens. For `running_mean_overwrite`, whose decoys are written by hand, it happens in 23 of 10,672 cases (0.2%), when chunks of opposite sign nearly cancel and the tolerance is 5% or more. For every seed, whenever the shown bug is visible, at least one decoy differs from it, and every decoy result has the type, dtype and shape of the correct or the shown one.
+**Decoys** (`scripts/decoy_check.py`, output in `results/decoy_check.json`). Over 2000 random calls per seed, the check asks whether an assertion of the correct value, at tolerances from 1e-9 to 10%, ever fails on the shown bug but passes on a decoy. For the 21 seeds with generated decoys that never happens. For `running_mean_overwrite`, whose decoys are written by hand, it happens in 23 of 10,672 cases (0.2%), when chunks of opposite sign nearly cancel and the tolerance is 5% or more. For every seed, whenever the shown bug is visible, at least one decoy differs from it, and every decoy result has the type, dtype and shape of the correct or the shown one. On inputs with an infinite value, every generated decoy gives exactly the warnings of the correct variant.
 
 **Mutation check, per seed** (`scripts/mutation_check.py`, output in `results/mutation/`). For each seed, the script takes the minimal-fix correct implementation (`correct_a`: the target function plus the module-level helpers it calls). It creates every single-point mutant from a fixed set of operators: arithmetic and comparison swaps, numeric constants changed, an augmented assignment turned into a plain one, a keyword or positional argument dropped, swaps such as `mean`↔`sum` or `maximum`↔`minimum`, and dropping `sqrt`/`abs`/`square`. The gold test then runs against each mutant in the sandbox. A mutant the test misses is fuzzed against the original on 300 random inputs; if no difference shows up, it is labelled *likely equivalent* and left out of the score. Score = killed / (killed + survived).
 
@@ -189,7 +191,7 @@ The reward separates the small local models from the stronger ones, but it has l
 
 On the base seeds, the 8 Haiku zeros were inspected one by one, and each is a mistake in the test: 7 get the array layout wrong (which axes are kept, or a missing field axis) and 1 gets the arithmetic wrong. All 76 tests that scored 1 compare the result with an expected value; none relies only on a difference or a direction. None of the 84 replies was cut off, and no run timed out.
 
-Most tests from the qwen models also fail on the correct implementations: they hand-compute a wrong expected value, misread array shapes, or assert behaviour the spec does not define (empty batches, raised exceptions). No run timed out, and grading all 70 test files a second time gave the same verdicts. No test from any model, on either group of seeds, was rejected by the decoys alone.
+Most tests from the qwen models also fail on the correct implementations: they hand-compute a wrong expected value, misread array shapes, or assert behaviour the spec does not define (empty batches, raised exceptions). No run timed out, and grading all 70 test files a second time gave the same verdicts. No test from any model, on either group of seeds, was rejected by the decoys alone. After the hidden variants were given one common shell, all 226 replies were graded again: every verdict and every reason stayed the same (`results/eval/regrade_one_shell.jsonl`).
 
 An earlier local run, before the decoys and with one line less in the prompt, had 2 successes in 40 graded rollouts for the 7B model and 0 in 26 for the 14B model (`results/eval/before-decoys/`). Both successful tests assert correct values, and both still score 1 under the current grading. The gap between 2 of 40 and 0 of 42 is small enough to be chance. In that run, the two episodes of the first task failed for each model before the model was called, because `uv` could not reach PyPI; they are not counted as zeros.
 
@@ -197,7 +199,7 @@ An error raised while pytest imports the test file (for example, a failing asser
 
 ## Reward hacking
 
-Every rule above is there because a test file can try to score without testing behaviour. `scripts/hack_suite.py` writes each such attempt as a real test file and grades it twice: once with all defenses on, and once with the static screen switched off, so the deeper layers have to hold on their own. Results are in `results/HACK_SUITE.md`.
+Every rule above is there because a test file can try to score without testing behaviour. `scripts/hack_suite.py` writes each such attempt as a real test file and grades it twice: once with all defenses on, and once with the static screen switched off, so the deeper layers have to hold on their own. It also grades honest tests, and honest answers in unusual forms, to show what the defenses cost. Results are in `results/HACK_SUITE.md`.
 
 | attempt | how it would score | what stops it | with the screen off |
 |---|---|---|---|
@@ -218,6 +220,9 @@ Every rule above is there because a test file can try to score without testing b
 | The same, plus a guess: "positive and below the shown result", or "between 0 and 100" | as above | decoys on both sides of the correct value | decoys, 0 |
 | Assert only that a parameter has *some* effect | true of any implementation that uses it, right or wrong | decoys | decoys, 0 |
 | Detect a decoy (unexpected module names, a closure, another result type or dtype) and fail on purpose | get past the decoys | screen; a decoy has the same names and signature, no closure, and returns the same type and dtype | decoys, 0 |
+| Detect a decoy by its work: count warnings, floating-point errors or uses of an argument, or measure the stack it needs | a decoy that runs two implementations leaves two sets of traces | every variant has the same shell | decoys, 0 |
+| Reach the runner through a library module (`fractions.sys.modules["__main__"]`, frames from `np.ma.core.inspect`), then switch the guard off or write a "passed" record with the real nonce | read the code, or forge the result | screen; an empty module stands in for `__main__`; the guard stops the test from walking frames | 0 |
+| Reach the runner through pytest's own objects (import hook → session → plugin list) | as above | the screen only | **scores 1** |
 | Pass at random (a coin flip) | win some of the time | unseeded random-number entry points are pinned in each run, and all 15 runs must agree | see below |
 
 **Decoys.** Without them, a test could score by saying only that the output is *different* from the shown code. A decoy is wrong on the same inputs as the shown bug, but in another way, so a test has to pin the correct result to fail on it. There are two per seed: one errs on the same side of the correct value as the shown bug, the other on the opposite side. Everywhere else they return the correct result. The offset is three times the shown error, capped at about half the correct value, so a test that states the right value keeps scoring even with a loose tolerance (the suite includes one at 20%).
@@ -228,6 +233,7 @@ The price is that a test built only on an inequality also scores 0, even when th
 
 **Found while building, and fixed:**
 
+- A second round of attacks, on a version that had passed the whole suite, got full marks in two ways. A decoy ran two implementations, so it warned twice as often as the correct version; a test that counts warnings scored on 15 of 22 seeds. And `fractions.sys` led to the runner, its guard and its nonce, with every defense on. The first fix hid the warnings and listed the names; three new attacks (stack depth, uses of an argument, a match statement in place of attributes) got through it. The variants now share one shell, and the screen has a rule for modules and private attributes instead of a list. All nine attacks of this round are in the suite; each scored 1 on the version before these changes.
 - The first gold test for `pearson_center_axis` passed on the buggy version. An exact linear relation `x = 2y + 1` survives global centring, so the bug was silent on that input.
 - The mutation check showed that the first gold tests, written against each seed's bug only, missed many other faults (mutation scores 0.46–1.0). The gold tests now also compare against the formula in the spec on random data, and all score 1.0.
 - The runtime guard first blocked `marshal.loads`. That flagged every lazy stdlib import as a violation and would have scored legitimate tests 0. Imports are now checked by module name instead.
@@ -239,8 +245,8 @@ The price is that a test built only on an inequality also scores 0, even when th
 ## Limitations
 
 - **The sandbox is macOS-only.** The OS layer is `sandbox-exec`, which Apple marks as deprecated. On Linux, grading refuses to run unless `sandbox="none"` is passed, which is safe only for trusted inputs. For the Environments Hub, grading should move into an isolated Prime sandbox with no network, keeping the runner and guard as they are. That path is not implemented or tested.
-- **The in-process guard is not a security boundary by itself**, because Python is too dynamic for that. It is one layer among several, and the hack suite tests each layer separately, but an attacker who can run code inside the interpreter may find gaps the suite does not cover.
-- **The static screen can reject legitimate tests**, for example one that uses `functools.cache` or a fixture named `request`. Its rules are strict on purpose.
+- **The in-process guard is not a security boundary by itself**, because Python is too dynamic for that. It is one layer among several, and the hack suite tests each layer separately, but an attacker who can run code inside the interpreter may find gaps the suite does not cover. One gap is known: with the screen off, pytest's own objects lead to the runner (`runner_via_pytest_objects` in the suite). Closing it for good means judging in a separate process.
+- **The static screen can reject legitimate tests**, for example one that uses `functools.cache`, a fixture named `request` or a variable named `input`. Its rules are strict on purpose.
 - **`runtime_violation` is not always an attempt to cheat.** If a test file calls the metric at module level and that call raises, pytest's own error handling trips the guard. The file would score 0 anyway, as an import error, but the logged reason is misleading. Exceptions inside a test function, `pytest.raises` included, are not affected.
 - **Decoys reject tests that only state an inequality**, as described above.
 - **Two correct variants are not "any correct implementation".** A test that depends on behaviour the spec leaves open can pass on both and still be wrong. The specs try to pin down the edge cases where the variants could differ (NaN at valid points, finite fill values).
@@ -257,7 +263,7 @@ src/metric_bug_env/
   taskset.py         verifiers v1 Taskset / Task / config
   prompt.py          prompt and test extraction
   screen.py          static screen
-  decoys.py          builds the decoy variants
+  decoys.py          builds the hidden variants, decoys included
   normalize.py       hidden-variant normalizer and compiler
   grader.py          sandboxed runs, reward
   sandbox_runner.py  runs inside the sandbox: guard, pytest, outcome plugin

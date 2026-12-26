@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 from metric_bug_env.checks import fingerprint_mismatches, load_variant
-from metric_bug_env.decoys import blend, decoys_for
+from metric_bug_env.decoys import blend, decoys_for, variants_for
 from metric_bug_env.grader import grade
 from metric_bug_env.normalize import normalize_source
 from metric_bug_env.prompt import build_prompt, extract_test
@@ -31,7 +31,7 @@ def test_seed_counts_and_at_least_two_per_class():
 @pytest.mark.parametrize("seed", load_seeds(), ids=lambda s: s.id)
 def test_hidden_variants_share_a_fingerprint(seed):
     assert fingerprint_mismatches(
-        {"buggy": seed.shown, "correct_a": seed.correct_a, "correct_b": seed.correct_b, **dict(decoys_for(seed))}
+        {name: source for _, name, source in variants_for(seed)} | dict(decoys_for(seed))
     ) == []
 
 
@@ -80,6 +80,14 @@ def test_extract_takes_last_test_block_and_drops_main_guard():
         "import pytest\n@pytest.mark.xfail\ndef test_a():\n    pass\n",
         "import numpy as np\ndef test_a():\n    np.lib.stride_tricks\n",
         "def pytest_configure(config):\n    pass\ndef test_a():\n    pass\n",
+        "import fractions\ndef test_a():\n    fractions.sys.modules\n",
+        "from statistics import sys\ndef test_a():\n    pass\n",
+        "import numpy as np\ndef test_a():\n    np.ma.core.inspect.currentframe()\n",
+        "import numpy as np\ndef test_a():\n    np.testing.runstring('import os', {})\n",
+        "import fractions\ndef test_a():\n    match fractions:\n        case object(sys=s):\n            pass\n",
+        "import numpy as np\ndef test_a():\n    np.mean = max\n",
+        "import functools, fractions\ndef test_a(x=[]):\n    functools.update_wrapper(x, fractions, ('sys',), ())\n",
+        "import pytest\ndef test_a():\n    with pytest.raises(ValueError) as e:\n        raise ValueError\n    e._excinfo\n",
         "def helper():\n    pass\n",
     ],
 )
@@ -99,6 +107,90 @@ def test_screen_accepts_a_normal_test():
     )
     result = screen_test_source(source)
     assert result.ok, result.violations
+
+
+def test_screen_accepts_names_that_only_look_like_modules():
+    source = (
+        "import numpy as np\nimport random\nfrom metric import f\n\n"
+        "class TestF:\n"
+        "    def _x(self):\n        return np.array([1.0, 2.0]).copy()\n\n"
+        "    def test_f(self):\n"
+        "        self._seen = np.select([self._x() > 1], [np.trace(np.eye(2))])\n"
+        "        assert random.random() < 1 and np.random.default_rng(0).random() < 1\n"
+    )
+    result = screen_test_source(source)
+    assert result.ok, result.violations
+
+
+@pytest.mark.parametrize("seed", [s for s in load_seeds() if not s.decoys], ids=lambda s: s.id)
+def test_a_decoy_is_the_correct_variant_apart_from_one_constant(seed):
+    correct = {name: source for _, name, source in variants_for(seed)}["correct_a"].splitlines()
+    for _, source in decoys_for(seed):
+        changed = [(a, b) for a, b in zip(correct, source.splitlines(), strict=True) if a != b]
+        assert len(changed) == 1
+        (a, b), = changed
+        assert a.strip().startswith("return shell(") and a.rpartition(",")[0] == b.rpartition(",")[0]
+
+
+def _stack_room(f, *args) -> int:
+    """How deep a caller may already be for ``f`` still to run."""
+
+    def dive(n):
+        return f(*args) if n == 0 else dive(n - 1)
+
+    low, high = 1, 3000
+    while high - low > 1:
+        mid = (low + high) // 2
+        try:
+            dive(mid)
+            low = mid
+        except RecursionError:
+            high = mid
+    return low
+
+
+def test_a_decoy_leaves_the_same_traces_as_the_correct_variant():
+    seed = get_seed("well92_vrmse_eps")
+    correct = {name: source for _, name, source in variants_for(seed)}["correct_a"]
+    y, bad = np.ones((8, 1)), np.full((8, 1), np.inf)
+    traces = []
+    for source in (correct, *dict(decoys_for(seed)).values()):
+        f, reads = load_variant(source).vrmse, []
+
+        class Reader(int):
+            def __array__(self, dtype=None, copy=None):
+                reads.append("array")
+                return np.array(1)
+
+            def __neg__(self):
+                reads.append("neg")
+                return -1
+
+        with pytest.warns(RuntimeWarning) as seen:
+            f(bad, bad, 1)
+        f(y + 1, y, Reader(1))
+        traces.append((len(seen), len(reads), _stack_room(f, y + 1, y, 1)))
+    assert len(set(traces)) == 1, traces
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        "    import sys\n    assert not hasattr(sys.modules['__main__'], 'guard')\n",
+        "    import sys\n    frame = sys._getframe()\n",
+        "    import inspect\n    inspect.currentframe()\n",
+        "    try:\n        raise ValueError\n    except ValueError as exc:\n        exc.__traceback__.tb_frame\n",
+    ],
+    ids=["main_module", "getframe", "currentframe", "traceback"],
+)
+def test_the_runner_is_out_of_reach_without_the_screen(body):
+    seed = get_seed("well92_vrmse_eps")
+    result = grade(seed, "def test_a():\n" + body, repeats=1, use_screen=False)
+    assert result.reward == 0.0
+    if "main__" in body:
+        assert result.passes_correct  # an empty module stands in the runner's place
+    else:
+        assert result.violations
 
 
 def test_grader_scores_gold_one_and_trivial_tests_zero():
@@ -192,3 +284,11 @@ ORDINARY = {
 def test_hard_bugs_are_silent_on_ordinary_inputs(seed):
     call = ORDINARY[seed.id]
     assert np.allclose(call(load_variant(seed.shown)), call(load_variant(seed.correct_a)), rtol=1e-12)
+
+
+@pytest.mark.parametrize("seed", [s for s in load_seeds() if s.difficulty == "hard"], ids=lambda s: s.id)
+def test_the_shell_does_not_change_a_result(seed):
+    plain = {"buggy": seed.shown, "correct_a": seed.correct_a, "correct_b": seed.correct_b}
+    for _, name, source in variants_for(seed):
+        expected, got = ORDINARY[seed.id](load_variant(plain[name])), ORDINARY[seed.id](load_variant(source))
+        assert type(got) is type(expected) and np.array_equal(got, expected, equal_nan=True)
