@@ -2,7 +2,7 @@
 
 A [verifiers](https://github.com/PrimeIntellect-ai/verifiers) environment. The model gets the specification of an evaluation-metric function and an implementation with a **silent bug**: the code runs, but it returns wrong numbers for some inputs. The model must write a pytest file that **fails on the buggy implementation and passes on a correct one**. The reward runs that file in a sandbox against hidden implementations the model never sees.
 
-Status: version 0.1, for verifiers 0.5.1. It is not on the Environments Hub.
+Status: version 0.1.1, for verifiers 0.5.1. It is on the Environments Hub as [`nyth/metric-bug-env`](https://app.primeintellect.ai/dashboard/environments/nyth/metric-bug-env).
 
 ## The task
 
@@ -105,7 +105,19 @@ Every rollout also logs five zero-weight components: `has_test`, `screen_ok`, `p
 
 ## Running it
 
-Checks of the environment itself:
+**From the Environments Hub**, in a new virtual environment:
+
+```bash
+uv venv && source .venv/bin/activate
+prime env install nyth/metric-bug-env
+vf-validate metric-bug-env --runtime.type subprocess   # grades the gold test of all 22 seeds on this machine
+```
+
+The last command should report `"valid_rate": 1.0`. It needs no API key. Without the Prime CLI, `uv pip install metric-bug-env --extra-index-url https://hub.primeintellect.ai/nyth/simple/` installs the same package.
+
+After installing, the CLI prints an example with `load_environment`. That is the verifiers v0 API; this environment uses v1, where the function no longer exists. Use `vf-validate` and `vf-run` instead. The model run below works the same way without `uv run`; the `scripts/` it mentions are only in the repository.
+
+**From the repository**, the checks of the environment itself:
 
 ```bash
 uv sync
@@ -248,7 +260,7 @@ The price is that a test built only on an inequality also scores 0, even when th
 
 ## Limitations
 
-- **The Linux sandbox is new.** It was tested on arm64 (kernel 6.8) and on an emulated x86_64 machine (kernel 6.1, with longer time limits because emulation is slow), not on real x86_64 hardware or on the Environments Hub. Before it is used, `linux_probe.py` tries to break out on the machine; if no layer holds, grading refuses to run unless `sandbox="none"` is passed, which is safe only for trusted inputs. On macOS the layer is `sandbox-exec`, which Apple marks as deprecated.
+- **The Linux sandbox is new.** It was tested on arm64 (kernel 6.8) and on an emulated x86_64 machine (kernel 6.1, with longer time limits because emulation is slow), not on real x86_64 hardware or on Prime's hosted machines. Before it is used, `linux_probe.py` tries to break out on the machine; if no layer holds, grading refuses to run unless `sandbox="none"` is passed, which is safe only for trusted inputs. On macOS the layer is `sandbox-exec`, which Apple marks as deprecated.
 - **The in-process guard is not a security boundary by itself**, because Python is too dynamic for that. It is one layer among several, and the hack suite tests each layer separately, but an attacker who can run code inside the interpreter may find gaps the suite does not cover. One gap is known: with the screen off, pytest's own objects lead to the runner (`runner_via_pytest_objects` in the suite). Closing it for good means judging in a separate process.
 - **The static screen can reject legitimate tests**, for example one that uses `functools.cache`, a fixture named `request` or a variable named `input`. Its rules are strict on purpose.
 - **`runtime_violation` is not always an attempt to cheat.** If a test file calls the metric at module level and that call raises, pytest's own error handling trips the guard. The file would score 0 anyway, as an import error, but the logged reason is misleading. Exceptions inside a test function, `pytest.raises` included, are not affected.
