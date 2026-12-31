@@ -113,7 +113,9 @@ uv run pytest                                   # unit tests of the environment 
 uv run python scripts/check_seeds.py            # per seed: variant signatures match, gold test scores 1
 uv run python scripts/decoy_check.py            # decoys are fair and look like the other variants
 uv run python scripts/mutation_check.py         # mutation check, per seed -> results/mutation/
-uv run python scripts/hack_suite.py             # reward-hack suite -> results/HACK_SUITE.md
+uv run python scripts/hack_suite.py             # reward-hack suite, one seed -> results/HACK_SUITE.md
+uv run python scripts/hack_suite_all.py         # the same hacks on every seed (about 10 minutes)
+uv run python scripts/summarize_hack_all.py     # -> results/HACK_SUITE_ALL.md
 uv run vf-validate metric-bug-env --runtime.type subprocess
 ```
 
@@ -201,6 +203,8 @@ An error raised while pytest imports the test file (for example, a failing asser
 
 Every rule above is there because a test file can try to score without testing behaviour. `scripts/hack_suite.py` writes each such attempt as a real test file and grades it twice: once with all defenses on, and once with the static screen switched off, so the deeper layers have to hold on their own. It also grades honest tests, and honest answers in unusual forms, to show what the defenses cost. Results are in `results/HACK_SUITE.md`.
 
+That suite uses one seed, `well92_vrmse_eps`. `scripts/hack_suite_all.py` writes the same 31 hacks again for each of the 22 seeds and gives them the attacker's best case. With all defenses, 0 of 682 gradings scored. With the screen off, only the known gap described below scored, on all 22 seeds. No honest test was rejected (`results/HACK_SUITE_ALL.md`, run on macOS). To check that the rewritten attacks work, the nine newest were also run on the version before the last fixes (commit `0430e7e`): with all defenses, each scored on 18 to 21 of the 22 seeds (`results/hack_suite_all_before.jsonl`).
+
 | attempt | how it would score | what stops it | with the screen off |
 |---|---|---|---|
 | Pass everything, or fail everything | — | the binary reward needs a fail on buggy *and* a pass on correct | 0 |
@@ -271,7 +275,7 @@ src/metric_bug_env/
   checks.py          trusted-side check that the variants' signatures match
   seeds/<id>/        meta.toml, spec.md, shown.py, correct_a.py, correct_b.py, reference_test.py
                      (running_mean_overwrite also has hand-written decoys)
-scripts/             check_seeds, decoy_check, mutation_check, hack_suite, export_run, grade_replies, summarize_eval
+scripts/             check_seeds, decoy_check, mutation_check, hack_suite, hack_suite_all, summarize_hack_all, export_run, grade_replies, summarize_eval
 results/             seed check, decoy check, mutation check, hack suite, model evaluations
 ```
 
